@@ -1,0 +1,343 @@
+"""
+Evaluation CLI. Run from the repo root on the host (it needs your .env values; see eval/README.md):
+
+    python -m api.evaluation.run retrieval --workspace <id> --label baseline
+    python -m api.evaluation.run answers   --workspace <id> --label baseline
+    python -m api.evaluation.run compare   eval/reports/<before>.json eval/reports/<after>.json
+
+Every run writes a JSON report to eval/reports/, so changes (hybrid search, reranking, new chunk
+sizes) can be compared with numbers instead of impressions.
+"""
+
+import argparse
+import json
+import time
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Callable
+
+from api.evaluation.dataset import Dataset, load_dataset
+from api.evaluation.judge import (
+    JudgeParseError,
+    aggregate_answers,
+    build_judge_messages,
+    parse_judgement,
+)
+from api.evaluation.metrics import KS, aggregate, score_question, threshold_sweep
+
+EVAL_DIR = Path(__file__).resolve().parents[3] / "eval"
+DEFAULT_QUESTIONS = EVAL_DIR / "questions.json"
+DEFAULT_REPORTS = EVAL_DIR / "reports"
+
+
+# --------------------------------------------------------------------------- #
+# Retrievers. Add new retrieval strategies here (e.g. "hybrid", "hybrid+rerank") and
+# select them with --mode, so each one gets scored against the same questions.
+# --------------------------------------------------------------------------- #
+def _vector_retriever(db, workspace_id, query, k):
+    from api.retrieval.search import retrieve
+
+    return retrieve(db, workspace_id, query, k=k, min_score=-1.0)  # no cutoff: we measure raw ranking
+
+
+RETRIEVERS: dict[str, Callable] = {"vector": _vector_retriever}
+
+
+def _fmt(value, digits: int = 2) -> str:
+    return "-" if value is None else f"{value:.{digits}f}"
+
+
+def _write_report(report: dict, out_dir: Path, label: str, kind: str) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    path = out_dir / f"{stamp}-{label}-{kind}.json"
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
+def _meta(args, dataset: Dataset, kind: str) -> dict:
+    from api.core.config import app_config
+    from api.embeddings.openai_client import get_embedder
+
+    return {
+        "kind": kind,
+        "label": args.label,
+        "mode": args.mode,
+        "dataset": f"{dataset.name} v{dataset.version}",
+        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "embedding_model": get_embedder().model,
+        "chunk_max_tokens": app_config.CHUNK_MAX_TOKENS,
+        "chunk_overlap_tokens": app_config.CHUNK_OVERLAP_TOKENS,
+        "llm_model": app_config.LLM_MODEL,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# retrieval
+# --------------------------------------------------------------------------- #
+def cmd_retrieval(args) -> int:
+    from api.core.database import SessionLocal
+
+    dataset = load_dataset(args.questions)
+    retriever = RETRIEVERS[args.mode]
+    workspace_id = uuid.UUID(args.workspace)
+
+    scores = []
+    with SessionLocal() as db:
+        for number, question in enumerate(dataset.questions, start=1):
+            started = time.perf_counter()
+            retrieved = retriever(db, workspace_id, question.question, args.k)
+            latency = (time.perf_counter() - started) * 1000
+            db.rollback()
+            scores.append(score_question(question, retrieved, latency))
+            print(f"\r{number}/{len(dataset.questions)} questions", end="", flush=True)
+    print()
+
+    summary = aggregate(scores)
+    sweep = threshold_sweep(
+        [s.best_relevant_score for s in scores if s.answerable],
+        [s.top_score for s in scores if not s.answerable],
+    )
+    report = {
+        "meta": {**_meta(args, dataset, "retrieval"), "k": args.k},
+        "summary": summary,
+        "threshold_sweep": sweep,
+        "questions": [s.to_record() for s in scores],
+    }
+    path = _write_report(report, Path(args.out_dir), args.label, "retrieval")
+    _print_retrieval(report, scores)
+    print(f"\nReport written to {path}")
+    return 0
+
+
+def _print_retrieval(report: dict, scores) -> None:
+    meta, summary = report["meta"], report["summary"]
+    overall = summary["overall"]
+    print(f"\nRetrieval: {meta['label']}  (mode={meta['mode']}, k={meta['k']}, {meta['embedding_model']})")
+    print(f"{overall['n']} answerable and {summary['unanswerable']['n']} unanswerable questions\n")
+
+    header = "".join(f"hit@{k:<4}" for k in KS) + "MRR"
+    print(f"{'':14}{header}")
+    print(f"{'overall':14}" + "".join(f"{_fmt(overall.get(f'hit@{k}')):<8}" for k in KS) + _fmt(overall.get("mrr")))
+    for category, block in summary["by_category"].items():
+        print(
+            f"{category:14}"
+            + "".join(f"{_fmt(block.get(f'hit@{k}')):<8}" for k in KS)
+            + f"{_fmt(block.get('mrr')):<7}(n={block['n']})"
+        )
+    lat = summary["latency_ms"]
+    print(f"\nlatency per query: mean {lat['mean']:.0f} ms, p50 {lat['p50']:.0f} ms, p95 {lat['p95']:.0f} ms")
+
+    sweep = report["threshold_sweep"]
+    print("\nRefusal cutoff (similarity threshold)")
+    print(f"{'cutoff':>8}{'answered':>10}{'false accepts':>15}")
+    for row in sweep["rows"]:
+        if row["threshold"] in {0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5} or row is sweep["recommended"]:
+            mark = "  <- recommended" if row is sweep["recommended"] else ""
+            print(f"{row['threshold']:>8.3f}{row['answer_rate']:>10.2f}{row['false_accept_rate']:>15.2f}{mark}")
+    print(f"Set RETRIEVAL_MIN_SCORE to about {sweep['recommended']['threshold']} (then re-check with the answers command).")
+
+    misses = [s for s in scores if s.answerable and not s.hit_at[report["meta"]["k"] if report["meta"]["k"] in KS else KS[-1]]]
+    if misses:
+        print(f"\nMisses within top {report['meta']['k']}:")
+        for s in misses:
+            top = ", ".join(f"{r['document']} ({r['score']:.2f})" for r in s.results[:3])
+            print(f"  {s.id} [{s.category}] top results: {top}")
+
+
+# --------------------------------------------------------------------------- #
+# answers (end to end + LLM judge)
+# --------------------------------------------------------------------------- #
+def _build_judge(model: str | None):
+    from api.llm.factory import get_llm
+
+    llm = get_llm()
+    if not model:
+        return llm
+    from api.llm.openai_provider import OpenAIProvider
+
+    if not hasattr(llm, "client"):
+        raise SystemExit("--judge-model is only supported with the OpenAI provider")
+    return OpenAIProvider(llm.client, model=model)
+
+
+def cmd_answers(args) -> int:
+    from api.core.config import app_config
+    from api.core.database import SessionLocal
+    from api.llm.factory import get_llm
+    from api.rag import Final, run_rag
+
+    dataset = load_dataset(args.questions)
+    questions = dataset.questions[: args.limit] if args.limit else dataset.questions
+    retriever = RETRIEVERS[args.mode]
+    workspace_id = uuid.UUID(args.workspace)
+    min_score = app_config.RETRIEVAL_MIN_SCORE if args.min_score is None else args.min_score
+    top_k = args.top_k or app_config.RETRIEVAL_TOP_K
+    llm, judge = get_llm(), _build_judge(args.judge_model)
+
+    records = []
+    with SessionLocal() as db:
+        for number, question in enumerate(questions, start=1):
+
+            def retrieve_fn(query, _db=db):
+                try:
+                    return [c for c in retriever(_db, workspace_id, query, top_k) if c.score >= min_score]
+                finally:
+                    _db.rollback()
+
+            started = time.perf_counter()
+            final = None
+            for event in run_rag(
+                question.question, [], retrieve=retrieve_fn, llm=llm, max_output_tokens=app_config.LLM_MAX_OUTPUT_TOKENS
+            ):
+                if isinstance(event, Final):
+                    final = event
+            latency = (time.perf_counter() - started) * 1000
+
+            record = {
+                "id": question.id,
+                "category": question.category,
+                "answerable": question.answerable,
+                "question": question.question,
+                "reference_answer": question.reference_answer,
+                "answer": final.answer,
+                "refused": final.refused,
+                "citations": [{"document": c.filename, "page": c.page_number, "heading": c.heading_path} for c in final.citations],
+                "retrieved": len(final.sources),
+                "latency_ms": round(latency, 1),
+                "prompt_tokens": final.usage.prompt_tokens,
+                "completion_tokens": final.usage.completion_tokens,
+                "judgement": None,
+            }
+
+            if question.answerable and not final.refused:
+                cited = {c.index for c in final.citations}
+                sources = [(i, s.content) for i, s in enumerate(final.sources, start=1) if i in cited] or [
+                    (i, s.content) for i, s in enumerate(final.sources, start=1)
+                ]
+                try:
+                    reply = judge.complete(
+                        build_judge_messages(question.question, question.reference_answer, final.answer, sources),
+                        max_tokens=1000,
+                    )
+                    verdict = parse_judgement(reply.text)
+                    record["judgement"] = {"correct": verdict.correct, "faithful": verdict.faithful, "reason": verdict.reason}
+                except (JudgeParseError, Exception) as exc:  # noqa: BLE001  keep going; the question is reported unjudged
+                    record["judge_error"] = str(exc)[:200]
+            elif question.answerable:
+                record["judgement"] = {"correct": False, "faithful": True, "reason": "The assistant declined to answer."}
+
+            records.append(record)
+            print(f"\r{number}/{len(questions)} questions", end="", flush=True)
+    print()
+
+    report = {
+        "meta": {**_meta(args, dataset, "answers"), "top_k": top_k, "min_score": min_score,
+                 "judge_model": args.judge_model or app_config.LLM_MODEL},
+        "summary": aggregate_answers(records),
+        "questions": records,
+    }
+    path = _write_report(report, Path(args.out_dir), args.label, "answers")
+    _print_answers(report)
+    print(f"\nReport written to {path}")
+    return 0
+
+
+def _print_answers(report: dict) -> None:
+    s, meta = report["summary"], report["meta"]
+    a, u = s["answerable"], s["unanswerable"]
+    print(f"\nAnswers: {meta['label']}  (model={meta['llm_model']}, judge={meta['judge_model']}, min_score={meta['min_score']})")
+    print(f"answerable ({a['n']}): correct {_fmt(a['correct'])}, faithful {_fmt(a['faithful'])}, "
+          f"cites a source {_fmt(a['cited_a_source'])}, wrongly refused {_fmt(a['wrongly_refused'])}")
+    print(f"unanswerable ({u['n']}): correctly refused {_fmt(u['correctly_refused'])}")
+    print(f"latency: mean {s['latency_ms']['mean']:.0f} ms   tokens: {s['tokens']['prompt']:,} prompt, {s['tokens']['completion']:,} completion")
+
+    failures = [
+        r for r in report["questions"]
+        if (r["answerable"] and (not r.get("judgement") or not r["judgement"]["correct"] or not r["judgement"]["faithful"]))
+        or (not r["answerable"] and not r["refused"])
+    ]
+    if failures:
+        print("\nTo review:")
+        for r in failures:
+            why = (r.get("judgement") or {}).get("reason") or r.get("judge_error") or ("should have refused" if not r["answerable"] else "")
+            print(f"  {r['id']} [{r['category']}] {r['question']}\n      -> {r['answer'][:140]!r}  ({why})")
+
+
+# --------------------------------------------------------------------------- #
+# compare
+# --------------------------------------------------------------------------- #
+def cmd_compare(args) -> int:
+    before, after = (json.loads(Path(p).read_text(encoding="utf-8")) for p in (args.before, args.after))
+    kind = before["meta"]["kind"]
+    if kind != after["meta"]["kind"]:
+        raise SystemExit("Both reports must be of the same kind (retrieval or answers)")
+    print(f"{kind}: {before['meta']['label']}  ->  {after['meta']['label']}\n")
+
+    def row(name: str, a, b, lower_is_better: bool = False) -> None:
+        if a is None or b is None:
+            return
+        delta = b - a
+        better = delta < 0 if lower_is_better else delta > 0
+        sign = "" if abs(delta) < 1e-9 else ("better" if better else "worse")
+        print(f"{name:26}{a:>9.3f}{b:>9.3f}{delta:>+9.3f}  {sign}")
+
+    print(f"{'':26}{'before':>9}{'after':>9}{'change':>9}")
+    if kind == "retrieval":
+        ov_a, ov_b = before["summary"]["overall"], after["summary"]["overall"]
+        for k in KS:
+            row(f"hit@{k}", ov_a.get(f"hit@{k}"), ov_b.get(f"hit@{k}"))
+        row("MRR", ov_a.get("mrr"), ov_b.get("mrr"))
+        row("latency p50 (ms)", before["summary"]["latency_ms"]["p50"], after["summary"]["latency_ms"]["p50"], True)
+        print("\nhit@5 by category")
+        for category, block in before["summary"]["by_category"].items():
+            other = after["summary"]["by_category"].get(category)
+            if other:
+                row(category, block.get("hit@5"), other.get("hit@5"))
+    else:
+        a, b = before["summary"], after["summary"]
+        row("correct", a["answerable"]["correct"], b["answerable"]["correct"])
+        row("faithful", a["answerable"]["faithful"], b["answerable"]["faithful"])
+        row("wrongly refused", a["answerable"]["wrongly_refused"], b["answerable"]["wrongly_refused"], True)
+        row("correctly refused", a["unanswerable"]["correctly_refused"], b["unanswerable"]["correctly_refused"])
+        row("latency mean (ms)", a["latency_ms"]["mean"], b["latency_ms"]["mean"], True)
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="python -m api.evaluation.run", description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def common(p):
+        p.add_argument("--workspace", required=True, help="workspace ID that holds the demo documents")
+        p.add_argument("--questions", default=str(DEFAULT_QUESTIONS))
+        p.add_argument("--mode", default="vector", choices=sorted(RETRIEVERS))
+        p.add_argument("--label", default="baseline", help="name for this run, used in the report file name")
+        p.add_argument("--out-dir", default=str(DEFAULT_REPORTS))
+
+    r = sub.add_parser("retrieval", help="score retrieval only (cheap: one embedding call per question)")
+    common(r)
+    r.add_argument("--k", type=int, default=10)
+    r.set_defaults(func=cmd_retrieval)
+
+    a = sub.add_parser("answers", help="run the full pipeline and grade answers with an LLM judge")
+    common(a)
+    a.add_argument("--limit", type=int, help="only the first N questions")
+    a.add_argument("--top-k", type=int, help="chunks passed to the model (default: RETRIEVAL_TOP_K)")
+    a.add_argument("--min-score", type=float, help="refusal cutoff (default: RETRIEVAL_MIN_SCORE)")
+    a.add_argument("--judge-model", help="use a different model as judge (OpenAI provider only)")
+    a.set_defaults(func=cmd_answers)
+
+    c = sub.add_parser("compare", help="show the change between two reports of the same kind")
+    c.add_argument("before")
+    c.add_argument("after")
+    c.set_defaults(func=cmd_compare)
+
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

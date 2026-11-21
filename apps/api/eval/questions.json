@@ -1,0 +1,708 @@
+{
+  "name": "Aldermoor demo pack",
+  "version": 1,
+  "description": "Gold questions for the generated demo documents in eval/demo_docs. A retrieved chunk counts as relevant when it comes from the expected document AND contains at least one of the listed phrases (case and whitespace are ignored).",
+  "questions": [
+    {
+      "id": "q01",
+      "category": "table",
+      "question": "How many days of annual leave does someone with 2 years of service get in 2026?",
+      "answerable": true,
+      "reference_answer": "22 days.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "1 to 3 years | 22 days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "paraphrase",
+      "question": "How many unused vacation days can I roll over into next year under the 2026 policy?",
+      "answerable": true,
+      "reference_answer": "Up to 10 unused days, which must be taken by 30 April.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "carry over up to 10 unused days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "keyword",
+      "question": "What is Form EX-14 for?",
+      "answerable": true,
+      "reference_answer": "Requesting a travel advance (cash paid before a trip).",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "form ex-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "factual",
+      "question": "Where do I submit expense claims, and how long do I have to do it?",
+      "answerable": true,
+      "reference_answer": "Through the Expenso portal, within 30 days of the expense date.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "within 30 days of the expense date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "paraphrase",
+      "question": "Do I need a receipt for a $20 lunch?",
+      "answerable": true,
+      "reference_answer": "No. A receipt is only required for expenses over $25.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "required for every expense over $25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "table",
+      "question": "Who has to approve a $3,000 expense claim?",
+      "answerable": true,
+      "reference_answer": "The Finance Director.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "$1,001 to $5,000 finance director"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "factual",
+      "question": "What is the nightly hotel limit in London?",
+      "answerable": true,
+      "reference_answer": "$250 per night, because London is a Tier 1 city.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "$250 in tier 1 cities"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "question": "Can I book business class for a long flight to a client conference?",
+      "answerable": true,
+      "reference_answer": "Only with written approval from the Chief Financial Officer. Premium economy is allowed for flights of 6 hours or more.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "business class requires written approval from the chief financial officer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "factual",
+      "question": "How long do I have to report a lost corporate card?",
+      "answerable": true,
+      "reference_answer": "Within 24 hours, to the Finance Helpdesk.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "finance helpdesk within 24 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "factual",
+      "question": "How quickly must I report a stolen laptop?",
+      "answerable": true,
+      "reference_answer": "Within 2 hours, to the Security Desk.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "security desk within 2 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "factual",
+      "question": "What is the minimum password length?",
+      "answerable": true,
+      "reference_answer": "14 characters.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "at least 14 characters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "paraphrase",
+      "question": "How fast do critical security vulnerabilities need to be fixed?",
+      "answerable": true,
+      "reference_answer": "Within 72 hours.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "critical vulnerabilities must be patched within 72 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "keyword",
+      "question": "What do I use Form SEC-7 for?",
+      "answerable": true,
+      "reference_answer": "To request Security team approval for new software.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "form sec-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "keyword",
+      "question": "Which command shows whether disk encryption is on for my Mac?",
+      "answerable": true,
+      "reference_answer": "fdesetup status",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "fdesetup status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "factual",
+      "question": "How many days a week can I work from home?",
+      "answerable": true,
+      "reference_answer": "Up to 3 days per week, after completing 3 months of employment.",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "up to 3 days per week"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "factual",
+      "question": "What hours do I need to be available regardless of where I work?",
+      "answerable": true,
+      "reference_answer": "Between 10:00 and 15:00 West Africa Time.",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "between 10:00 and 15:00 west africa time"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "paraphrase",
+      "question": "Does the company pay for me to buy a desk or monitor for working at home?",
+      "answerable": true,
+      "reference_answer": "Yes, there is a one-time home office stipend of $400.",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "one-time home office stipend of $400"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "factual",
+      "question": "How long can I work from another country?",
+      "answerable": true,
+      "reference_answer": "Up to 20 working days per calendar year, with People Team and Legal approval at least 30 days before the trip.",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "up to 20 working days per calendar year"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "factual",
+      "question": "What time should I arrive on my first day?",
+      "answerable": true,
+      "reference_answer": "9:00, at reception.",
+      "expected": [
+        {
+          "document": "onboarding-guide.docx",
+          "contains": [
+            "arrive at reception at 9:00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "factual",
+      "question": "How long is probation and when are the review meetings?",
+      "answerable": true,
+      "reference_answer": "Probation lasts 3 months, with reviews at 6 weeks and at 12 weeks.",
+      "expected": [
+        {
+          "document": "onboarding-guide.docx",
+          "contains": [
+            "at 6 weeks and at 12 weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "table",
+      "question": "Who do I contact about an IT problem?",
+      "answerable": true,
+      "reference_answer": "The IT Help Desk, extension 4000.",
+      "expected": [
+        {
+          "document": "onboarding-guide.docx",
+          "contains": [
+            "it help desk, extension 4000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "factual",
+      "question": "What share of health insurance does the company pay for my dependants?",
+      "answerable": true,
+      "reference_answer": "80%.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "80% for dependants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "factual",
+      "question": "How much does the company contribute to my pension?",
+      "answerable": true,
+      "reference_answer": "10% of basic salary (employees contribute 8%).",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "contributes 10% of basic salary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "factual",
+      "question": "How much is the yearly learning budget, and does it roll over?",
+      "answerable": true,
+      "reference_answer": "$750 per year. Unused budget does not roll over.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "learning budget of $750 per year"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "factual",
+      "question": "What is the employee referral bonus and when is it paid?",
+      "answerable": true,
+      "reference_answer": "$1,500, paid after the new hire completes their 3-month probation.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "bonus of $1,500"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "csv",
+      "question": "Which public holidays does the Nairobi office have in 2026?",
+      "answerable": true,
+      "reference_answer": "New Year's Day, Good Friday, Easter Monday, Workers' Day, Madaraka Day, Mashujaa Day, Jamhuri Day and Christmas Day, plus the year-end shutdown from 28 to 31 December.",
+      "expected": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "contains": [
+            "holiday: madaraka day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "csv",
+      "question": "Which office observes Democracy Day?",
+      "answerable": true,
+      "reference_answer": "Lagos.",
+      "expected": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "contains": [
+            "holiday: democracy day; offices: lagos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "csv",
+      "question": "Do I have to use annual leave for the year-end shutdown?",
+      "answerable": true,
+      "reference_answer": "No. The shutdown from 28 to 31 December is not deducted from annual leave.",
+      "expected": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "contains": [
+            "not deducted from annual leave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "csv",
+      "question": "Who is the Finance Director?",
+      "answerable": true,
+      "reference_answer": "Daniel Mwangi, based in Nairobi, extension 4101.",
+      "expected": [
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: finance director"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "csv",
+      "question": "What is the extension of the General Counsel?",
+      "answerable": true,
+      "reference_answer": "Oliver Hartley, extension 7001.",
+      "expected": [
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: general counsel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "category": "multi_doc",
+      "question": "How did annual leave for someone with 5 years of service change between 2025 and 2026?",
+      "answerable": true,
+      "reference_answer": "It went from 23 days to 25 days.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "4 to 6 years | 23 days"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "4 to 6 years | 25 days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "category": "multi_doc",
+      "question": "Compare parental leave for the primary caregiver in the 2025 and 2026 policies.",
+      "answerable": true,
+      "reference_answer": "12 weeks on full pay in 2025, 16 weeks on full pay in 2026.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "12 weeks of leave on full pay"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "16 weeks of leave on full pay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "category": "multi_doc",
+      "question": "What changed about sick leave between 2025 and 2026?",
+      "answerable": true,
+      "reference_answer": "Paid sick days rose from 10 to 12 per year, and a medical certificate is now needed after 2 consecutive working days instead of 3.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "10 paid sick days"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "12 paid sick days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "category": "multi_doc",
+      "question": "Who approves a $2,500 expense claim, and what is their extension?",
+      "answerable": true,
+      "reference_answer": "The Finance Director, Daniel Mwangi, extension 4101.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "$1,001 to $5,000 finance director"
+          ]
+        },
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: finance director"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "category": "multi_doc",
+      "question": "What are the deadlines for reporting a lost corporate card versus a lost laptop?",
+      "answerable": true,
+      "reference_answer": "A lost corporate card must be reported within 24 hours (Finance Helpdesk). A lost or stolen device must be reported within 2 hours (Security Desk).",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "finance helpdesk within 24 hours"
+          ]
+        },
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "security desk within 2 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "category": "paraphrase",
+      "question": "How much time off will I get when my baby arrives under the 2026 policy?",
+      "answerable": true,
+      "reference_answer": "16 weeks on full pay for the primary caregiver, and 4 weeks for the secondary caregiver.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "16 weeks of leave on full pay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "category": "paraphrase",
+      "question": "I'm too ill to work. How many paid days can I stay home each year in 2026?",
+      "answerable": true,
+      "reference_answer": "12 paid sick days per leave year.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "12 paid sick days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "category": "paraphrase",
+      "question": "What do I have to do if my phone or laptop goes missing?",
+      "answerable": true,
+      "reference_answer": "Report it to the Security Desk within 2 hours, by email or on extension 5000.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "security desk within 2 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "category": "paraphrase",
+      "question": "Will the company help me pay for a gym membership?",
+      "answerable": true,
+      "reference_answer": "Yes, it reimburses 50% of gym or fitness class fees, up to $40 per month.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "50% of gym or fitness class fees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "category": "paraphrase",
+      "question": "How far ahead do I have to ask before taking a week off in 2026?",
+      "answerable": true,
+      "reference_answer": "At least 7 working days in advance, through PeopleHub.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "at least 7 working days in advance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "category": "paraphrase",
+      "question": "What should I do if I think someone has broken into my work account?",
+      "answerable": true,
+      "reference_answer": "Report it to the Security Desk and do not investigate it yourself.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "report it to the security desk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "What is the company's sabbatical policy?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "Does the company provide a company car or a car allowance?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "What are the cafeteria opening hours at the Lagos office?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "How does the stock option vesting schedule work?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "question": "What is the dress code for client meetings?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    },
+    {
+      "id": "u06",
+      "category": "unanswerable",
+      "question": "Can I bring my dog to the office?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    },
+    {
+      "id": "u07",
+      "category": "unanswerable",
+      "question": "How much is the childcare allowance?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": []
+    }
+  ]
+}

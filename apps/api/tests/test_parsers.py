@@ -116,6 +116,25 @@ def test_pdf_pages_and_outline_headings():
     assert "twenty days" in parsed.sections[1].text
 
 
+def test_pdf_splits_a_page_at_its_headings():
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 80), "1. Health insurance")
+    page.insert_text((72, 110), "The company pays for health insurance for every employee.")
+    page.insert_text((72, 200), "2. Pension")
+    page.insert_text((72, 230), "The company contributes ten percent of basic salary.")
+    doc.set_toc([[1, "1. Health insurance", 1], [1, "2. Pension", 1]])
+    parsed = parse_document("p.pdf", doc.tobytes())
+
+    assert [(s.heading_path, s.page_number) for s in parsed.sections] == [
+        ("1. Health insurance", 1),
+        ("2. Pension", 1),
+    ]
+    assert "health insurance for every employee" in parsed.sections[0].text
+    assert "ten percent" in parsed.sections[1].text and "ten percent" not in parsed.sections[0].text
+    assert "1. Health insurance" not in parsed.sections[0].text  # heading lives in heading_path only
+
+
 def test_pdf_without_outline_still_parses():
     parsed = parse_document("p.pdf", _make_pdf(with_outline=False))
     assert parsed.sections[0].heading_path is None
