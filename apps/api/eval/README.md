@@ -74,3 +74,28 @@ selected with `--mode`, so each is scored on the same questions.
 - Questions are matched by phrases that must appear in a chunk of the expected document. If you
   change the parsers or chunking, `pytest apps/api/tests/test_evaluation.py` tells you whether
   every gold phrase still lands inside one chunk.
+
+## RAGAS as a second opinion
+
+`answers` grades with our own judge prompt. To check it against an established framework, score the
+same saved report with RAGAS (faithfulness, answer relevancy, context precision, context recall):
+
+```bash
+uv add --package api --dev "ragas==0.4.3" "langchain-community<0.4"   # dev only: not in the Docker image
+uv run --package api python -m api.evaluation.run answers --workspace <id> --label baseline   # saves the passages RAGAS needs
+uv run --package api python -m api.evaluation.run ragas eval/reports/<...>-baseline-answers.json --judge-model <model>
+```
+
+- It scores a **saved** report, so you can re-score with another judge without re-running the pipeline.
+- It prints how often RAGAS and our judge agree on "is this answer faithful?" and lists the
+  disagreements. Read those: each one is a case where one judge is wrong.
+- Refusals are not scored for faithfulness (a refusal makes no claims, so the score is arbitrary).
+  Our refusal metrics cover them.
+- Use a judge model that did **not** write the answers, to limit self-preference bias.
+- The judge settings default to `max_tokens=4096`. If your model rejects that parameter (some
+  reasoning models want `max_completion_tokens`), the report says so; pass
+  `--judge-setting max_tokens=none --judge-setting max_completion_tokens=4096`.
+- Cost: roughly a dozen small judge calls per answerable question (faithfulness 2, answer
+  relevancy 3 plus embeddings, context precision 1 per passage, recall 1).
+- ragas 0.4 changed its API twice in two years, so it is pinned. `tests/test_ragas_scorer.py`
+  checks that the metrics still accept the inputs we pass.

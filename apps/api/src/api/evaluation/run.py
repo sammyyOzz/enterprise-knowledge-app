@@ -3,6 +3,7 @@ Evaluation CLI. Run from the repo root on the host (it needs your .env values; s
 
     python -m api.evaluation.run retrieval --workspace <id> --label baseline
     python -m api.evaluation.run answers   --workspace <id> --label baseline
+    python -m api.evaluation.run ragas     eval/reports/<answers-report>.json
     python -m api.evaluation.run compare   eval/reports/<before>.json eval/reports/<after>.json
 
 Every run writes a JSON report to eval/reports/, so changes (hybrid search, reranking, new chunk
@@ -205,6 +206,7 @@ def cmd_answers(args) -> int:
                 "refused": final.refused,
                 "citations": [{"document": c.filename, "page": c.page_number, "heading": c.heading_path} for c in final.citations],
                 "retrieved": len(final.sources),
+                "contexts": [source.content for source in final.sources],  # in the order the model saw them
                 "latency_ms": round(latency, 1),
                 "prompt_tokens": final.usage.prompt_tokens,
                 "completion_tokens": final.usage.completion_tokens,
@@ -266,6 +268,105 @@ def _print_answers(report: dict) -> None:
 
 
 # --------------------------------------------------------------------------- #
+# ragas (second opinion on a saved answers report)
+# --------------------------------------------------------------------------- #
+def _parse_settings(pairs: list[str] | None) -> dict:
+    from api.evaluation.ragas_scorer import DEFAULT_JUDGE_SETTINGS
+
+    settings = dict(DEFAULT_JUDGE_SETTINGS)
+    for pair in pairs or []:
+        key, _, value = pair.partition("=")
+        if value.lower() == "none":
+            settings.pop(key, None)  # e.g. --judge-setting max_tokens=none
+        else:
+            try:
+                settings[key] = json.loads(value)
+            except json.JSONDecodeError:
+                settings[key] = value
+    return settings
+
+
+def cmd_ragas(args) -> int:
+    from importlib.metadata import version
+
+    from api.evaluation.ragas_scorer import (
+        ALL_METRICS,
+        aggregate_ragas,
+        build_judge,
+        build_metrics,
+        faithfulness_agreement,
+        score_records,
+    )
+
+    source = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    if source["meta"]["kind"] != "answers":
+        raise SystemExit("Pass an `answers` report (a file named ...-answers.json)")
+    records = source["questions"]
+    if any(r["answerable"] and "contexts" not in r for r in records):
+        raise SystemExit("This report predates saved passages. Re-run the `answers` command, then score the new report.")
+
+    settings = _parse_settings(args.judge_setting)
+    llm, embeddings = build_judge(args.judge_model, settings)
+    metrics = build_metrics(llm, embeddings)
+    print(f"Scoring {sum(1 for r in records if r['answerable'])} answerable questions with RAGAS {version('ragas')} ...")
+    rows = score_records(records, metrics, args.concurrency)
+
+    summary = aggregate_ragas(rows)
+    agreement = faithfulness_agreement(records, rows)
+    from api.core.config import app_config
+
+    report = {
+        "meta": {
+            "kind": "ragas",
+            "label": args.label,
+            "source_report": Path(args.report).name,
+            "judge_model": args.judge_model or app_config.LLM_MODEL,
+            "judge_settings": settings,
+            "ragas_version": version("ragas"),
+            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        },
+        "summary": summary,
+        "agreement_with_our_judge": agreement,
+        "questions": rows,
+    }
+    path = _write_report(report, Path(args.out_dir), args.label, "ragas")
+    _print_ragas(report, rows, records)
+    print(f"\nReport written to {path}")
+    return 0
+
+
+def _print_ragas(report: dict, rows: list[dict], records: list[dict]) -> None:
+    meta = report["meta"]
+    print(f"\nRAGAS {meta['ragas_version']} (judge={meta['judge_model']}) on {meta['source_report']}\n")
+    print(f"{'metric':36}{'mean':>7}{'scored':>8}{'failed':>8}")
+    for name in ("faithfulness", "answer_relevancy", "context_precision_with_reference", "context_recall"):
+        block = report["summary"][name]
+        print(f"{name:36}{_fmt(block['mean']):>7}{block['n']:>8}{block['failed']:>8}")
+
+    errors = [(r["id"], name, msg) for r in rows for name, msg in r["errors"].items()]
+    if errors:
+        print(f"\n{len(errors)} judge call(s) failed. First error: {errors[0][2]}")
+        print("If every call fails with a parameter error, adjust the judge settings, e.g. "
+              "--judge-setting max_tokens=none --judge-setting max_completion_tokens=4096")
+
+    agreement = report["agreement_with_our_judge"]
+    if agreement["compared"]:
+        print(f"\nFaithfulness: our judge and RAGAS agree on {agreement['agree']}/{agreement['compared']} "
+              f"answers ({agreement['agreement']:.0%}, RAGAS cutoff {agreement['cutoff']})")
+        for d in agreement["disagreements"]:
+            print(f"  {d['id']}: our judge faithful={d['our_judge_faithful']}, RAGAS={d['ragas_faithfulness']}\n"
+                  f"      {d['question']}\n      -> {d['answer'][:140]!r}")
+
+    scored = [(r["scores"].get("faithfulness"), r) for r in rows if "faithfulness" in r["scores"]]
+    low = sorted(scored, key=lambda x: x[0])[:3]
+    if low and low[0][0] < 1.0:
+        print("\nLowest faithfulness (read these answers yourself):")
+        by_id = {r["id"]: r for r in records}
+        for score, row in low:
+            print(f"  {row['id']} ({score:.2f}): {by_id[row['id']]['question']}")
+
+
+# --------------------------------------------------------------------------- #
 # compare
 # --------------------------------------------------------------------------- #
 def cmd_compare(args) -> int:
@@ -295,6 +396,11 @@ def cmd_compare(args) -> int:
             other = after["summary"]["by_category"].get(category)
             if other:
                 row(category, block.get("hit@5"), other.get("hit@5"))
+    elif kind == "ragas":
+        for name, block in before["summary"].items():
+            other = after["summary"].get(name)
+            if other:
+                row(name, block["mean"], other["mean"])
     else:
         a, b = before["summary"], after["summary"]
         row("correct", a["answerable"]["correct"], b["answerable"]["correct"])
@@ -329,6 +435,16 @@ def main() -> int:
     a.add_argument("--min-score", type=float, help="refusal cutoff (default: RETRIEVAL_MIN_SCORE)")
     a.add_argument("--judge-model", help="use a different model as judge (OpenAI provider only)")
     a.set_defaults(func=cmd_answers)
+
+    g = sub.add_parser("ragas", help="score a saved answers report with RAGAS (second opinion on answer quality)")
+    g.add_argument("report", help="path to an ...-answers.json report")
+    g.add_argument("--label", default="ragas")
+    g.add_argument("--out-dir", default=str(DEFAULT_REPORTS))
+    g.add_argument("--judge-model", help="judge model (default: LLM_MODEL). Prefer one that did NOT write the answers.")
+    g.add_argument("--judge-setting", action="append", metavar="NAME=VALUE",
+                   help="extra parameter for judge calls; repeatable; NAME=none removes a default (default: max_tokens=4096)")
+    g.add_argument("--concurrency", type=int, default=4, help="parallel judge calls")
+    g.set_defaults(func=cmd_ragas)
 
     c = sub.add_parser("compare", help="show the change between two reports of the same kind")
     c.add_argument("before")
