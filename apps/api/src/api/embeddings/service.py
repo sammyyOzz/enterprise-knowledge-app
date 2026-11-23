@@ -8,6 +8,7 @@ user-safe errors.
 """
 
 import logging
+import re
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -36,12 +37,23 @@ class EmbeddedBatch:
     tokens: int  # tokens billed for this batch
 
 
-def build_embedding_text(heading_path: str | None, content: str) -> str:
+def document_label(filename: str) -> str:
+    """'leave-policy-2026.docx' -> 'leave policy 2026'."""
+    stem = filename.rsplit(".", 1)[0] if "." in filename else filename
+    return re.sub(r"[-_\s]+", " ", stem).strip()
+
+
+def build_embedding_text(
+    heading_path: str | None, content: str, document_label: str | None = None
+) -> str:
     """
-    What actually gets embedded. Prefixing the heading path gives short or ambiguous chunks
-    their context ("Leave Policy > Annual Leave" + "20 days per year").
+    What actually gets embedded: the document, its section path, then the passage. Without the
+    document name, the same table in the 2025 and 2026 policies is nearly identical text and the
+    two are easily confused; without the section path, a short passage like "20 days per year"
+    has no context.
     """
-    return f"{heading_path}\n\n{content}" if heading_path else content
+    header = " > ".join(part for part in (document_label, heading_path) if part)
+    return f"{header}\n\n{content}" if header else content
 
 
 def plan_batches(

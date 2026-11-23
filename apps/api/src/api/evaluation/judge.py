@@ -7,13 +7,13 @@ from statistics import mean
 
 from api.llm.base import LLMMessage
 
-JUDGE_SYSTEM = """You are a strict grader for an AI assistant that answers questions from company documents.
+JUDGE_SYSTEM = """You are a strict but fair grader for an AI assistant that answers questions from company documents.
 
-You will be given a question, a reference answer written by a human, the assistant's answer, and the source passages the assistant relied on.
+You will be given a question, a reference answer listing the key facts, the assistant's answer, and the source passages the assistant was shown. Each passage starts with a line naming its file, page and section.
 
-Judge two things:
-- correct: the answer states the key facts of the reference answer and does not contradict them. Extra correct detail is fine. A refusal to answer is NOT correct.
-- faithful: every factual claim in the answer is supported by the source passages. If the answer only declines to answer, faithful is true.
+Judge two things SEPARATELY:
+- correct: the answer contains the key facts of the reference answer and does not contradict them. Extra detail is fine as long as the sources support it; do NOT mark an answer incorrect just because it says more than the reference. Mark it incorrect only if a key fact is missing or wrong. A refusal to answer is not correct.
+- faithful: are the claims the answer makes supported by the source passages (including the file, page and section named in each passage's first line)? Judge only what the answer asserts. Leaving something out does NOT make an answer unfaithful. If the answer only declines to answer, faithful is true.
 
 Reply with ONLY a JSON object, no other text:
 {"correct": true or false, "faithful": true or false, "reason": "one short sentence"}"""

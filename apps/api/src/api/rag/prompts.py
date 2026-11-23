@@ -36,6 +36,20 @@ def format_source(number: int, source: RetrievedChunk) -> str:
     return f"<source {' '.join(attrs)}>\n{body}\n</source>"
 
 
+def describe_source(source: RetrievedChunk) -> str:
+    """
+    A passage together with where it came from, as the model saw it. Evaluation tools that only
+    receive passage text (RAGAS, our judge) need this too, or claims that rest on the file name
+    or section ("the 2026 policy says...") look unsupported.
+    """
+    parts = [f"File: {source.filename}"]
+    if source.page_number:
+        parts.append(f"Page: {source.page_number}")
+    if source.heading_path:
+        parts.append(f"Section: {source.heading_path}")
+    return " | ".join(parts) + "\n" + source.content
+
+
 def build_messages(
     question: str,
     history: list[tuple[str, str]],

@@ -70,6 +70,7 @@ class Config(BaseSettings):
     RETRIEVAL_TOP_K: int = 6
     RETRIEVAL_MIN_SCORE: float = 0.25
     CHAT_HISTORY_MESSAGES: int = 6
+    RETRIEVAL_MODE: str = "vector"
 
     # ================================
     # AUTH

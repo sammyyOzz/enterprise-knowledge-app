@@ -44,6 +44,7 @@ class QuestionScore:
     id: str
     category: str
     answerable: bool
+    n_expected: int
     first_rank: int | None
     hit_at: dict[int, bool]
     coverage_at: dict[int, float]
@@ -57,6 +58,7 @@ class QuestionScore:
             "id": self.id,
             "category": self.category,
             "answerable": self.answerable,
+            "n_expected": self.n_expected,
             "first_rank": self.first_rank,
             "hit": {str(k): v for k, v in self.hit_at.items()},
             "coverage": {str(k): round(v, 4) for k, v in self.coverage_at.items()},
@@ -103,6 +105,7 @@ def score_question(
         id=question.id,
         category=question.category,
         answerable=question.answerable,
+        n_expected=n_expected,
         first_rank=min(found) if found else None,
         hit_at={k: bool(n_expected) and all(r is not None and r <= k for r in expectation_ranks) for k in ks},
         coverage_at={
@@ -129,7 +132,10 @@ def _block(items: list[QuestionScore], ks: tuple[int, ...]) -> dict:
     out: dict = {"n": len(items)}
     if items:
         for k in ks:
-            out[f"hit@{k}"] = round(mean(1.0 if s.hit_at[k] else 0.0 for s in items), 4)
+            # hit@k is only defined for questions with at most k expected passages: a question
+            # that needs two documents cannot be fully answered from the top 1 result.
+            eligible = [s for s in items if s.n_expected <= k]
+            out[f"hit@{k}"] = round(mean(1.0 if s.hit_at[k] else 0.0 for s in eligible), 4) if eligible else None
             out[f"coverage@{k}"] = round(mean(s.coverage_at[k] for s in items), 4)
         out["mrr"] = round(mean((1 / s.first_rank) if s.first_rank else 0.0 for s in items), 4)
     return out
@@ -163,12 +169,18 @@ def threshold_sweep(
     answerable_best: list[float | None],
     unanswerable_top: list[float | None],
     thresholds: list[float] | None = None,
+    min_answer_rate: float = 0.95,
 ) -> dict:
     """
-    For each candidate similarity cutoff, how many answerable questions would still get their
-    relevant passage ("answer rate") versus how many unanswerable questions would still get
-    something past the filter ("false accept rate"). The recommended cutoff maximises
-    answer_rate - false_accept_rate; among ties it takes the middle one.
+    For each candidate similarity cutoff: how many answerable questions would still get their
+    relevant passage ("answer rate") and how many unanswerable ones would still get something
+    past the filter ("false accept rate").
+
+    Recommended cutoff: the HIGHEST one that still answers at least `min_answer_rate` of the
+    answerable questions. A cutoff that wrongly blocks a real answer is worse than one that lets
+    an irrelevant passage through, because the model can still decline when the passages don't
+    answer the question, but it can never answer from a passage it was never shown.
+    `youden_best` is the cutoff that best separates the two groups regardless of that asymmetry.
     """
     thresholds = thresholds or [round(0.10 + 0.025 * i, 3) for i in range(25)]  # 0.10 .. 0.70
 
@@ -186,6 +198,19 @@ def threshold_sweep(
                 "j": round(answer_rate - false_accept, 4),
             }
         )
-    best = max(r["j"] for r in rows)
-    tied = [r for r in rows if abs(r["j"] - best) < 1e-9]
-    return {"rows": rows, "recommended": tied[len(tied) // 2]}
+
+    reachable = [r for r in rows if r["answer_rate"] >= min_answer_rate]
+    if reachable:
+        recommended = reachable[-1]
+    else:  # the target can't be met: take the highest cutoff that loses the fewest answers
+        best_rate = max(r["answer_rate"] for r in rows)
+        recommended = [r for r in rows if r["answer_rate"] == best_rate][-1]
+
+    best_j = max(r["j"] for r in rows)
+    tied = [r for r in rows if abs(r["j"] - best_j) < 1e-9]
+    return {
+        "rows": rows,
+        "recommended": recommended,
+        "target_answer_rate": min_answer_rate,
+        "youden_best": tied[len(tied) // 2],
+    }

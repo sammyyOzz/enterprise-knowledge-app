@@ -42,7 +42,13 @@ def _vector_retriever(db, workspace_id, query, k):
     return retrieve(db, workspace_id, query, k=k, min_score=-1.0)  # no cutoff: we measure raw ranking
 
 
-RETRIEVERS: dict[str, Callable] = {"vector": _vector_retriever}
+def _hybrid_retriever(db, workspace_id, query, k):
+    from api.retrieval.hybrid import retrieve_hybrid
+
+    return retrieve_hybrid(db, workspace_id, query, k=k, min_score=-1.0)
+
+
+RETRIEVERS: dict[str, Callable] = {"vector": _vector_retriever, "hybrid": _hybrid_retriever}
 
 
 def _fmt(value, digits: int = 2) -> str:
@@ -137,7 +143,14 @@ def _print_retrieval(report: dict, scores) -> None:
         if row["threshold"] in {0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5} or row is sweep["recommended"]:
             mark = "  <- recommended" if row is sweep["recommended"] else ""
             print(f"{row['threshold']:>8.3f}{row['answer_rate']:>10.2f}{row['false_accept_rate']:>15.2f}{mark}")
-    print(f"Set RETRIEVAL_MIN_SCORE to about {sweep['recommended']['threshold']} (then re-check with the answers command).")
+    rec, best = sweep["recommended"], sweep["youden_best"]
+    print(
+        f"Highest cutoff that still answers {sweep['target_answer_rate']:.0%} of questions: {rec['threshold']} "
+        f"(answers {rec['answer_rate']:.0%}, lets {rec['false_accept_rate']:.0%} of unanswerable questions through)."
+    )
+    if best["threshold"] != rec["threshold"]:
+        print(f"Best separation of the two groups would be {best['threshold']}, but it would block "
+              f"{1 - best['answer_rate']:.0%} of answerable questions. The model also refuses on its own, so check the answers command.")
 
     misses = [s for s in scores if s.answerable and not s.hit_at[report["meta"]["k"] if report["meta"]["k"] in KS else KS[-1]]]
     if misses:
@@ -168,6 +181,7 @@ def cmd_answers(args) -> int:
     from api.core.database import SessionLocal
     from api.llm.factory import get_llm
     from api.rag import Final, run_rag
+    from api.rag.prompts import describe_source
 
     dataset = load_dataset(args.questions)
     questions = dataset.questions[: args.limit] if args.limit else dataset.questions
@@ -206,7 +220,7 @@ def cmd_answers(args) -> int:
                 "refused": final.refused,
                 "citations": [{"document": c.filename, "page": c.page_number, "heading": c.heading_path} for c in final.citations],
                 "retrieved": len(final.sources),
-                "contexts": [source.content for source in final.sources],  # in the order the model saw them
+                "contexts": [describe_source(source) for source in final.sources],  # as the model saw them
                 "latency_ms": round(latency, 1),
                 "prompt_tokens": final.usage.prompt_tokens,
                 "completion_tokens": final.usage.completion_tokens,
@@ -215,8 +229,8 @@ def cmd_answers(args) -> int:
 
             if question.answerable and not final.refused:
                 cited = {c.index for c in final.citations}
-                sources = [(i, s.content) for i, s in enumerate(final.sources, start=1) if i in cited] or [
-                    (i, s.content) for i, s in enumerate(final.sources, start=1)
+                sources = [(i, describe_source(s)) for i, s in enumerate(final.sources, start=1) if i in cited] or [
+                    (i, describe_source(s)) for i, s in enumerate(final.sources, start=1)
                 ]
                 try:
                     reply = judge.complete(

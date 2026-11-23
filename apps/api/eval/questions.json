@@ -1,7 +1,7 @@
 {
   "name": "Aldermoor demo pack",
-  "version": 1,
-  "description": "Gold questions for the generated demo documents in eval/demo_docs. A retrieved chunk counts as relevant when it comes from the expected document AND contains at least one of the listed phrases (case and whitespace are ignored).",
+  "version": 2,
+  "description": "Gold questions for the generated demo documents in eval/demo_docs. A retrieved chunk counts as relevant when it comes from the expected document AND contains at least one of the listed phrases (case and whitespace are ignored). v2: q29's reference answer trimmed to what the question asks.",
   "questions": [
     {
       "id": "q01",
@@ -428,7 +428,7 @@
       "category": "csv",
       "question": "Who is the Finance Director?",
       "answerable": true,
-      "reference_answer": "Daniel Mwangi, based in Nairobi, extension 4101.",
+      "reference_answer": "Daniel Mwangi.",
       "expected": [
         {
           "document": "office-directory.csv",

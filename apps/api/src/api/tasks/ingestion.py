@@ -19,7 +19,7 @@ import api.models  # noqa: F401  (registers all models)
 from api.chunking import chunk_document, get_token_counter
 from api.core.config import app_config
 from api.core.database import SessionLocal
-from api.embeddings import EmbeddingError, EmbeddingUnavailable, build_embedding_text
+from api.embeddings import EmbeddingError, EmbeddingUnavailable, build_embedding_text, document_label
 from api.embeddings.openai_client import get_embedder
 from api.enums.enums import IngestionStage, JobStatus, ProcessingStatus
 from api.models.chunk import Chunk
@@ -31,6 +31,7 @@ from api.utils.storage import download_file
 logger = logging.getLogger(__name__)
 
 UNEXPECTED_ERROR_MESSAGE = "Processing failed unexpectedly. Please try again or contact support."
+MAX_CHUNKS_PER_DOCUMENT = 10_000  # cost/time guard for embedding
 
 
 def _now() -> datetime:
@@ -108,10 +109,10 @@ def process_document_version(job_id: str) -> None:
             )
             if not chunks:
                 raise ParsingError("Document has no content to index")
-            if len(chunks) > app_config.MAX_CHUNKS_PER_DOCUMENT:
+            if len(chunks) > MAX_CHUNKS_PER_DOCUMENT:
                 raise ParsingError(
                     f"Document is too large to index ({len(chunks):,} chunks; "
-                    f"the limit is {app_config.MAX_CHUNKS_PER_DOCUMENT:,})"
+                    f"the limit is {MAX_CHUNKS_PER_DOCUMENT:,})"
                 )
             logger.info(
                 "Job %s: %s -> %d sections, %d chunks (avg %d tokens, max %d)",
@@ -143,7 +144,8 @@ def process_document_version(job_id: str) -> None:
 
             # ---- 3. embed ----------------------------------------------------
             embedder = get_embedder()
-            texts = [build_embedding_text(c.heading_path, c.content) for c in chunks]
+            label = document_label(filename)
+            texts = [build_embedding_text(c.heading_path, c.content, label) for c in chunks]
             total_tokens = 0
             for batch in embedder.iter_embeddings(texts):
                 db.execute(

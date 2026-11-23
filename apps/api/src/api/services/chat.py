@@ -20,7 +20,7 @@ from api.llm.factory import get_llm
 from api.models.conversation import Conversation
 from api.models.message import Message
 from api.rag import Final, Token, run_rag
-from api.retrieval.search import retrieve
+from api.retrieval.dispatch import retrieve
 
 logger = logging.getLogger(__name__)
 

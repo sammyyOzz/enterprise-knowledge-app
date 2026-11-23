@@ -99,3 +99,31 @@ uv run --package api python -m api.evaluation.run ragas eval/reports/<...>-basel
   relevancy 3 plus embeddings, context precision 1 per passage, recall 1).
 - ragas 0.4 changed its API twice in two years, so it is pinned. `tests/test_ragas_scorer.py`
   checks that the metrics still accept the inputs we pass.
+
+## Experiments: changing retrieval, measured
+
+Always change one thing at a time, and run the retrieval report for each so the numbers can be compared.
+
+```bash
+# 0. baseline BEFORE changing anything (also run `answers` and `ragas` on it)
+python -m api.evaluation.run retrieval --workspace <id> --label baseline
+
+# A. put the document name into what gets embedded, then re-embed what is already stored
+python -m api.scripts.reembed --dry-run          # token count first
+python -m api.scripts.reembed
+python -m api.evaluation.run retrieval --workspace <id> --label contextual
+
+# B. add keyword search next to the vectors (no re-embedding or migration needed)
+python -m api.evaluation.run retrieval --workspace <id> --label contextual-hybrid --mode hybrid
+
+python -m api.evaluation.run compare eval/reports/<baseline>.json eval/reports/<contextual-hybrid>.json
+```
+
+`reembed` runs inside the `api` container (`docker compose exec api python -m api.scripts.reembed`) or on
+your machine with the same environment as the evaluation commands. When a change wins, set
+`RETRIEVAL_MODE=hybrid` for the app. New uploads already embed with the document name.
+
+Metric definitions changed in dataset v2: hit@k now counts only questions that can be fully
+answered within k results (a question needing two documents cannot be a hit at k=1), so re-run your
+baseline instead of comparing with older reports. The refusal-cutoff recommendation is also
+different: it is the highest cutoff that still answers 95% of answerable questions.

@@ -6,6 +6,7 @@ from api.embeddings.service import (
     EmbeddingError,
     EmbeddingUnavailable,
     build_embedding_text,
+    document_label,
     plan_batches,
 )
 
@@ -15,5 +16,6 @@ __all__ = [
     "EmbeddingError",
     "EmbeddingUnavailable",
     "build_embedding_text",
+    "document_label",
     "plan_batches",
 ]
