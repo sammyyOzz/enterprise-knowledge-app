@@ -172,7 +172,7 @@ def _parse_temperature(value: str) -> float | None:
         raise argparse.ArgumentTypeError("expected a number, or 'off' to send none") from None
 
 
-def _eval_llm(model: str | None, temperature: float | None):
+def _eval_llm(model: str | None, temperature: float | None, *, model_flag: str = "--judge-model"):
     """
     The configured LLM, optionally with another model, at the evaluation's temperature. A fixed
     temperature (0 by default) makes runs repeatable enough to compare small changes such as a
@@ -183,8 +183,10 @@ def _eval_llm(model: str | None, temperature: float | None):
 
     llm = get_llm()
     if not isinstance(llm, OpenAIProvider):
-        if model:
+        if model and model_flag == "--judge-model":
             raise SystemExit("--judge-model is only supported with the OpenAI provider")
+        if model:
+            print(f"Note: {model_flag} is not supported for provider '{llm.name}'; using {llm.model}.")
         if temperature is not None:
             print(f"Note: --temperature is not supported for provider '{llm.name}'; using its default.")
         return llm
@@ -210,6 +212,8 @@ def cmd_answers(args) -> int:
     top_k = args.top_k or app_config.RETRIEVAL_TOP_K
     follow_up = app_config.RETRIEVAL_FOLLOW_UP if args.follow_up is None else args.follow_up
     llm, judge = _eval_llm(None, args.temperature), _eval_llm(args.judge_model, args.temperature)
+    follow_up_model = app_config.LLM_FOLLOW_UP_MODEL if args.follow_up_model is None else args.follow_up_model
+    follow_up_llm = _eval_llm(follow_up_model or None, args.temperature, model_flag="--follow-up-model")
 
     records = []
     with SessionLocal() as db:
@@ -226,6 +230,7 @@ def cmd_answers(args) -> int:
             for event in run_rag(
                 question.question, [], retrieve=retrieve_fn, llm=llm,
                 max_output_tokens=app_config.LLM_MAX_OUTPUT_TOKENS, follow_up=follow_up,
+                follow_up_llm=follow_up_llm,
             ):
                 if isinstance(event, Final):
                     final = event
@@ -246,6 +251,8 @@ def cmd_answers(args) -> int:
                 "latency_ms": round(latency, 1),
                 "prompt_tokens": final.usage.prompt_tokens,
                 "completion_tokens": final.usage.completion_tokens,
+                "follow_up_prompt_tokens": final.follow_up_usage.prompt_tokens,
+                "follow_up_completion_tokens": final.follow_up_usage.completion_tokens,
                 "judgement": None,
             }
 
@@ -273,7 +280,7 @@ def cmd_answers(args) -> int:
     report = {
         "meta": {**_meta(args, dataset, "answers"), "top_k": top_k, "min_score": min_score,
                  "judge_model": args.judge_model or app_config.LLM_MODEL, "temperature": args.temperature,
-                 "follow_up": follow_up},
+                 "follow_up": follow_up, "follow_up_model": follow_up_llm.model if follow_up else None},
         "summary": aggregate_answers(records),
         "questions": records,
     }
@@ -292,6 +299,9 @@ def _print_answers(report: dict) -> None:
           f"cites a source {_fmt(a['cited_a_source'])}, wrongly refused {_fmt(a['wrongly_refused'])}")
     print(f"unanswerable ({u['n']}): correctly refused {_fmt(u['correctly_refused'])}")
     print(f"latency: mean {s['latency_ms']['mean']:.0f} ms   tokens: {s['tokens']['prompt']:,} prompt, {s['tokens']['completion']:,} completion")
+    if s["tokens"].get("follow_up_prompt"):
+        print(f"follow-up check ({meta.get('follow_up_model')}): {s['tokens']['follow_up_prompt']:,} prompt, "
+              f"{s['tokens']['follow_up_completion']:,} completion tokens")
 
     failures = [
         r for r in report["questions"]
@@ -474,6 +484,7 @@ def main() -> int:
     a.add_argument("--judge-model", help="use a different model as judge (OpenAI provider only)")
     a.add_argument("--follow-up", action=argparse.BooleanOptionalAction, default=None,
                    help="second retrieval hop for facts the first results point to (default: RETRIEVAL_FOLLOW_UP)")
+    a.add_argument("--follow-up-model", help="model for the follow-up check ('' = LLM_MODEL; default: LLM_FOLLOW_UP_MODEL)")
     a.add_argument("--temperature", type=_parse_temperature, default=0.0,
                    help="temperature for the answering model and the judge (default 0, for repeatable runs); "
                         "'off' sends none, which reasoning models require")

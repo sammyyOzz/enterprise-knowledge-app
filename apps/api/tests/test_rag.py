@@ -179,7 +179,8 @@ def test_follow_up_adds_new_chunks_from_each_query():
     # the duplicate is skipped and only FOLLOW_UP_PER_QUERY (2) new chunks are kept
     assert [s.content for s in final.sources] == [first[0].content, directory[1].content, "a"]
     assert "Daniel Mwangi" in llm.stream_calls[0][-1].content
-    assert (final.usage.prompt_tokens, final.usage.completion_tokens) == (150, 12)  # follow-up call counted
+    assert (final.usage.prompt_tokens, final.usage.completion_tokens) == (100, 7)  # answer call only
+    assert (final.follow_up_usage.prompt_tokens, final.follow_up_usage.completion_tokens) == (50, 5)
 
 
 def test_follow_up_none_keeps_first_results():
@@ -191,6 +192,24 @@ def test_follow_up_none_keeps_first_results():
 def test_follow_up_failure_answers_from_first_results():
     _, _, final = run(llm=FakeLLM(fail_complete=True), follow_up=True)
     assert not final.refused and len(final.sources) == 1
+
+
+def test_follow_up_check_uses_its_own_model():
+    main, checker = FakeLLM(), FakeLLM(follow_up="NONE")
+    events = list(run_rag("q", [], retrieve=lambda q: [source()], llm=main, max_output_tokens=50,
+                          follow_up=True, follow_up_llm=checker))
+    assert isinstance(events[-1], Final)
+    assert len(checker.complete_calls) == 1 and main.complete_calls == []
+    assert len(main.stream_calls) == 1 and checker.stream_calls == []
+
+
+def test_with_model_shares_client_and_temperature():
+    from api.llm.factory import with_model
+
+    base = OpenAIProvider(object(), model="big", reasoning_effort="low", temperature=0.0)
+    small = with_model(base, "small")
+    assert (small.model, small.client, small.temperature, small.reasoning_effort) == ("small", base.client, 0.0, None)
+    assert with_model(base, None) is base and with_model(base, "big") is base
 
 
 def test_follow_up_is_skipped_when_nothing_was_retrieved():

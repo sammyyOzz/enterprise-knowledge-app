@@ -87,5 +87,7 @@ def aggregate_answers(records: list[dict]) -> dict:
         "tokens": {
             "prompt": sum(r.get("prompt_tokens") or 0 for r in records),
             "completion": sum(r.get("completion_tokens") or 0 for r in records),
+            "follow_up_prompt": sum(r.get("follow_up_prompt_tokens") or 0 for r in records),
+            "follow_up_completion": sum(r.get("follow_up_completion_tokens") or 0 for r in records),
         },
     }

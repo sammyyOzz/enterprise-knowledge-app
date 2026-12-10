@@ -34,6 +34,19 @@ PROVIDERS: dict[str, Callable[[], LLMProvider]] = {
 }
 
 
+def with_model(llm: LLMProvider, model: str | None) -> LLMProvider:
+    """The same provider and client with another model. Unsupported providers keep their own."""
+    if not model or model == llm.model or not isinstance(llm, OpenAIProvider):
+        return llm
+    return OpenAIProvider(llm.client, model=model, temperature=llm.temperature)
+
+
+@lru_cache(maxsize=1)
+def get_follow_up_llm() -> LLMProvider:
+    """The model for the follow-up retrieval check (LLM_FOLLOW_UP_MODEL, default: the main model)."""
+    return with_model(get_llm(), app_config.LLM_FOLLOW_UP_MODEL)
+
+
 @lru_cache(maxsize=1)
 def get_llm() -> LLMProvider:
     name = app_config.LLM_PROVIDER.strip().lower()

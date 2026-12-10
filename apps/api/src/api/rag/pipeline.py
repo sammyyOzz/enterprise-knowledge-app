@@ -42,8 +42,9 @@ class Final:
     refused: bool  # True = no reliable, source-backed answer was given
     standalone_query: str
     sources: list[RetrievedChunk] = field(default_factory=list)
-    usage: Usage = field(default_factory=Usage)
+    usage: Usage = field(default_factory=Usage)  # the answering model's call
     follow_up_queries: list[str] = field(default_factory=list)
+    follow_up_usage: Usage = field(default_factory=Usage)  # the follow-up check, often a different model
 
 
 def _standalone_query(question: str, history: list[tuple[str, str]], llm: LLMProvider) -> str:
@@ -77,7 +78,7 @@ def _follow_up(
     sources: list[RetrievedChunk],
     retrieve: Callable[[str], list[RetrievedChunk]],
     llm: LLMProvider,
-) -> tuple[list[str], list[RetrievedChunk], Usage]:
+) -> tuple[list[str], list[RetrievedChunk], Usage]:  # llm here is the follow-up model
     """
     Second retrieval hop, for questions whose answer is split across documents and the link is
     only visible in the first results: "who approves a $2,500 claim, and what is their extension?"
@@ -106,13 +107,6 @@ def _follow_up(
     return queries, extra, reply.usage
 
 
-def _add_usage(a: Usage, b: Usage) -> Usage:
-    def total(x, y):
-        return None if x is None and y is None else (x or 0) + (y or 0)
-
-    return Usage(total(a.prompt_tokens, b.prompt_tokens), total(a.completion_tokens, b.completion_tokens))
-
-
 def run_rag(
     question: str,
     history: list[tuple[str, str]],
@@ -121,7 +115,9 @@ def run_rag(
     llm: LLMProvider,
     max_output_tokens: int,
     follow_up: bool = False,
+    follow_up_llm: LLMProvider | None = None,
 ) -> Iterator[Token | Final]:
+    """`follow_up_llm` runs the follow-up check (default: `llm`)."""
     standalone = _standalone_query(question, history, llm)
     sources = retrieve(standalone)
 
@@ -139,7 +135,7 @@ def run_rag(
     follow_up_queries: list[str] = []
     follow_up_usage = Usage()
     if follow_up:
-        follow_up_queries, extra, follow_up_usage = _follow_up(standalone, sources, retrieve, llm)
+        follow_up_queries, extra, follow_up_usage = _follow_up(standalone, sources, retrieve, follow_up_llm or llm)
         sources = sources + extra
 
     messages = build_messages(question, history, sources)
@@ -160,6 +156,7 @@ def run_rag(
         refused=not citations,
         standalone_query=standalone,
         sources=sources,
-        usage=_add_usage(usage, follow_up_usage) if follow_up else usage,
+        usage=usage,
         follow_up_queries=follow_up_queries,
+        follow_up_usage=follow_up_usage,
     )

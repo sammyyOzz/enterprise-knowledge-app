@@ -16,7 +16,7 @@ from api.core.database import SessionLocal
 from api.embeddings import EmbeddingError
 from api.enums.chat import MessageRole
 from api.llm.base import LLMError
-from api.llm.factory import get_llm
+from api.llm.factory import get_follow_up_llm, get_llm
 from api.models.conversation import Conversation
 from api.models.message import Message
 from api.rag import Final, Token, run_rag
@@ -122,6 +122,7 @@ def stream_answer(
                 llm=llm,
                 max_output_tokens=app_config.LLM_MAX_OUTPUT_TOKENS,
                 follow_up=app_config.RETRIEVAL_FOLLOW_UP,
+                follow_up_llm=get_follow_up_llm(),
             ):
                 if isinstance(event, Token):
                     yield {"type": "token", "text": event.text}

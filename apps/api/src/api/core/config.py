@@ -71,6 +71,9 @@ class Config(BaseSettings):
     RETRIEVAL_MIN_SCORE: float = 0.2  # eval: 0.3+ refused answerable questions; the model refuses unanswerable ones itself
     CHAT_HISTORY_MESSAGES: int = 6
     RETRIEVAL_FOLLOW_UP: bool = True  # second search for facts the first results point to (one extra LLM call)
+    # Model for that check; empty = LLM_MODEL. gpt-4.1-mini was tried and rejected: it issued queries
+    # for 22/48 eval questions (vs 2), added noise chunks and was slower overall. See eval/README.md.
+    LLM_FOLLOW_UP_MODEL: str | None = None
     RETRIEVAL_MODE: str = "hybrid"  # weighted RRF; see retrieval/fusion.py
 
     # ================================
