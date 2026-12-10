@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "kind": "csv-chunking",
+    "label": "heldout",
+    "dataset": "Aldermoor held-out set v1",
+    "timestamp": "2026-12-10T15:13:30+00:00",
+    "k": 10,
+    "embedding_model": "text-embedding-3-small"
+  },
+  "summary": {
+    "20": {
+      "chunks": 61,
+      "overall": {
+        "n": 32,
+        "hit@1": 0.8333,
+        "coverage@1": 0.7344,
+        "hit@3": 0.9062,
+        "coverage@3": 0.9531,
+        "hit@5": 0.9375,
+        "coverage@5": 0.9688,
+        "hit@10": 0.9375,
+        "coverage@10": 0.9688,
+        "mrr": 0.9167
+      },
+      "by_category": {
+        "csv": {
+          "n": 4,
+          "hit@1": 0.75,
+          "coverage@1": 0.75,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.875
+        },
+        "factual": {
+          "n": 4,
+          "hit@1": 1.0,
+          "coverage@1": 1.0,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 4,
+          "hit@1": 0.75,
+          "coverage@1": 0.75,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.8333
+        },
+        "multi_doc": {
+          "n": 8,
+          "hit@1": null,
+          "coverage@1": 0.4375,
+          "hit@3": 0.625,
+          "coverage@3": 0.8125,
+          "hit@5": 0.75,
+          "coverage@5": 0.875,
+          "hit@10": 0.75,
+          "coverage@10": 0.875,
+          "mrr": 0.9375
+        },
+        "paraphrase": {
+          "n": 8,
+          "hit@1": 0.875,
+          "coverage@1": 0.875,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.9375
+        },
+        "table": {
+          "n": 4,
+          "hit@1": 0.75,
+          "coverage@1": 0.75,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.875
+        }
+      },
+      "latency_ms": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "unanswerable": {
+        "n": 8,
+        "mean_top_score": 0.4247,
+        "max_top_score": 0.4829
+      }
+    },
+    "5": {
+      "chunks": 66,
+      "overall": {
+        "n": 32,
+        "hit@1": 0.8333,
+        "coverage@1": 0.7344,
+        "hit@3": 0.875,
+        "coverage@3": 0.9375,
+        "hit@5": 0.9375,
+        "coverage@5": 0.9688,
+        "hit@10": 0.9688,
+        "coverage@10": 0.9844,
+        "mrr": 0.9115
+      },
+      "by_category": {
+        "csv": {
+          "n": 4,
+          "hit@1": 0.75,
+          "coverage@1": 0.75,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.875
+        },
+        "factual": {
+          "n": 4,
+          "hit@1": 1.0,
+          "coverage@1": 1.0,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 4,
+          "hit@1": 0.75,
+          "coverage@1": 0.75,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.8333
+        },
+        "multi_doc": {
+          "n": 8,
+          "hit@1": null,
+          "coverage@1": 0.4375,
+          "hit@3": 0.5,
+          "coverage@3": 0.75,
+          "hit@5": 0.75,
+          "coverage@5": 0.875,
+          "hit@10": 0.875,
+          "coverage@10": 0.9375,
+          "mrr": 0.9167
+        },
+        "paraphrase": {
+          "n": 8,
+          "hit@1": 0.875,
+          "coverage@1": 0.875,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.9375
+        },
+        "table": {
+          "n": 4,
+          "hit@1": 0.75,
+          "coverage@1": 0.75,
+          "hit@3": 1.0,
+          "coverage@3": 1.0,
+          "hit@5": 1.0,
+          "coverage@5": 1.0,
+          "hit@10": 1.0,
+          "coverage@10": 1.0,
+          "mrr": 0.875
+        }
+      },
+      "latency_ms": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "unanswerable": {
+        "n": 8,
+        "mean_top_score": 0.4294,
+        "max_top_score": 0.4842
+      }
+    }
+  }
+}

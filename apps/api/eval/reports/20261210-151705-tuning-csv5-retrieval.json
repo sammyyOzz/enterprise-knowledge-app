@@ -1,0 +1,4793 @@
+{
+  "meta": {
+    "kind": "retrieval",
+    "label": "tuning-csv5",
+    "mode": "vector",
+    "dataset": "Aldermoor demo pack v3",
+    "timestamp": "2026-12-10T15:17:05+00:00",
+    "embedding_model": "text-embedding-3-small",
+    "chunk_max_tokens": 600,
+    "chunk_overlap_tokens": 80,
+    "llm_model": "gpt-4.1",
+    "k": 10
+  },
+  "summary": {
+    "overall": {
+      "n": 41,
+      "hit@1": 0.9444,
+      "coverage@1": 0.8902,
+      "hit@3": 0.9756,
+      "coverage@3": 0.9878,
+      "hit@5": 0.9756,
+      "coverage@5": 0.9878,
+      "hit@10": 0.9756,
+      "coverage@10": 0.9878,
+      "mrr": 0.9756
+    },
+    "by_category": {
+      "csv": {
+        "n": 5,
+        "hit@1": 1.0,
+        "coverage@1": 1.0,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 1.0
+      },
+      "factual": {
+        "n": 14,
+        "hit@1": 1.0,
+        "coverage@1": 1.0,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 3,
+        "hit@1": 1.0,
+        "coverage@1": 1.0,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 1.0
+      },
+      "multi_doc": {
+        "n": 5,
+        "hit@1": null,
+        "coverage@1": 0.5,
+        "hit@3": 0.8,
+        "coverage@3": 0.9,
+        "hit@5": 0.8,
+        "coverage@5": 0.9,
+        "hit@10": 0.8,
+        "coverage@10": 0.9,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 11,
+        "hit@1": 0.8182,
+        "coverage@1": 0.8182,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 0.9091
+      },
+      "table": {
+        "n": 3,
+        "hit@1": 1.0,
+        "coverage@1": 1.0,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "latency_ms": {
+      "mean": 498.1,
+      "p50": 319.6,
+      "p95": 405.9
+    },
+    "unanswerable": {
+      "n": 7,
+      "mean_top_score": 0.418,
+      "max_top_score": 0.5347
+    }
+  },
+  "threshold_sweep": {
+    "rows": [
+      {
+        "threshold": 0.1,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.125,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.15,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.175,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.225,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.275,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "answer_rate": 1.0,
+        "false_accept_rate": 1.0,
+        "j": 0.0
+      },
+      {
+        "threshold": 0.325,
+        "answer_rate": 0.9756,
+        "false_accept_rate": 1.0,
+        "j": -0.0244
+      },
+      {
+        "threshold": 0.35,
+        "answer_rate": 0.9756,
+        "false_accept_rate": 0.8571,
+        "j": 0.1185
+      },
+      {
+        "threshold": 0.375,
+        "answer_rate": 0.9512,
+        "false_accept_rate": 0.7143,
+        "j": 0.2369
+      },
+      {
+        "threshold": 0.4,
+        "answer_rate": 0.9024,
+        "false_accept_rate": 0.5714,
+        "j": 0.331
+      },
+      {
+        "threshold": 0.425,
+        "answer_rate": 0.9024,
+        "false_accept_rate": 0.5714,
+        "j": 0.331
+      },
+      {
+        "threshold": 0.45,
+        "answer_rate": 0.8049,
+        "false_accept_rate": 0.1429,
+        "j": 0.662
+      },
+      {
+        "threshold": 0.475,
+        "answer_rate": 0.7805,
+        "false_accept_rate": 0.1429,
+        "j": 0.6376
+      },
+      {
+        "threshold": 0.5,
+        "answer_rate": 0.7073,
+        "false_accept_rate": 0.1429,
+        "j": 0.5645
+      },
+      {
+        "threshold": 0.525,
+        "answer_rate": 0.6585,
+        "false_accept_rate": 0.1429,
+        "j": 0.5157
+      },
+      {
+        "threshold": 0.55,
+        "answer_rate": 0.6341,
+        "false_accept_rate": 0.0,
+        "j": 0.6341
+      },
+      {
+        "threshold": 0.575,
+        "answer_rate": 0.5366,
+        "false_accept_rate": 0.0,
+        "j": 0.5366
+      },
+      {
+        "threshold": 0.6,
+        "answer_rate": 0.439,
+        "false_accept_rate": 0.0,
+        "j": 0.439
+      },
+      {
+        "threshold": 0.625,
+        "answer_rate": 0.3415,
+        "false_accept_rate": 0.0,
+        "j": 0.3415
+      },
+      {
+        "threshold": 0.65,
+        "answer_rate": 0.2683,
+        "false_accept_rate": 0.0,
+        "j": 0.2683
+      },
+      {
+        "threshold": 0.675,
+        "answer_rate": 0.2195,
+        "false_accept_rate": 0.0,
+        "j": 0.2195
+      },
+      {
+        "threshold": 0.7,
+        "answer_rate": 0.122,
+        "false_accept_rate": 0.0,
+        "j": 0.122
+      }
+    ],
+    "recommended": {
+      "threshold": 0.375,
+      "answer_rate": 0.9512,
+      "false_accept_rate": 0.7143,
+      "j": 0.2369
+    },
+    "target_answer_rate": 0.95,
+    "youden_best": {
+      "threshold": 0.45,
+      "answer_rate": 0.8049,
+      "false_accept_rate": 0.1429,
+      "j": 0.662
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "category": "table",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7464,
+      "best_relevant_score": 0.7464,
+      "latency_ms": 8533.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.7464,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.7398,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.7219,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.7146,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.6237,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.6202,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.6107,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.5878,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5862,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.5789,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6463,
+      "best_relevant_score": 0.6463,
+      "latency_ms": 371.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.6463,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.6339,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.5788,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5651,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.5513,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.5038,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4954,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4908,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4897,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.4735,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "keyword",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4887,
+      "best_relevant_score": 0.4887,
+      "latency_ms": 325.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.4887,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.2 Receipts",
+          "score": 0.348,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.3338,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.314,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.2823,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.2544,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2496,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.2443,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "1. Principles",
+          "score": 0.2391,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.234,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6898,
+      "best_relevant_score": 0.6898,
+      "latency_ms": 327.9,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.6898,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.2 Receipts",
+          "score": 0.5813,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.5753,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.3975,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.3945,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "1. Principles",
+          "score": 0.3717,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.3599,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.353,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.3351,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.3325,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.3999,
+      "best_relevant_score": 0.3999,
+      "latency_ms": 298.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.2 Receipts",
+          "score": 0.3999,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.3 Meals and local transport",
+          "score": 0.2592,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.2438,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.2407,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "1. Principles",
+          "score": 0.2271,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.2238,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.217,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.2164,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.2029,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.1839,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "table",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6744,
+      "best_relevant_score": 0.6744,
+      "latency_ms": 409.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.6744,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.2 Receipts",
+          "score": 0.5075,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.5034,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.5016,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "1. Principles",
+          "score": 0.4552,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.454,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.4398,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.437,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.3993,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.363,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.602,
+      "best_relevant_score": 0.602,
+      "latency_ms": 312.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.2 Hotels",
+          "score": 0.602,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.3 Meals and local transport",
+          "score": 0.3124,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.2818,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.2734,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.2666,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.2626,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.2415,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.2339,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.2108,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.2093,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5496,
+      "best_relevant_score": 0.5496,
+      "latency_ms": 316.6,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.5496,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.3315,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.2 Hotels",
+          "score": 0.3199,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.3195,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.2989,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.3 Meals and local transport",
+          "score": 0.2701,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.2518,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.2492,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2424,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.2301,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6311,
+      "best_relevant_score": 0.6311,
+      "latency_ms": 403.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.6311,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.359,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.3466,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.33,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3165,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.3101,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.3047,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.3031,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.3001,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.2884,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4903,
+      "best_relevant_score": 0.4903,
+      "latency_ms": 334.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.4903,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.3829,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.3523,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.3477,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.2846,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.2784,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.2714,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.2704,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.2542,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2427,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5779,
+      "best_relevant_score": 0.5779,
+      "latency_ms": 348.6,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.5779,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.3144,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.3006,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy",
+          "score": 0.2616,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2458,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2449,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2385,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.2378,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.2208,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.2193,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.693,
+      "best_relevant_score": 0.693,
+      "latency_ms": 336.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.693,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.4148,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.3807,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.3563,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy",
+          "score": 0.2952,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.2797,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2458,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.2393,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.1923,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.1713,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "keyword",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.3852,
+      "best_relevant_score": 0.3852,
+      "latency_ms": 308.6,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.3852,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.3373,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.337,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.2 Receipts",
+          "score": 0.2849,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.26,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.2443,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.2432,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.2356,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2348,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.2284,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "keyword",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5773,
+      "best_relevant_score": 0.5773,
+      "latency_ms": 334.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.5773,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2278,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy",
+          "score": 0.2244,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.2172,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.1966,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.1914,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.1454,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.1442,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.1276,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.1196,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4925,
+      "best_relevant_score": 0.4925,
+      "latency_ms": 287.6,
+      "results": [
+        {
+          "rank": 1,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.4925,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.3713,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.37,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.3144,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.3131,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.3121,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.3107,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.3093,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2929,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.282,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4336,
+      "best_relevant_score": 0.4336,
+      "latency_ms": 291.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.4336,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.3432,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.3429,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.3215,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.3188,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.3071,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.3049,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.2963,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.2908,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.2858,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4746,
+      "best_relevant_score": 0.4746,
+      "latency_ms": 311.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.4746,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.3641,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.3463,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "benefits-summary.pdf",
+          "heading": "1. Health insurance",
+          "score": 0.3297,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.326,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.3167,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "benefits-summary.pdf",
+          "heading": "6. Employee referral bonus",
+          "score": 0.3162,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.3048,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.2812,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4373,
+      "best_relevant_score": 0.4373,
+      "latency_ms": 301.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.4373,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.3873,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.3738,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.3737,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.356,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.3552,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.3475,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.3465,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.3446,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.3343,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6087,
+      "best_relevant_score": 0.6087,
+      "latency_ms": 407.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.6087,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.5245,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.4603,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "onboarding-guide.docx",
+          "heading": "Welcome",
+          "score": 0.3617,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.3578,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "onboarding-guide.docx",
+          "heading": "Employee Onboarding Guide",
+          "score": 0.319,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3048,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.3047,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.2946,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.2934,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6807,
+      "best_relevant_score": 0.6807,
+      "latency_ms": 401.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "onboarding-guide.docx",
+          "heading": "Probation",
+          "score": 0.6807,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "6. Employee referral bonus",
+          "score": 0.3043,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.2734,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2692,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.2235,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2169,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.2166,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2165,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.2139,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.2055,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "table",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5521,
+      "best_relevant_score": 0.5521,
+      "latency_ms": 397.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.5521,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.3813,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy",
+          "score": 0.3532,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.3506,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.3336,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 5. Software and vendors",
+          "score": 0.3329,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3267,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2957,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.2831,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.2809,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5547,
+      "best_relevant_score": 0.5547,
+      "latency_ms": 322.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "benefits-summary.pdf",
+          "heading": "1. Health insurance",
+          "score": 0.5547,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "2. Pension",
+          "score": 0.4445,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.4286,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "benefits-summary.pdf",
+          "heading": "3. Life insurance",
+          "score": 0.4257,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "6. Bereavement leave",
+          "score": 0.3551,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2025.docx",
+          "heading": "4. Parental leave",
+          "score": 0.3496,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "5. Bereavement leave",
+          "score": 0.3468,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "5. Parental leave",
+          "score": 0.3454,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.3163,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.3081,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7265,
+      "best_relevant_score": 0.7265,
+      "latency_ms": 285.9,
+      "results": [
+        {
+          "rank": 1,
+          "document": "benefits-summary.pdf",
+          "heading": "2. Pension",
+          "score": 0.7265,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "3. Life insurance",
+          "score": 0.376,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "benefits-summary.pdf",
+          "heading": "1. Health insurance",
+          "score": 0.3551,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.3346,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.2976,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "benefits-summary.pdf",
+          "heading": null,
+          "score": 0.2967,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.2935,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.2925,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "benefits-summary.pdf",
+          "heading": "6. Employee referral bonus",
+          "score": 0.2815,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.2658,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6645,
+      "best_relevant_score": 0.6645,
+      "latency_ms": 314.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.6645,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.3939,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.3916,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.352,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.3511,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.3253,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.3165,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.3161,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.3131,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.3095,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "factual",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6968,
+      "best_relevant_score": 0.6968,
+      "latency_ms": 322.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "benefits-summary.pdf",
+          "heading": "6. Employee referral bonus",
+          "score": 0.6968,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.3476,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.3368,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "benefits-summary.pdf",
+          "heading": "3. Life insurance",
+          "score": 0.3359,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.3351,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.3297,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "benefits-summary.pdf",
+          "heading": "2. Pension",
+          "score": 0.3118,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "5. Bereavement leave",
+          "score": 0.3073,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "6. Bereavement leave",
+          "score": 0.3036,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.3028,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "csv",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7518,
+      "best_relevant_score": 0.7518,
+      "latency_ms": 314.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.7518,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.7291,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.7199,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.711,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.4081,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.407,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "Leave Policy 2026",
+          "score": 0.4046,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.3917,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3843,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.3662,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "csv",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4475,
+      "best_relevant_score": 0.4475,
+      "latency_ms": 276.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4475,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.3586,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.3299,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.3241,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2778,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.265,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2497,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.2443,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.2359,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.2266,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "csv",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5635,
+      "best_relevant_score": 0.5635,
+      "latency_ms": 336.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.5635,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.5104,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.5007,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.484,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4821,
+          "relevant": true
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.4746,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.4661,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.4562,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4408,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.4394,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "csv",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.4259,
+      "best_relevant_score": 0.4259,
+      "latency_ms": 294.9,
+      "results": [
+        {
+          "rank": 1,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.4259,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3869,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3208,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.2807,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.2687,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.2652,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "benefits-summary.pdf",
+          "heading": null,
+          "score": 0.263,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.2592,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.2535,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "Leave Policy 2026",
+          "score": 0.2434,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "csv",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.3014,
+      "best_relevant_score": 0.3014,
+      "latency_ms": 311.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3014,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2563,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.2404,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.2333,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "Leave Policy 2026",
+          "score": 0.2227,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2221,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.2081,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy",
+          "score": 0.2066,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.2053,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.199,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "category": "multi_doc",
+      "answerable": true,
+      "n_expected": 2,
+      "first_rank": 1,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7058,
+      "best_relevant_score": 0.7058,
+      "latency_ms": 337.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.7058,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.691,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.6889,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.6686,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.601,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.5999,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.5954,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.5852,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.5776,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5693,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "category": "multi_doc",
+      "answerable": true,
+      "n_expected": 2,
+      "first_rank": 1,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7597,
+      "best_relevant_score": 0.7597,
+      "latency_ms": 345.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "5. Parental leave",
+          "score": 0.7597,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "4. Parental leave",
+          "score": 0.751,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "5. Bereavement leave",
+          "score": 0.5564,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.5304,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.5283,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.5248,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5199,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "Leave Policy 2026",
+          "score": 0.5184,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "6. Bereavement leave",
+          "score": 0.516,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.4879,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "category": "multi_doc",
+      "answerable": true,
+      "n_expected": 2,
+      "first_rank": 1,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6173,
+      "best_relevant_score": 0.6173,
+      "latency_ms": 309.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.6173,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.617,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.5784,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.5744,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.5623,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5576,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.5561,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.555,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.5463,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2026.docx",
+          "heading": "Leave Policy 2026",
+          "score": 0.5412,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "category": "multi_doc",
+      "answerable": true,
+      "n_expected": 2,
+      "first_rank": 1,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "top_score": 0.6224,
+      "best_relevant_score": 0.6224,
+      "latency_ms": 340.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "3. Approval limits",
+          "score": 0.6224,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.5586,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.5549,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.2 Receipts",
+          "score": 0.539,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.4674,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.4384,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.4257,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": "1. Principles",
+          "score": 0.4256,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.1 Flights",
+          "score": 0.3875,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.3 Meals and local transport",
+          "score": 0.3537,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "category": "multi_doc",
+      "answerable": true,
+      "n_expected": 2,
+      "first_rank": 1,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5961,
+      "best_relevant_score": 0.5961,
+      "latency_ms": 328.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.5961,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.4525,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.1 How and when",
+          "score": 0.3685,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.3675,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3632,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.352,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.3399,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.327,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Mandatory training",
+          "score": 0.3207,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.3089,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5786,
+      "best_relevant_score": 0.5786,
+      "latency_ms": 315.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "5. Parental leave",
+          "score": 0.5786,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "4. Parental leave",
+          "score": 0.5758,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.4906,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.4891,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.4805,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4711,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.468,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4668,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.4636,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "5. Bereavement leave",
+          "score": 0.4372,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6298,
+      "best_relevant_score": 0.6298,
+      "latency_ms": 339.6,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.6298,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.5997,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5536,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.5525,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.5501,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4913,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4757,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4655,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.4607,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.4515,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5008,
+      "best_relevant_score": 0.5008,
+      "latency_ms": 339.6,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.5008,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3294,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.2944,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.2835,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.2829,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.2666,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.2647,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.2647,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2409,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2334,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5746,
+      "best_relevant_score": 0.5746,
+      "latency_ms": 315.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.5746,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "1. Health insurance",
+          "score": 0.3289,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.29,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.2894,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.2869,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.2852,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.2821,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "benefits-summary.pdf",
+          "heading": "6. Employee referral bonus",
+          "score": 0.2714,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "benefits-summary.pdf",
+          "heading": "2. Pension",
+          "score": 0.2708,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2646,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 2,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5223,
+      "best_relevant_score": 0.5045,
+      "latency_ms": 307.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.5223,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.5045,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.492,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.4908,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "3. Wellbeing days",
+          "score": 0.4641,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.4614,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4498,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.4487,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4391,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.4385,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 2,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.3859,
+      "best_relevant_score": 0.3668,
+      "latency_ms": 313.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 2. Laptops and devices",
+          "score": 0.3859,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 6. Incident response",
+          "score": 0.3668,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.3585,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "onboarding-guide.docx",
+          "heading": "Accounts you will need",
+          "score": 0.3539,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 1. Accounts and passwords",
+          "score": 0.339,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.3087,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.2965,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2955,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities",
+          "score": 0.2741,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.2633,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.5347,
+      "best_relevant_score": null,
+      "latency_ms": 303.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2025.docx",
+          "heading": "3. Sick leave",
+          "score": 0.5347,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.5265,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "leave-policy-2026.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.5222,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2026.docx",
+          "heading": "4. Sick leave",
+          "score": 0.5219,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "7. Unpaid leave",
+          "score": 0.4952,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.4939,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.4841,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.4833,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "Leave Policy 2026",
+          "score": 0.4829,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "Leave Policy 2025",
+          "score": 0.479,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.4315,
+      "best_relevant_score": null,
+      "latency_ms": 324.9,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.3 Meals and local transport",
+          "score": 0.4315,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "benefits-summary.pdf",
+          "heading": "2. Pension",
+          "score": 0.3886,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "benefits-summary.pdf",
+          "heading": "5. Wellness",
+          "score": 0.37,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "benefits-summary.pdf",
+          "heading": "1. Health insurance",
+          "score": 0.3695,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "expense-policy.pdf",
+          "heading": "1. Principles",
+          "score": 0.3693,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "2. Submitting claims > 2.3 Forms",
+          "score": 0.3659,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.3646,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "benefits-summary.pdf",
+          "heading": "6. Employee referral bonus",
+          "score": 0.3518,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "benefits-summary.pdf",
+          "heading": "4. Learning and development",
+          "score": 0.3451,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": null,
+          "score": 0.3399,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.4447,
+      "best_relevant_score": null,
+      "latency_ms": 313.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4447,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4272,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.4198,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3978,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "holiday-calendar-2026.csv",
+          "heading": null,
+          "score": 0.38,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.3655,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.3598,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "1. Purpose and scope",
+          "score": 0.3597,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3583,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2976,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.3598,
+      "best_relevant_score": null,
+      "latency_ms": 313.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "8. Leave on termination",
+          "score": 0.3598,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "7. Leave on termination",
+          "score": 0.3465,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.342,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "onboarding-guide.docx",
+          "heading": "Probation",
+          "score": 0.3288,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2945,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2859,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.282,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2787,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.2 Carry-over",
+          "score": 0.2741,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "benefits-summary.pdf",
+          "heading": "2. Pension",
+          "score": 0.2698,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.3926,
+      "best_relevant_score": null,
+      "latency_ms": 312.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.3926,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "it-security-policy.md",
+          "heading": "IT Security Policy > 4. Data classification",
+          "score": 0.3258,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3144,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.3061,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.3026,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "expense-policy.pdf",
+          "heading": "6. Expenses that are not reimbursed",
+          "score": 0.2986,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2956,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "expense-policy.pdf",
+          "heading": "7. Corporate cards",
+          "score": 0.2766,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.2763,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2721,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u06",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.3342,
+      "best_relevant_score": null,
+      "latency_ms": 290.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "remote-work-policy.txt",
+          "heading": null,
+          "score": 0.3342,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first day",
+          "score": 0.3288,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2829,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "onboarding-guide.docx",
+          "heading": "Your first week",
+          "score": 0.2812,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "onboarding-guide.docx",
+          "heading": "Who to contact",
+          "score": 0.2766,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2752,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.2629,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "office-directory.csv",
+          "heading": null,
+          "score": 0.2619,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.3 Requesting leave",
+          "score": 0.2617,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "expense-policy.pdf",
+          "heading": "5. Client entertainment",
+          "score": 0.2601,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "u07",
+      "category": "unanswerable",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.4286,
+      "best_relevant_score": null,
+      "latency_ms": 324.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "leave-policy-2026.docx",
+          "heading": "5. Parental leave",
+          "score": 0.4286,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "leave-policy-2025.docx",
+          "heading": "4. Parental leave",
+          "score": 0.4241,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "expense-policy.pdf",
+          "heading": "4. Travel > 4.3 Meals and local transport",
+          "score": 0.3477,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2936,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "leave-policy-2025.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2877,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "benefits-summary.pdf",
+          "heading": "1. Health insurance",
+          "score": 0.2836,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2799,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "leave-policy-2026.docx",
+          "heading": "2. Annual leave > 2.1 Entitlement",
+          "score": 0.2767,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "leave-policy-2025.docx",
+          "heading": "5. Bereavement leave",
+          "score": 0.2746,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "leave-policy-2025.docx",
+          "heading": "6. Unpaid leave",
+          "score": 0.2679,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

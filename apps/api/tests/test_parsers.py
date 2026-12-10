@@ -44,9 +44,13 @@ def test_markdown_heading_paths_and_code_fences():
 def test_csv_rows_and_grouping():
     rows = "\n".join(f"{i},Name{i},HR" for i in range(1, 46))
     parsed = parse_document("e.csv", f"id,name,dept\n{rows}\n".encode())
-    assert len(parsed.sections) == 3  # 45 rows / 20 per section
+    from api.parsers.csv_parser import ROWS_PER_SECTION, CsvParser
+
+    assert len(parsed.sections) == -(-45 // ROWS_PER_SECTION)
     assert parsed.sections[0].text.startswith("Row 1: id: 1; name: Name1; dept: HR")
-    assert parsed.sections[2].metadata["row_end"] == 45
+    assert parsed.sections[-1].metadata["row_end"] == 45
+    twenty = CsvParser(rows_per_section=20).parse(f"id,name,dept\n{rows}\n".encode())
+    assert [s.metadata["row_end"] for s in twenty.sections] == [20, 40, 45]
     assert parsed.sections[0].kind == "table"
 
 

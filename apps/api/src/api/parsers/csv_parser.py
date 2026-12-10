@@ -3,7 +3,11 @@ import io
 
 from api.parsers.base import ParsedDocument, ParsedSection, Parser, ParsingError, decode_text
 
-ROWS_PER_SECTION = 20
+# Rows per section (and so per chunk). A 20-row chunk dilutes each row's embedding: a search for
+# one person in a 14-row directory lost to other documents. On the eval tuning set 5, 3 and 1 row
+# all lifted CSV hit@1 from 0.80 to 1.00; 5 is the largest of those (fewest chunks for big files).
+# See eval/csv_chunking_variants.py.
+ROWS_PER_SECTION = 5
 MAX_ROWS = 50_000
 MAX_COLUMNS = 200
 
@@ -18,6 +22,11 @@ class CsvParser(Parser):
   """
 
   extensions = (".csv",)
+
+  def __init__(self, rows_per_section: int = ROWS_PER_SECTION) -> None:
+      if rows_per_section < 1:
+          raise ValueError("rows_per_section must be at least 1")
+      self.rows_per_section = rows_per_section
 
   def parse(self, data: bytes) -> ParsedDocument:
       text = decode_text(data).replace("\x00", "")
@@ -75,7 +84,7 @@ class CsvParser(Parser):
               if not lines:
                   first_row = row_count
               lines.append(f"Row {row_count}: " + "; ".join(cells))
-              if len(lines) >= ROWS_PER_SECTION:
+              if len(lines) >= self.rows_per_section:
                   flush(row_count)
       except csv.Error as exc:
           raise ParsingError(f"CSV could not be parsed: {exc}")
