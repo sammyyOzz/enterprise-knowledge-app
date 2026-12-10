@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "kind": "ragas",
+    "label": "heldout-ragas",
+    "source_report": "20261210-133109-heldout-vector-020-followup-norule-answers.json",
+    "judge_model": "gpt-5-mini",
+    "judge_settings": {
+      "max_tokens": 4096
+    },
+    "ragas_version": "0.4.3",
+    "timestamp": "2026-12-10T13:46:28+00:00"
+  },
+  "summary": {
+    "faithfulness": {
+      "mean": 0.8724,
+      "n": 32,
+      "failed": 0
+    },
+    "answer_relevancy": {
+      "mean": 0.7868,
+      "n": 32,
+      "failed": 0
+    },
+    "context_precision_with_reference": {
+      "mean": 0.8724,
+      "n": 32,
+      "failed": 0
+    },
+    "context_recall": {
+      "mean": 0.9688,
+      "n": 32,
+      "failed": 0
+    }
+  },
+  "agreement_with_our_judge": {
+    "compared": 32,
+    "agree": 31,
+    "agreement": 0.9688,
+    "cutoff": 0.5,
+    "disagreements": [
+      {
+        "id": "h20",
+        "question": "If I contribute an extra 4% of my salary to my pension, how much extra does the company add?",
+        "answer": "If you contribute an extra 4% of your salary to your pension, the company matches 50% of that additional contribution. Therefore, the company would add an extra 2% of your salary (which is 50% of 4%) to your pension plan [1].",
+        "our_judge_faithful": true,
+        "ragas_faithfulness": 0.25
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "h01",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9321847441150783,
+        "context_precision_with_reference": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h02",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6616566688668706,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h03",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8376059180207204,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h04",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7530175149868817,
+        "context_precision_with_reference": 0.6666666666333333,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h05",
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9775430681603617,
+        "context_precision_with_reference": 0.49999999995,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h06",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.99999967684111,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h07",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7878659200877042,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h08",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7261146971073607,
+        "context_precision_with_reference": 0.7499999999625,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h09",
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.889660062862101,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h10",
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.864382189255227,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h11",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9715179997013563,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h12",
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.9300022894750627,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h13",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5448132509178075,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h14",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9025531583995093,
+        "context_precision_with_reference": 0.3333333333,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h15",
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.33484019135414744,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h16",
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.8330775982285137,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h17",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.48334607860137185,
+        "context_precision_with_reference": 0.5833333333041666,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h18",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9002773729550168,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h19",
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.938275084164215,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h20",
+      "scores": {
+        "faithfulness": 0.25,
+        "answer_relevancy": 0.9194475495380576,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h21",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9457549978953647,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h22",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9999995360275958,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h23",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9461855801704919,
+        "context_precision_with_reference": 0.49999999995,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h24",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9004553733227003,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h25",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8965053814559374,
+        "context_precision_with_reference": 0.0,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h26",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7177704388827513,
+        "context_precision_with_reference": 0.5833333333041666,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h27",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8576476912399912,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h28",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4819708154944758,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h29",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6422183992791696,
+        "context_precision_with_reference": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "h30",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.743182543150447,
+        "context_precision_with_reference": 0.99999999995,
+        "context_recall": 0.5
+      },
+      "errors": {}
+    },
+    {
+      "id": "h31",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 0.5
+      },
+      "errors": {}
+    },
+    {
+      "id": "h32",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8570053199707334,
+        "context_precision_with_reference": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "id": "hu01",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu02",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu03",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu04",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu05",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu06",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu07",
+      "scores": {},
+      "errors": {}
+    },
+    {
+      "id": "hu08",
+      "scores": {},
+      "errors": {}
+    }
+  ]
+}

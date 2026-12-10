@@ -1,0 +1,1774 @@
+{
+  "meta": {
+    "kind": "answers",
+    "label": "tuning-vector-020",
+    "mode": "vector",
+    "dataset": "Aldermoor demo pack v3",
+    "timestamp": "2026-12-10T13:23:38+00:00",
+    "embedding_model": "text-embedding-3-small",
+    "chunk_max_tokens": 600,
+    "chunk_overlap_tokens": 80,
+    "llm_model": "gpt-4.1",
+    "top_k": 6,
+    "min_score": 0.2,
+    "judge_model": "gpt-4.1",
+    "temperature": 0.0,
+    "follow_up": false,
+    "follow_up_model": null
+  },
+  "summary": {
+    "answerable": {
+      "n": 41,
+      "judged": 41,
+      "correct": 0.9268,
+      "faithful": 1.0,
+      "cited_a_source": 1.0,
+      "wrongly_refused": 0.0
+    },
+    "unanswerable": {
+      "n": 7,
+      "correctly_refused": 1.0,
+      "flagged_by_app": 1.0
+    },
+    "latency_ms": {
+      "mean": 1490.0
+    },
+    "tokens": {
+      "prompt": 39901,
+      "completion": 1770,
+      "follow_up_prompt": 0,
+      "follow_up_completion": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "category": "table",
+      "answerable": true,
+      "question": "How many days of annual leave does someone with 2 years of service get in 2026?",
+      "reference_answer": "22 days.",
+      "answer": "According to the 2026 policy, someone with 2 years of service is entitled to 22 days of annual leave in 2026 [1][3].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "2. Annual leave > 2.1 Entitlement"
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "2. Annual leave > 2.1 Entitlement"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.5 days for each month worked\n1 to 3 years | 20 days\n4 to 6 years | 23 days\n7 years or more | 25 days",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 10 unused days into the next leave year. Carried-over days must be taken by 30 April; any days not taken by then are forfeited.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 5 unused days into the next leave year. Carried-over days must be taken by 31 March; any days not taken by then are forfeited."
+      ],
+      "latency_ms": 13289.9,
+      "prompt_tokens": 715,
+      "completion_tokens": 33,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that someone with 2 years of service gets 22 days of annual leave in 2026, and this is directly supported by the source passages."
+      }
+    },
+    {
+      "id": "q02",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "How many unused vacation days can I roll over into next year under the 2026 policy?",
+      "reference_answer": "Up to 10 unused days, which must be taken by 30 April.",
+      "answer": "Under the 2026 policy, you may carry over up to 10 unused vacation days into the next leave year. Carried-over days must be taken by 30 April; any days not taken by then are forfeited [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "2. Annual leave > 2.2 Carry-over"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 10 unused days into the next leave year. Carried-over days must be taken by 30 April; any days not taken by then are forfeited.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 5 unused days into the next leave year. Carried-over days must be taken by 31 March; any days not taken by then are forfeited.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below."
+      ],
+      "latency_ms": 1136.8,
+      "prompt_tokens": 644,
+      "completion_tokens": 48,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states the 10-day rollover limit and the 30 April deadline, both supported by the source."
+      }
+    },
+    {
+      "id": "q03",
+      "category": "keyword",
+      "answerable": true,
+      "question": "What is Form EX-14 for?",
+      "reference_answer": "Requesting a travel advance (cash paid before a trip).",
+      "answer": "Form EX-14 is used to request a travel advance (cash paid before a trip) [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 1,
+          "heading": "2. Submitting claims > 2.3 Forms"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.2 Receipts\nA receipt or invoice is required for every expense over $25. For smaller amounts, a short description in Expenso is enough.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 5. Software and vendors\nNew software must be approved by the Security team before it is installed. Request approval with Form SEC-7. Vendors that handle Confidential or Restricted data need a security review.",
+        "File: expense-policy.pdf | Page: 1 | Section: 4. Travel > 4.1 Flights\nBook economy class for flights shorter than 6 hours. Premium economy is allowed for flights of 6 hours or more. Business class requires written approval from the Chief Financial Officer.",
+        "File: expense-policy.pdf | Page: 2 | Section: 6. Expenses that are not reimbursed\n•  Alcohol, except during approved client entertainment. •  Fines and penalties, including parking and traffic fines. •  Personal travel added to a business trip. •  Upgrades beyond the limits in section 4."
+      ],
+      "latency_ms": 1014.8,
+      "prompt_tokens": 683,
+      "completion_tokens": 21,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly and faithfully states that Form EX-14 is for requesting a travel advance, as supported by the source."
+      }
+    },
+    {
+      "id": "q04",
+      "category": "factual",
+      "answerable": true,
+      "question": "Where do I submit expense claims, and how long do I have to do it?",
+      "reference_answer": "Through the Expenso portal, within 30 days of the expense date.",
+      "answer": "You must submit expense claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 1,
+          "heading": "2. Submitting claims > 2.1 How and when"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.2 Receipts\nA receipt or invoice is required for every expense over $25. For smaller amounts, a short description in Expenso is enough.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit.",
+        "File: expense-policy.pdf | Page: 1 | Section: 3. Approval limits\nEvery claim must be approved before it is paid. The approver depends on the amount.\n\nClaim amount (USD) Approver\n\nUp to $200 Line manager\n\n$201 to $1,000 Department head\n\n$1,001 to $5,000 Finance Director\n\nOver $5,000 Chief Financial Officer",
+        "File: expense-policy.pdf | Page: 1\nExpense and Travel Policy\n\nAldermoor Systems. Version 3.2, effective 1 March 2026. Owner: Finance.",
+        "File: expense-policy.pdf | Page: 1 | Section: 1. Principles\nEmployees should spend company money as carefully as their own. Expenses must be business-related, reasonable and supported by evidence."
+      ],
+      "latency_ms": 1633.7,
+      "prompt_tokens": 674,
+      "completion_tokens": 38,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer includes all key facts and is fully supported by the source passage."
+      }
+    },
+    {
+      "id": "q05",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Do I need a receipt for a $20 lunch?",
+      "reference_answer": "No. A receipt is only required for expenses over $25.",
+      "answer": "No, you do not need a receipt for a $20 lunch. For expenses over $25, a receipt or invoice is required. For smaller amounts, such as $20, a short description in Expenso is enough [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 1,
+          "heading": "2. Submitting claims > 2.2 Receipts"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.2 Receipts\nA receipt or invoice is required for every expense over $25. For smaller amounts, a short description in Expenso is enough.",
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.3 Meals and local transport\nThe meal allowance is $55 per day on travel days. Rent compact cars only. Taxis and ridehailing are allowed when public transport is unavailable or unsafe.",
+        "File: expense-policy.pdf | Page: 2 | Section: 6. Expenses that are not reimbursed\n•  Alcohol, except during approved client entertainment. •  Fines and penalties, including parking and traffic fines. •  Personal travel added to a business trip. •  Upgrades beyond the limits in section 4.",
+        "File: expense-policy.pdf | Page: 2 | Section: 5. Client entertainment\nClient entertainment is limited to $75 per person per event. Events with a total cost above $500 need prior approval from the department head.",
+        "File: expense-policy.pdf | Page: 1 | Section: 1. Principles\nEmployees should spend company money as carefully as their own. Expenses must be business-related, reasonable and supported by evidence.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit."
+      ],
+      "latency_ms": 1243.4,
+      "prompt_tokens": 647,
+      "completion_tokens": 47,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that a receipt is not needed for a $20 lunch and accurately reflects the source passage."
+      }
+    },
+    {
+      "id": "q06",
+      "category": "table",
+      "answerable": true,
+      "question": "Who has to approve a $3,000 expense claim?",
+      "reference_answer": "The Finance Director.",
+      "answer": "A $3,000 expense claim must be approved by the Finance Director [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 1,
+          "heading": "3. Approval limits"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 1 | Section: 3. Approval limits\nEvery claim must be approved before it is paid. The approver depends on the amount.\n\nClaim amount (USD) Approver\n\nUp to $200 Line manager\n\n$201 to $1,000 Department head\n\n$1,001 to $5,000 Finance Director\n\nOver $5,000 Chief Financial Officer",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.2 Receipts\nA receipt or invoice is required for every expense over $25. For smaller amounts, a short description in Expenso is enough.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days.",
+        "File: expense-policy.pdf | Page: 1 | Section: 1. Principles\nEmployees should spend company money as carefully as their own. Expenses must be business-related, reasonable and supported by evidence.",
+        "File: expense-policy.pdf | Page: 2 | Section: 5. Client entertainment\nClient entertainment is limited to $75 per person per event. Events with a total cost above $500 need prior approval from the department head."
+      ],
+      "latency_ms": 994.5,
+      "prompt_tokens": 675,
+      "completion_tokens": 17,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the Finance Director must approve a $3,000 expense claim, which is supported by the source."
+      }
+    },
+    {
+      "id": "q07",
+      "category": "factual",
+      "answerable": true,
+      "question": "What is the nightly hotel limit in London?",
+      "reference_answer": "$250 per night, because London is a Tier 1 city.",
+      "answer": "The nightly hotel limit in London is $250[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 2,
+          "heading": "4. Travel > 4.2 Hotels"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.2 Hotels\nThe nightly hotel limit is $250 in Tier 1 cities (London, New York and Singapore) and $160 in all other cities.",
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.3 Meals and local transport\nThe meal allowance is $55 per day on travel days. Rent compact cars only. Taxis and ridehailing are allowed when public transport is unavailable or unsafe.",
+        "File: expense-policy.pdf | Page: 2 | Section: 6. Expenses that are not reimbursed\n•  Alcohol, except during approved client entertainment. •  Fines and penalties, including parking and traffic fines. •  Personal travel added to a business trip. •  Upgrades beyond the limits in section 4.",
+        "File: expense-policy.pdf | Page: 2 | Section: 5. Client entertainment\nClient entertainment is limited to $75 per person per event. Events with a total cost above $500 need prior approval from the department head.",
+        "File: expense-policy.pdf | Page: 1 | Section: 4. Travel > 4.1 Flights\nBook economy class for flights shorter than 6 hours. Premium economy is allowed for flights of 6 hours or more. Business class requires written approval from the Chief Financial Officer.",
+        "File: holiday-calendar-2026.csv\nRow 1: date: 2026-01-01; holiday: New Year's Day; offices: Lagos; Nairobi; London\nRow 2: date: 2026-04-03; holiday: Good Friday; offices: Lagos; Nairobi; London\nRow 3: date: 2026-04-06; holiday: Easter Monday; offices: Lagos; Nairobi; London\nRow 4: date: 2026-05-01; holiday: Workers' Day; offices: Lagos; Nairobi\nRow 5: date: 2026-05-25; holiday: Spring Bank Holiday; offices: London\nRow 6: date: 2026-06-01; holiday: Madaraka Day; offices: Nairobi\nRow 7: date: 2026-06-12; holiday: Democracy Day; offices: Lagos\nRow 8: date: 2026-10-01; holiday: Independence Day; offices: Lagos\nRow 9: date: 2026-10-20; holiday: Mashujaa Day; offices: Nairobi\nRow 10: date: 2026-12-12; holiday: Jamhuri Day; offices: Nairobi; notes: Falls on a Saturday\nRow 11: date: 2026-12-25; holiday: Christmas Day; offices: Lagos; Nairobi; London\nRow 12: date: 2026-12-26; holiday: Boxing Day; offices: Lagos; London; notes: Falls on a Saturday\nRow 13: date: 2026-12-28; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 14: date: 2026-12-29; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 15: date: 2026-12-30; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 16: date: 2026-12-31; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave"
+      ],
+      "latency_ms": 1115.6,
+      "prompt_tokens": 1071,
+      "completion_tokens": 12,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states the $250 nightly hotel limit in London, which is supported by the source passage."
+      }
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Can I book business class for a long flight to a client conference?",
+      "reference_answer": "Only with written approval from the Chief Financial Officer. Premium economy is allowed for flights of 6 hours or more.",
+      "answer": "You may book business class for a long flight (6 hours or more) only if you have written approval from the Chief Financial Officer. Otherwise, you are allowed to book premium economy for flights of 6 hours or more, and economy class for flights shorter than 6 hours [1]. Upgrades beyond these limits are not reimbursed [2].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 1,
+          "heading": "4. Travel > 4.1 Flights"
+        },
+        {
+          "document": "expense-policy.pdf",
+          "page": 2,
+          "heading": "6. Expenses that are not reimbursed"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 1 | Section: 4. Travel > 4.1 Flights\nBook economy class for flights shorter than 6 hours. Premium economy is allowed for flights of 6 hours or more. Business class requires written approval from the Chief Financial Officer.",
+        "File: expense-policy.pdf | Page: 2 | Section: 6. Expenses that are not reimbursed\n•  Alcohol, except during approved client entertainment. •  Fines and penalties, including parking and traffic fines. •  Personal travel added to a business trip. •  Upgrades beyond the limits in section 4.",
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.2 Hotels\nThe nightly hotel limit is $250 in Tier 1 cities (London, New York and Singapore) and $160 in all other cities.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit.",
+        "File: expense-policy.pdf | Page: 2 | Section: 5. Client entertainment\nClient entertainment is limited to $75 per person per event. Events with a total cost above $500 need prior approval from the department head.",
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.3 Meals and local transport\nThe meal allowance is $55 per day on travel days. Rent compact cars only. Taxis and ridehailing are allowed when public transport is unavailable or unsafe."
+      ],
+      "latency_ms": 1520.9,
+      "prompt_tokens": 667,
+      "completion_tokens": 70,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states that business class requires CFO approval and premium economy is allowed for long flights, both supported by the sources."
+      }
+    },
+    {
+      "id": "q09",
+      "category": "factual",
+      "answerable": true,
+      "question": "How long do I have to report a lost corporate card?",
+      "reference_answer": "Within 24 hours, to the Finance Helpdesk.",
+      "answer": "You must report a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100 [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 2,
+          "heading": "7. Corporate cards"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: onboarding-guide.docx | Section: Mandatory training\nSecurity awareness training must be completed within 14 days of your start date. Anti-bribery training must be completed within 30 days.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 3. Patching and vulnerabilities\nCritical vulnerabilities must be patched within 72 hours. High-severity vulnerabilities must be patched within 14 days. Medium and low severity vulnerabilities must be patched within 30 days.",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000."
+      ],
+      "latency_ms": 1324.0,
+      "prompt_tokens": 736,
+      "completion_tokens": 37,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states the 24-hour reporting window and the need to contact the Finance Helpdesk, as supported by the source."
+      }
+    },
+    {
+      "id": "q10",
+      "category": "factual",
+      "answerable": true,
+      "question": "How quickly must I report a stolen laptop?",
+      "reference_answer": "Within 2 hours, to the Security Desk.",
+      "answer": "You must report a lost or stolen laptop to the Security Desk within 2 hours. You can email security@aldermoor.example or call extension 5000 [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 2. Laptops and devices"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: it-security-policy.md | Section: IT Security Policy > 3. Patching and vulnerabilities\nCritical vulnerabilities must be patched within 72 hours. High-severity vulnerabilities must be patched within 14 days. Medium and low severity vulnerabilities must be patched within 30 days.",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: it-security-policy.md | Section: IT Security Policy > 6. Incident response\nIncidents are rated SEV1 (service outage or data breach), SEV2 (major degradation) or SEV3 (minor issue). For a SEV1 incident, the on-call incident commander must be engaged within 15 minutes. Do not investigate a suspected breach yourself; report it to the Security Desk.\n\n*Sample data for demonstration. Aldermoor Systems is a fictional company.*",
+        "File: onboarding-guide.docx | Section: Your first day\nArrive at reception at 9:00. Collect your laptop from the IT Help Desk before the 10:00 welcome session with the People Team. Your manager will introduce your onboarding buddy over lunch.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days."
+      ],
+      "latency_ms": 1031.8,
+      "prompt_tokens": 772,
+      "completion_tokens": 35,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states to report a stolen laptop to the Security Desk within 2 hours and provides supported contact details."
+      }
+    },
+    {
+      "id": "q11",
+      "category": "factual",
+      "answerable": true,
+      "question": "What is the minimum password length?",
+      "reference_answer": "14 characters.",
+      "answer": "The minimum password length is 14 characters [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 1. Accounts and passwords"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 1. Accounts and passwords\nPasswords must be at least 14 characters long and must be unique to each system. All employees must use VaultKey, the company password manager. Passwords are changed only when a compromise is suspected, not on a fixed schedule.\n\nMulti-factor authentication (MFA) is required on every company system. Administrators must use hardware security keys (FIDO2) instead of phone-based codes.",
+        "File: it-security-policy.md | Section: IT Security Policy > 3. Patching and vulnerabilities\nCritical vulnerabilities must be patched within 72 hours. High-severity vulnerabilities must be patched within 14 days. Medium and low severity vulnerabilities must be patched within 30 days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: it-security-policy.md | Section: IT Security Policy\nAldermoor Systems. Version 2.4, effective 1 February 2026. Owner: Security team.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.5 days for each month worked\n1 to 3 years | 20 days\n4 to 6 years | 23 days\n7 years or more | 25 days"
+      ],
+      "latency_ms": 1138.4,
+      "prompt_tokens": 769,
+      "completion_tokens": 11,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states the minimum password length as 14 characters, which is directly supported by the source passage."
+      }
+    },
+    {
+      "id": "q12",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "How fast do critical security vulnerabilities need to be fixed?",
+      "reference_answer": "Within 72 hours.",
+      "answer": "Critical vulnerabilities must be patched within 72 hours [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 3. Patching and vulnerabilities"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 3. Patching and vulnerabilities\nCritical vulnerabilities must be patched within 72 hours. High-severity vulnerabilities must be patched within 14 days. Medium and low severity vulnerabilities must be patched within 30 days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 6. Incident response\nIncidents are rated SEV1 (service outage or data breach), SEV2 (major degradation) or SEV3 (minor issue). For a SEV1 incident, the on-call incident commander must be engaged within 15 minutes. Do not investigate a suspected breach yourself; report it to the Security Desk.\n\n*Sample data for demonstration. Aldermoor Systems is a fictional company.*",
+        "File: it-security-policy.md | Section: IT Security Policy > 5. Software and vendors\nNew software must be approved by the Security team before it is installed. Request approval with Form SEC-7. Vendors that handle Confidential or Restricted data need a security review.",
+        "File: it-security-policy.md | Section: IT Security Policy > 1. Accounts and passwords\nPasswords must be at least 14 characters long and must be unique to each system. All employees must use VaultKey, the company password manager. Passwords are changed only when a compromise is suspected, not on a fixed schedule.\n\nMulti-factor authentication (MFA) is required on every company system. Administrators must use hardware security keys (FIDO2) instead of phone-based codes.",
+        "File: it-security-policy.md | Section: IT Security Policy\nAldermoor Systems. Version 2.4, effective 1 February 2026. Owner: Security team.",
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000."
+      ],
+      "latency_ms": 1093.5,
+      "prompt_tokens": 775,
+      "completion_tokens": 12,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that critical vulnerabilities must be patched within 72 hours, as supported by the source."
+      }
+    },
+    {
+      "id": "q13",
+      "category": "keyword",
+      "answerable": true,
+      "question": "What do I use Form SEC-7 for?",
+      "reference_answer": "To request Security team approval for new software.",
+      "answer": "You use Form SEC-7 to request approval from the Security team before installing new software[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 5. Software and vendors"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 5. Software and vendors\nNew software must be approved by the Security team before it is installed. Request approval with Form SEC-7. Vendors that handle Confidential or Restricted data need a security review.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit.",
+        "File: it-security-policy.md | Section: IT Security Policy > 6. Incident response\nIncidents are rated SEV1 (service outage or data breach), SEV2 (major degradation) or SEV3 (minor issue). For a SEV1 incident, the on-call incident commander must be engaged within 15 minutes. Do not investigate a suspected breach yourself; report it to the Security Desk.\n\n*Sample data for demonstration. Aldermoor Systems is a fictional company.*",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.2 Receipts\nA receipt or invoice is required for every expense over $25. For smaller amounts, a short description in Expenso is enough.",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days."
+      ],
+      "latency_ms": 1139.4,
+      "prompt_tokens": 724,
+      "completion_tokens": 20,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that Form SEC-7 is used to request Security team approval for new software, as supported by the source."
+      }
+    },
+    {
+      "id": "q14",
+      "category": "keyword",
+      "answerable": true,
+      "question": "Which command shows whether disk encryption is on for my Mac?",
+      "reference_answer": "fdesetup status",
+      "answer": "To check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n[1]",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 2. Laptops and devices"
+        }
+      ],
+      "retrieved": 4,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: it-security-policy.md | Section: IT Security Policy > 4. Data classification\nCompany data has four levels: Public, Internal, Confidential and Restricted. Restricted data (customer personal data, payroll and financial records) must never be stored on personal devices or sent through personal email accounts.",
+        "File: it-security-policy.md | Section: IT Security Policy\nAldermoor Systems. Version 2.4, effective 1 February 2026. Owner: Security team.",
+        "File: it-security-policy.md | Section: IT Security Policy > 1. Accounts and passwords\nPasswords must be at least 14 characters long and must be unique to each system. All employees must use VaultKey, the company password manager. Passwords are changed only when a compromise is suspected, not on a fixed schedule.\n\nMulti-factor authentication (MFA) is required on every company system. Administrators must use hardware security keys (FIDO2) instead of phone-based codes."
+      ],
+      "latency_ms": 1150.9,
+      "prompt_tokens": 609,
+      "completion_tokens": 31,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer gives the correct command and is directly supported by the source passage."
+      }
+    },
+    {
+      "id": "q15",
+      "category": "factual",
+      "answerable": true,
+      "question": "How many days a week can I work from home?",
+      "reference_answer": "Up to 3 days per week, after completing 3 months of employment.",
+      "answer": "You may work remotely up to 3 days per week if you are a hybrid employee. Fully remote arrangements require approval from the department head and the People Team[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "remote-work-policy.txt",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 7 working days in advance through PeopleHub. Your manager will approve or decline the request within 2 working days.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 10 working days in advance through PeopleHub. Your manager will approve or decline the request within 3 working days.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days."
+      ],
+      "latency_ms": 1223.8,
+      "prompt_tokens": 874,
+      "completion_tokens": 34,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": false,
+        "faithful": true,
+        "reason": "The answer omits the requirement that hybrid work is only allowed after 3 months of employment, which is a key fact from the reference answer."
+      }
+    },
+    {
+      "id": "q16",
+      "category": "factual",
+      "answerable": true,
+      "question": "What hours do I need to be available regardless of where I work?",
+      "reference_answer": "Between 10:00 and 15:00 West Africa Time.",
+      "answer": "You must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where you work. Meetings with several people should be scheduled inside these hours [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "remote-work-policy.txt",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 7 working days in advance through PeopleHub. Your manager will approve or decline the request within 2 working days.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 10 working days in advance through PeopleHub. Your manager will approve or decline the request within 3 working days.",
+        "File: leave-policy-2025.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: leave-policy-2026.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days."
+      ],
+      "latency_ms": 1151.4,
+      "prompt_tokens": 917,
+      "completion_tokens": 40,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states the required hours and is fully supported by the source passage."
+      }
+    },
+    {
+      "id": "q17",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Does the company pay for me to buy a desk or monitor for working at home?",
+      "reference_answer": "Yes, there is a one-time home office stipend of $400.",
+      "answer": "Yes, new remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair, or desk[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "remote-work-policy.txt",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 5. Wellness\nThe company reimburses 50% of gym or fitness class fees, up to $40 per month.",
+        "File: onboarding-guide.docx | Section: Accounts you will need\n- Email and calendar: set up by IT on your first day.\n\n- PeopleHub: leave requests, payslips and personal details.\n\n- Expenso: expense claims.\n\n- VaultKey: the company password manager. Set it up within your first 2 days.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 1. Health insurance\nAldermoor Systems pays 100% of health insurance for the employee and 80% for dependants (a spouse or partner and up to 3 children). The annual outpatient limit is $5,000 per person and the inpatient limit is $50,000 per person. Dental and vision are each covered up to $400 per person per year.",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager",
+        "File: benefits-summary.pdf | Page: 1 | Section: 4. Learning and development\nEach employee has a learning budget of $750 per year for courses, books and conferences. Unused budget does not roll over to the next year."
+      ],
+      "latency_ms": 1194.7,
+      "prompt_tokens": 929,
+      "completion_tokens": 31,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that new remote and hybrid employees receive a one-time $400 stipend for home office equipment, which is supported by the source."
+      }
+    },
+    {
+      "id": "q18",
+      "category": "factual",
+      "answerable": true,
+      "question": "How long can I work from another country?",
+      "reference_answer": "Up to 20 working days per calendar year, with People Team and Legal approval at least 30 days before the trip.",
+      "answer": "You may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, due to tax and right-to-work rules [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "remote-work-policy.txt",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.5 days for each month worked\n1 to 3 years | 20 days\n4 to 6 years | 23 days\n7 years or more | 25 days",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 7 working days in advance through PeopleHub. Your manager will approve or decline the request within 2 working days."
+      ],
+      "latency_ms": 1140.6,
+      "prompt_tokens": 901,
+      "completion_tokens": 49,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer includes all key facts and is fully supported by the source passage."
+      }
+    },
+    {
+      "id": "q19",
+      "category": "factual",
+      "answerable": true,
+      "question": "What time should I arrive on my first day?",
+      "reference_answer": "9:00, at reception.",
+      "answer": "You should arrive at reception at 9:00 on your first day [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "onboarding-guide.docx",
+          "page": null,
+          "heading": "Your first day"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: onboarding-guide.docx | Section: Your first day\nArrive at reception at 9:00. Collect your laptop from the IT Help Desk before the 10:00 welcome session with the People Team. Your manager will introduce your onboarding buddy over lunch.",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager",
+        "File: onboarding-guide.docx | Section: Accounts you will need\n- Email and calendar: set up by IT on your first day.\n\n- PeopleHub: leave requests, payslips and personal details.\n\n- Expenso: expense claims.\n\n- VaultKey: the company password manager. Set it up within your first 2 days.",
+        "File: onboarding-guide.docx | Section: Welcome\nWelcome to Aldermoor Systems. This guide covers what happens in your first weeks, the accounts you need, and who to contact when you need help.",
+        "File: onboarding-guide.docx | Section: Mandatory training\nSecurity awareness training must be completed within 14 days of your start date. Anti-bribery training must be completed within 30 days.",
+        "File: onboarding-guide.docx | Section: Employee Onboarding Guide\nAldermoor Systems. Updated January 2026. Owner: People Team."
+      ],
+      "latency_ms": 898.9,
+      "prompt_tokens": 623,
+      "completion_tokens": 17,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer gives the correct time and location, both supported by the source passage."
+      }
+    },
+    {
+      "id": "q20",
+      "category": "factual",
+      "answerable": true,
+      "question": "How long is probation and when are the review meetings?",
+      "reference_answer": "Probation lasts 3 months, with reviews at 6 weeks and at 12 weeks.",
+      "answer": "Probation lasts 3 months. You will have review meetings with your manager at 6 weeks and at 12 weeks [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "onboarding-guide.docx",
+          "page": null,
+          "heading": "Probation"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: onboarding-guide.docx | Section: Probation\nProbation lasts 3 months. You will have review meetings with your manager at 6 weeks and at 12 weeks.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 6. Employee referral bonus\nEmployees who refer a successful candidate receive a bonus of $1,500, paid after the new hire completes their 3-month probation.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: onboarding-guide.docx | Section: Mandatory training\nSecurity awareness training must be completed within 14 days of your start date. Anti-bribery training must be completed within 30 days.",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager",
+        "File: benefits-summary.pdf | Page: 1 | Section: 4. Learning and development\nEach employee has a learning budget of $750 per year for courses, books and conferences. Unused budget does not roll over to the next year.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days"
+      ],
+      "latency_ms": 1027.6,
+      "prompt_tokens": 647,
+      "completion_tokens": 27,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer includes all key facts and is directly supported by the source."
+      }
+    },
+    {
+      "id": "q21",
+      "category": "table",
+      "answerable": true,
+      "question": "Who do I contact about an IT problem?",
+      "reference_answer": "The IT Help Desk, extension 4000.",
+      "answer": "You should contact the IT Help Desk at extension 4000 for IT problems [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "onboarding-guide.docx",
+          "page": null,
+          "heading": "Who to contact"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: it-security-policy.md | Section: IT Security Policy > 6. Incident response\nIncidents are rated SEV1 (service outage or data breach), SEV2 (major degradation) or SEV3 (minor issue). For a SEV1 incident, the on-call incident commander must be engaged within 15 minutes. Do not investigate a suspected breach yourself; report it to the Security Desk.\n\n*Sample data for demonstration. Aldermoor Systems is a fictional company.*",
+        "File: it-security-policy.md | Section: IT Security Policy\nAldermoor Systems. Version 2.4, effective 1 February 2026. Owner: Security team.",
+        "File: it-security-policy.md | Section: IT Security Policy > 3. Patching and vulnerabilities\nCritical vulnerabilities must be patched within 72 hours. High-severity vulnerabilities must be patched within 14 days. Medium and low severity vulnerabilities must be patched within 30 days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: it-security-policy.md | Section: IT Security Policy > 5. Software and vendors\nNew software must be approved by the Security team before it is installed. Request approval with Form SEC-7. Vendors that handle Confidential or Restricted data need a security review."
+      ],
+      "latency_ms": 1037.7,
+      "prompt_tokens": 748,
+      "completion_tokens": 18,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states to contact the IT Help Desk at extension 4000, matching the reference and source."
+      }
+    },
+    {
+      "id": "q22",
+      "category": "factual",
+      "answerable": true,
+      "question": "What share of health insurance does the company pay for my dependants?",
+      "reference_answer": "80%.",
+      "answer": "The company pays 80% of health insurance for dependants (a spouse or partner and up to 3 children) [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "benefits-summary.pdf",
+          "page": 1,
+          "heading": "1. Health insurance"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: benefits-summary.pdf | Page: 1 | Section: 1. Health insurance\nAldermoor Systems pays 100% of health insurance for the employee and 80% for dependants (a spouse or partner and up to 3 children). The annual outpatient limit is $5,000 per person and the inpatient limit is $50,000 per person. Dental and vision are each covered up to $400 per person per year.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 2. Pension\nThe company contributes 10% of basic salary to the pension plan. Employees contribute 8%. Employees can contribute up to 5% more, and the company matches 50% of that additional contribution.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 5. Wellness\nThe company reimburses 50% of gym or fitness class fees, up to $40 per month.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 3. Life insurance\nEvery employee is covered for 3 times annual basic salary.",
+        "File: leave-policy-2025.docx | Section: 4. Parental leave\nThe primary caregiver receives 12 weeks of leave on full pay. The secondary caregiver receives 2 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: leave-policy-2026.docx | Section: 6. Bereavement leave\nEmployees receive 5 paid days following the death of an immediate family member (spouse, partner, parent, child or sibling). They receive 2 paid days following the death of an extended family member (grandparent, aunt, uncle or in-law)."
+      ],
+      "latency_ms": 1629.3,
+      "prompt_tokens": 662,
+      "completion_tokens": 27,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the company pays 80% of health insurance for dependants and this is directly supported by the source."
+      }
+    },
+    {
+      "id": "q23",
+      "category": "factual",
+      "answerable": true,
+      "question": "How much does the company contribute to my pension?",
+      "reference_answer": "The company contributes 10% of basic salary.",
+      "answer": "The company contributes 10% of your basic salary to the pension plan. Additionally, if you choose to contribute up to 5% more of your salary, the company will match 50% of that additional contribution[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "benefits-summary.pdf",
+          "page": 1,
+          "heading": "2. Pension"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: benefits-summary.pdf | Page: 1 | Section: 2. Pension\nThe company contributes 10% of basic salary to the pension plan. Employees contribute 8%. Employees can contribute up to 5% more, and the company matches 50% of that additional contribution.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 3. Life insurance\nEvery employee is covered for 3 times annual basic salary.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 1. Health insurance\nAldermoor Systems pays 100% of health insurance for the employee and 80% for dependants (a spouse or partner and up to 3 children). The annual outpatient limit is $5,000 per person and the inpatient limit is $50,000 per person. Dental and vision are each covered up to $400 per person per year.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 5. Wellness\nThe company reimburses 50% of gym or fitness class fees, up to $40 per month.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 4. Learning and development\nEach employee has a learning budget of $750 per year for courses, books and conferences. Unused budget does not roll over to the next year.",
+        "File: leave-policy-2025.docx | Section: 7. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1626.5,
+      "prompt_tokens": 651,
+      "completion_tokens": 46,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer includes the key fact (10% of basic salary) and the additional matching detail is supported by the source."
+      }
+    },
+    {
+      "id": "q24",
+      "category": "factual",
+      "answerable": true,
+      "question": "How much is the yearly learning budget, and does it roll over?",
+      "reference_answer": "$750 per year. Unused budget does not roll over.",
+      "answer": "The yearly learning budget is $750 per year for courses, books, and conferences. Unused budget does not roll over to the next year [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "benefits-summary.pdf",
+          "page": 1,
+          "heading": "4. Learning and development"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: benefits-summary.pdf | Page: 1 | Section: 4. Learning and development\nEach employee has a learning budget of $750 per year for courses, books and conferences. Unused budget does not roll over to the next year.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 10 unused days into the next leave year. Carried-over days must be taken by 30 April; any days not taken by then are forfeited.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 5 unused days into the next leave year. Carried-over days must be taken by 31 March; any days not taken by then are forfeited.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2026.docx | Section: 8. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1273.9,
+      "prompt_tokens": 681,
+      "completion_tokens": 31,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states the yearly budget amount and that it does not roll over, both of which are supported by the source."
+      }
+    },
+    {
+      "id": "q25",
+      "category": "factual",
+      "answerable": true,
+      "question": "What is the employee referral bonus and when is it paid?",
+      "reference_answer": "$1,500, paid after the new hire completes their 3-month probation.",
+      "answer": "The employee referral bonus is $1,500, paid after the new hire completes their 3-month probation [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "benefits-summary.pdf",
+          "page": 1,
+          "heading": "6. Employee referral bonus"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: benefits-summary.pdf | Page: 1 | Section: 6. Employee referral bonus\nEmployees who refer a successful candidate receive a bonus of $1,500, paid after the new hire completes their 3-month probation.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 5. Wellness\nThe company reimburses 50% of gym or fitness class fees, up to $40 per month.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 3. Life insurance\nEvery employee is covered for 3 times annual basic salary.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 4. Learning and development\nEach employee has a learning budget of $750 per year for courses, books and conferences. Unused budget does not roll over to the next year.",
+        "File: leave-policy-2025.docx | Section: 7. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: leave-policy-2026.docx | Section: 8. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1104.4,
+      "prompt_tokens": 638,
+      "completion_tokens": 24,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer includes all key facts and is directly supported by the source passage."
+      }
+    },
+    {
+      "id": "q26",
+      "category": "csv",
+      "answerable": true,
+      "question": "Which public holidays does the Nairobi office have in 2026?",
+      "reference_answer": "New Year's Day, Good Friday, Easter Monday, Workers' Day, Madaraka Day, Mashujaa Day, Jamhuri Day and Christmas Day, plus the year-end shutdown from 28 to 31 December.",
+      "answer": "The Nairobi office has the following public holidays in 2026:\n\n- New Year's Day: 2026-01-01\n- Good Friday: 2026-04-03\n- Easter Monday: 2026-04-06\n- Workers' Day: 2026-05-01\n- Madaraka Day: 2026-06-01\n- Mashujaa Day: 2026-10-20\n- Jamhuri Day: 2026-12-12 (Falls on a Saturday)\n- Christmas Day: 2026-12-25\n\nAdditionally, the Nairobi office is closed for the company year-end shutdown from 2026-12-28 to 2026-12-31, but these days are not deducted from annual leave and are not listed as public holidays[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: holiday-calendar-2026.csv\nRow 1: date: 2026-01-01; holiday: New Year's Day; offices: Lagos; Nairobi; London\nRow 2: date: 2026-04-03; holiday: Good Friday; offices: Lagos; Nairobi; London\nRow 3: date: 2026-04-06; holiday: Easter Monday; offices: Lagos; Nairobi; London\nRow 4: date: 2026-05-01; holiday: Workers' Day; offices: Lagos; Nairobi\nRow 5: date: 2026-05-25; holiday: Spring Bank Holiday; offices: London\nRow 6: date: 2026-06-01; holiday: Madaraka Day; offices: Nairobi\nRow 7: date: 2026-06-12; holiday: Democracy Day; offices: Lagos\nRow 8: date: 2026-10-01; holiday: Independence Day; offices: Lagos\nRow 9: date: 2026-10-20; holiday: Mashujaa Day; offices: Nairobi\nRow 10: date: 2026-12-12; holiday: Jamhuri Day; offices: Nairobi; notes: Falls on a Saturday\nRow 11: date: 2026-12-25; holiday: Christmas Day; offices: Lagos; Nairobi; London\nRow 12: date: 2026-12-26; holiday: Boxing Day; offices: Lagos; London; notes: Falls on a Saturday\nRow 13: date: 2026-12-28; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 14: date: 2026-12-29; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 15: date: 2026-12-30; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 16: date: 2026-12-31; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over.",
+        "File: leave-policy-2026.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: leave-policy-2026.docx | Section: Leave Policy 2026\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.",
+        "File: leave-policy-2025.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example"
+      ],
+      "latency_ms": 1903.3,
+      "prompt_tokens": 1494,
+      "completion_tokens": 170,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer lists all the correct public holidays for Nairobi in 2026 and accurately describes the year-end shutdown, all supported by the source."
+      }
+    },
+    {
+      "id": "q27",
+      "category": "csv",
+      "answerable": true,
+      "question": "Which office observes Democracy Day?",
+      "reference_answer": "Lagos.",
+      "answer": "The Lagos office observes Democracy Day[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: holiday-calendar-2026.csv\nRow 1: date: 2026-01-01; holiday: New Year's Day; offices: Lagos; Nairobi; London\nRow 2: date: 2026-04-03; holiday: Good Friday; offices: Lagos; Nairobi; London\nRow 3: date: 2026-04-06; holiday: Easter Monday; offices: Lagos; Nairobi; London\nRow 4: date: 2026-05-01; holiday: Workers' Day; offices: Lagos; Nairobi\nRow 5: date: 2026-05-25; holiday: Spring Bank Holiday; offices: London\nRow 6: date: 2026-06-01; holiday: Madaraka Day; offices: Nairobi\nRow 7: date: 2026-06-12; holiday: Democracy Day; offices: Lagos\nRow 8: date: 2026-10-01; holiday: Independence Day; offices: Lagos\nRow 9: date: 2026-10-20; holiday: Mashujaa Day; offices: Nairobi\nRow 10: date: 2026-12-12; holiday: Jamhuri Day; offices: Nairobi; notes: Falls on a Saturday\nRow 11: date: 2026-12-25; holiday: Christmas Day; offices: Lagos; Nairobi; London\nRow 12: date: 2026-12-26; holiday: Boxing Day; offices: Lagos; London; notes: Falls on a Saturday\nRow 13: date: 2026-12-28; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 14: date: 2026-12-29; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 15: date: 2026-12-30; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 16: date: 2026-12-31; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave",
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager",
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over.",
+        "File: leave-policy-2025.docx | Section: Leave Policy 2025\nAldermoor Systems. Effective 1 January 2025. Owner: People Team."
+      ],
+      "latency_ms": 1099.4,
+      "prompt_tokens": 1726,
+      "completion_tokens": 9,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the Lagos office observes Democracy Day, as supported by the source."
+      }
+    },
+    {
+      "id": "q28",
+      "category": "csv",
+      "answerable": true,
+      "question": "Do I have to use annual leave for the year-end shutdown?",
+      "reference_answer": "No. The shutdown from 28 to 31 December is not deducted from annual leave.",
+      "answer": "No, you do not have to use annual leave for the year-end shutdown. The year-end shutdown (28–31 December 2026) is a company closure and is not deducted from annual leave[4].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2026.docx | Section: 8. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: holiday-calendar-2026.csv\nRow 1: date: 2026-01-01; holiday: New Year's Day; offices: Lagos; Nairobi; London\nRow 2: date: 2026-04-03; holiday: Good Friday; offices: Lagos; Nairobi; London\nRow 3: date: 2026-04-06; holiday: Easter Monday; offices: Lagos; Nairobi; London\nRow 4: date: 2026-05-01; holiday: Workers' Day; offices: Lagos; Nairobi\nRow 5: date: 2026-05-25; holiday: Spring Bank Holiday; offices: London\nRow 6: date: 2026-06-01; holiday: Madaraka Day; offices: Nairobi\nRow 7: date: 2026-06-12; holiday: Democracy Day; offices: Lagos\nRow 8: date: 2026-10-01; holiday: Independence Day; offices: Lagos\nRow 9: date: 2026-10-20; holiday: Mashujaa Day; offices: Nairobi\nRow 10: date: 2026-12-12; holiday: Jamhuri Day; offices: Nairobi; notes: Falls on a Saturday\nRow 11: date: 2026-12-25; holiday: Christmas Day; offices: Lagos; Nairobi; London\nRow 12: date: 2026-12-26; holiday: Boxing Day; offices: Lagos; London; notes: Falls on a Saturday\nRow 13: date: 2026-12-28; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 14: date: 2026-12-29; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 15: date: 2026-12-30; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 16: date: 2026-12-31; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 7. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1194.0,
+      "prompt_tokens": 1105,
+      "completion_tokens": 43,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states that annual leave is not required for the year-end shutdown and this is supported by the source."
+      }
+    },
+    {
+      "id": "q29",
+      "category": "csv",
+      "answerable": true,
+      "question": "Who is the Finance Director?",
+      "reference_answer": "Daniel Mwangi.",
+      "answer": "The Finance Director is Daniel Mwangi[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "office-directory.csv",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example",
+        "File: expense-policy.pdf | Page: 1 | Section: 3. Approval limits\nEvery claim must be approved before it is paid. The approver depends on the amount.\n\nClaim amount (USD) Approver\n\nUp to $200 Line manager\n\n$201 to $1,000 Department head\n\n$1,001 to $5,000 Finance Director\n\nOver $5,000 Chief Financial Officer",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: expense-policy.pdf | Page: 1\nExpense and Travel Policy\n\nAldermoor Systems. Version 3.2, effective 1 March 2026. Owner: Finance.",
+        "File: benefits-summary.pdf | Page: 1\nBenefits Summary 2026\n\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.",
+        "File: onboarding-guide.docx | Section: Who to contact\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1152.3,
+      "prompt_tokens": 1036,
+      "completion_tokens": 10,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly identifies Daniel Mwangi as Finance Director, fully supported by the source."
+      }
+    },
+    {
+      "id": "q30",
+      "category": "csv",
+      "answerable": true,
+      "question": "What is the extension of the General Counsel?",
+      "reference_answer": "Oliver Hartley, extension 7001.",
+      "answer": "The extension of the General Counsel is 7001 [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "office-directory.csv",
+          "page": null,
+          "heading": null
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example",
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: leave-policy-2026.docx | Section: Leave Policy 2026\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.",
+        "File: leave-policy-2025.docx | Section: Leave Policy 2025\nAldermoor Systems. Effective 1 January 2025. Owner: People Team.",
+        "File: it-security-policy.md | Section: IT Security Policy\nAldermoor Systems. Version 2.4, effective 1 February 2026. Owner: Security team."
+      ],
+      "latency_ms": 1045.3,
+      "prompt_tokens": 1269,
+      "completion_tokens": 13,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states the General Counsel's extension as 7001, which is supported by the source."
+      }
+    },
+    {
+      "id": "q31",
+      "category": "multi_doc",
+      "answerable": true,
+      "question": "How did annual leave for someone with 5 years of service change between 2025 and 2026?",
+      "reference_answer": "It went from 23 days to 25 days.",
+      "answer": "In 2025, an employee with 5 years of service was entitled to 23 days of annual leave[1]. In 2026, this entitlement increased to 25 days of annual leave for employees with 4 to 6 years of service[3]. \n\nTherefore, the annual leave entitlement for someone with 5 years of service increased from 23 days in 2025 to 25 days in 2026[1][3].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2025.docx",
+          "page": null,
+          "heading": "2. Annual leave > 2.1 Entitlement"
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "2. Annual leave > 2.1 Entitlement"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.5 days for each month worked\n1 to 3 years | 20 days\n4 to 6 years | 23 days\n7 years or more | 25 days",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.2 Carry-over\nEmployees may carry over up to 5 unused days into the next leave year. Carried-over days must be taken by 31 March; any days not taken by then are forfeited."
+      ],
+      "latency_ms": 1203.9,
+      "prompt_tokens": 697,
+      "completion_tokens": 91,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states the change from 23 to 25 days and is fully supported by the cited source passages."
+      }
+    },
+    {
+      "id": "q32",
+      "category": "multi_doc",
+      "answerable": true,
+      "question": "Compare parental leave for the primary caregiver in the 2025 and 2026 policies.",
+      "reference_answer": "12 weeks on full pay in 2025, 16 weeks on full pay in 2026.",
+      "answer": "In the 2025 policy, the primary caregiver receives 12 weeks of leave on full pay, with leave required to start within 6 months of the birth or adoption [2]. In the 2026 policy, the primary caregiver receives 16 weeks of leave on full pay, with the same requirement that leave must start within 6 months of the birth or adoption [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2025.docx",
+          "page": null,
+          "heading": "4. Parental leave"
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "5. Parental leave"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 5. Parental leave\nThe primary caregiver receives 16 weeks of leave on full pay. The secondary caregiver receives 4 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: leave-policy-2025.docx | Section: 4. Parental leave\nThe primary caregiver receives 12 weeks of leave on full pay. The secondary caregiver receives 2 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: leave-policy-2025.docx | Section: 5. Bereavement leave\nEmployees receive 3 paid days following the death of an immediate family member (spouse, partner, parent, child or sibling).",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: Leave Policy 2025\nAldermoor Systems. Effective 1 January 2025. Owner: People Team.",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over."
+      ],
+      "latency_ms": 1642.5,
+      "prompt_tokens": 618,
+      "completion_tokens": 77,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately compares the primary caregiver leave in both years and all claims are supported by the source passages."
+      }
+    },
+    {
+      "id": "q33",
+      "category": "multi_doc",
+      "answerable": true,
+      "question": "What changed about sick leave between 2025 and 2026?",
+      "reference_answer": "Paid sick days rose from 10 to 12 per year, and a medical certificate is now needed after 2 consecutive working days instead of 3.",
+      "answer": "Between 2025 and 2026, the number of paid sick days increased from 10 to 12 per leave year. Additionally, the requirement for a medical certificate changed: in 2025, it was required for absences longer than 3 consecutive working days, while in 2026, it is required for absences longer than 2 consecutive working days [1][2].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2025.docx",
+          "page": null,
+          "heading": "3. Sick leave"
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "4. Sick leave"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2025.docx | Section: 3. Sick leave\nEmployees receive 10 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 3 consecutive working days.",
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days.",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year."
+      ],
+      "latency_ms": 1509.4,
+      "prompt_tokens": 633,
+      "completion_tokens": 79,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately describes the increase in paid sick days and the change in medical certificate requirements, both of which are supported by the source passages."
+      }
+    },
+    {
+      "id": "q34",
+      "category": "multi_doc",
+      "answerable": true,
+      "question": "Who approves a $2,500 expense claim, and what is their extension?",
+      "reference_answer": "The Finance Director, Daniel Mwangi, extension 4101.",
+      "answer": "The Finance Director approves a $2,500 expense claim. The sources provided do not mention the extension number for the Finance Director[1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 1,
+          "heading": "3. Approval limits"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 1 | Section: 3. Approval limits\nEvery claim must be approved before it is paid. The approver depends on the amount.\n\nClaim amount (USD) Approver\n\nUp to $200 Line manager\n\n$201 to $1,000 Department head\n\n$1,001 to $5,000 Finance Director\n\nOver $5,000 Chief Financial Officer",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.2 Receipts\nA receipt or invoice is required for every expense over $25. For smaller amounts, a short description in Expenso is enough.",
+        "File: expense-policy.pdf | Page: 2 | Section: 5. Client entertainment\nClient entertainment is limited to $75 per person per event. Events with a total cost above $500 need prior approval from the department head.",
+        "File: expense-policy.pdf | Page: 2 | Section: 6. Expenses that are not reimbursed\n•  Alcohol, except during approved client entertainment. •  Fines and penalties, including parking and traffic fines. •  Personal travel added to a business trip. •  Upgrades beyond the limits in section 4."
+      ],
+      "latency_ms": 1134.0,
+      "prompt_tokens": 706,
+      "completion_tokens": 28,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": false,
+        "faithful": true,
+        "reason": "The answer omits the Finance Director's name (Daniel Mwangi) and extension (4101), which are key facts in the reference answer, but does not contradict the sources."
+      }
+    },
+    {
+      "id": "q35",
+      "category": "multi_doc",
+      "answerable": true,
+      "question": "What are the deadlines for reporting a lost corporate card versus a lost laptop?",
+      "reference_answer": "A lost corporate card must be reported within 24 hours (Finance Helpdesk). A lost or stolen device must be reported within 2 hours (Security Desk).",
+      "answer": "A lost corporate card must be reported to the Finance Helpdesk within 24 hours [1]. \nA lost laptop must be reported to the Security Desk within 2 hours [2].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "expense-policy.pdf",
+          "page": 2,
+          "heading": "7. Corporate cards"
+        },
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 2. Laptops and devices"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.1 How and when\nSubmit claims through the Expenso portal within 30 days of the expense date. Claims submitted later than 30 days are rejected unless the Finance Director approves an exception. Approved claims are reimbursed within 10 working days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 3. Patching and vulnerabilities\nCritical vulnerabilities must be patched within 72 hours. High-severity vulnerabilities must be patched within 14 days. Medium and low severity vulnerabilities must be patched within 30 days.",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit."
+      ],
+      "latency_ms": 1086.1,
+      "prompt_tokens": 772,
+      "completion_tokens": 37,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states the deadlines and matches the information in the provided sources."
+      }
+    },
+    {
+      "id": "q36",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "How much time off will I get when my baby arrives under the 2026 policy?",
+      "reference_answer": "16 weeks on full pay for the primary caregiver, and 4 weeks for the secondary caregiver.",
+      "answer": "Under the 2026 policy, the primary caregiver receives 16 weeks of leave on full pay, and the secondary caregiver receives 4 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "5. Parental leave"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 5. Parental leave\nThe primary caregiver receives 16 weeks of leave on full pay. The secondary caregiver receives 4 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: leave-policy-2025.docx | Section: 4. Parental leave\nThe primary caregiver receives 12 weeks of leave on full pay. The secondary caregiver receives 2 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days"
+      ],
+      "latency_ms": 1133.8,
+      "prompt_tokens": 657,
+      "completion_tokens": 51,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states the leave entitlements and is fully supported by the source passage."
+      }
+    },
+    {
+      "id": "q37",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "I'm too ill to work. How many paid days can I stay home each year in 2026?",
+      "reference_answer": "12 paid sick days per leave year.",
+      "answer": "In 2026, you can stay home for up to 12 paid sick days per leave year if you are ill. Additionally, you receive 2 paid wellbeing days per leave year, which can be used without giving a reason. This totals 14 paid days you can stay home each year in 2026 due to illness or for wellbeing purposes [1][5].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "4. Sick leave"
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "3. Wellbeing days"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days.",
+        "File: leave-policy-2025.docx | Section: 3. Sick leave\nEmployees receive 10 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 3 consecutive working days.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below."
+      ],
+      "latency_ms": 1849.2,
+      "prompt_tokens": 640,
+      "completion_tokens": 75,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": false,
+        "faithful": true,
+        "reason": "The answer incorrectly adds wellbeing days to sick days for illness, but only 12 paid sick days are specified for illness; wellbeing days are not explicitly for sickness."
+      }
+    },
+    {
+      "id": "q38",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "What do I have to do if my phone or laptop goes missing?",
+      "reference_answer": "Report it to the Security Desk within 2 hours, by email or on extension 5000.",
+      "answer": "If your laptop or phone goes missing, you must report the lost or stolen device to the Security Desk within 2 hours. You can do this by emailing security@aldermoor.example or calling extension 5000[1][2].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 2. Laptops and devices"
+        },
+        {
+          "document": "onboarding-guide.docx",
+          "page": null,
+          "heading": "Who to contact"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: it-security-policy.md | Section: IT Security Policy > 1. Accounts and passwords\nPasswords must be at least 14 characters long and must be unique to each system. All employees must use VaultKey, the company password manager. Passwords are changed only when a compromise is suspected, not on a fixed schedule.\n\nMulti-factor authentication (MFA) is required on every company system. Administrators must use hardware security keys (FIDO2) instead of phone-based codes.",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: it-security-policy.md | Section: IT Security Policy > 6. Incident response\nIncidents are rated SEV1 (service outage or data breach), SEV2 (major degradation) or SEV3 (minor issue). For a SEV1 incident, the on-call incident commander must be engaged within 15 minutes. Do not investigate a suspected breach yourself; report it to the Security Desk.\n\n*Sample data for demonstration. Aldermoor Systems is a fictional company.*",
+        "File: onboarding-guide.docx | Section: Your first day\nArrive at reception at 9:00. Collect your laptop from the IT Help Desk before the 10:00 welcome session with the People Team. Your manager will introduce your onboarding buddy over lunch."
+      ],
+      "latency_ms": 1400.7,
+      "prompt_tokens": 822,
+      "completion_tokens": 48,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer includes all key facts and is fully supported by the source passages."
+      }
+    },
+    {
+      "id": "q39",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Will the company help me pay for a gym membership?",
+      "reference_answer": "Yes, it reimburses 50% of gym or fitness class fees, up to $40 per month.",
+      "answer": "Yes, the company reimburses 50% of gym or fitness class fees, up to $40 per month [1].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "benefits-summary.pdf",
+          "page": 1,
+          "heading": "5. Wellness"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: benefits-summary.pdf | Page: 1 | Section: 5. Wellness\nThe company reimburses 50% of gym or fitness class fees, up to $40 per month.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 1. Health insurance\nAldermoor Systems pays 100% of health insurance for the employee and 80% for dependants (a spouse or partner and up to 3 children). The annual outpatient limit is $5,000 per person and the inpatient limit is $50,000 per person. Dental and vision are each covered up to $400 per person per year.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 4. Learning and development\nEach employee has a learning budget of $750 per year for courses, books and conferences. Unused budget does not roll over to the next year.",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000"
+      ],
+      "latency_ms": 989.4,
+      "prompt_tokens": 921,
+      "completion_tokens": 25,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer accurately states the reimbursement policy and is fully supported by the source."
+      }
+    },
+    {
+      "id": "q40",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "How far ahead do I have to ask before taking a week off in 2026?",
+      "reference_answer": "At least 7 working days in advance, through PeopleHub.",
+      "answer": "In 2026, you must request leave of 5 working days or more at least 7 working days in advance through PeopleHub. Your manager will approve or decline the request within 2 working days [2].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "leave-policy-2026.docx",
+          "page": null,
+          "heading": "2. Annual leave > 2.3 Requesting leave"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 7 working days in advance through PeopleHub. Your manager will approve or decline the request within 2 working days.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 10 working days in advance through PeopleHub. Your manager will approve or decline the request within 3 working days.",
+        "File: leave-policy-2026.docx | Section: 3. Wellbeing days\nFrom 2026, every employee receives 2 paid wellbeing days per leave year in addition to annual leave. No reason needs to be given. Wellbeing days cannot be carried over.",
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days."
+      ],
+      "latency_ms": 1020.2,
+      "prompt_tokens": 643,
+      "completion_tokens": 44,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states the 7 working days advance notice for a week off and is fully supported by the source passage."
+      }
+    },
+    {
+      "id": "q41",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "What should I do if I think someone has broken into my work account?",
+      "reference_answer": "Report it to the Security Desk and do not investigate it yourself.",
+      "answer": "If you suspect someone has broken into your work account, do not investigate the suspected breach yourself; instead, report it to the Security Desk. For security incidents, you can contact the Security Desk by emailing security@aldermoor.example or calling extension 5000. If the incident is a SEV1 (such as a data breach), the on-call incident commander must be engaged within 15 minutes [2][3].",
+      "refused": false,
+      "citations": [
+        {
+          "document": "it-security-policy.md",
+          "page": null,
+          "heading": "IT Security Policy > 6. Incident response"
+        },
+        {
+          "document": "onboarding-guide.docx",
+          "page": null,
+          "heading": "Who to contact"
+        }
+      ],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: it-security-policy.md | Section: IT Security Policy > 2. Laptops and devices\nAll company laptops must have full-disk encryption turned on. Screens lock automatically after 5 minutes of inactivity. USB storage devices are blocked by default; request an exception with Form SEC-9.\n\nTo check that disk encryption is on for a Mac, run this command in Terminal:\n\n```bash\nfdesetup status\n```\n\nReport a lost or stolen device to the Security Desk within 2 hours. Email security@aldermoor.example or call extension 5000.",
+        "File: it-security-policy.md | Section: IT Security Policy > 6. Incident response\nIncidents are rated SEV1 (service outage or data breach), SEV2 (major degradation) or SEV3 (minor issue). For a SEV1 incident, the on-call incident commander must be engaged within 15 minutes. Do not investigate a suspected breach yourself; report it to the Security Desk.\n\n*Sample data for demonstration. Aldermoor Systems is a fictional company.*",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: onboarding-guide.docx | Section: Accounts you will need\n- Email and calendar: set up by IT on your first day.\n\n- PeopleHub: leave requests, payslips and personal details.\n\n- Expenso: expense claims.\n\n- VaultKey: the company password manager. Set it up within your first 2 days.",
+        "File: it-security-policy.md | Section: IT Security Policy > 1. Accounts and passwords\nPasswords must be at least 14 characters long and must be unique to each system. All employees must use VaultKey, the company password manager. Passwords are changed only when a compromise is suspected, not on a fixed schedule.\n\nMulti-factor authentication (MFA) is required on every company system. Administrators must use hardware security keys (FIDO2) instead of phone-based codes.",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1328.7,
+      "prompt_tokens": 837,
+      "completion_tokens": 85,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "correct": true,
+        "faithful": true,
+        "reason": "The answer correctly states not to investigate and to report to the Security Desk, and all details are supported by the sources."
+      }
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "What is the company's sabbatical policy?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources provided do not contain any information about a sabbatical policy.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2025.docx | Section: 3. Sick leave\nEmployees receive 10 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 3 consecutive working days.",
+        "File: leave-policy-2025.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: leave-policy-2026.docx | Section: 4. Sick leave\nEmployees receive 12 paid sick days per leave year. Tell your manager before 9:30 on the first day of absence. A medical certificate is required for any absence longer than 2 consecutive working days.",
+        "File: leave-policy-2026.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: leave-policy-2026.docx | Section: 7. Unpaid leave\nWith the approval of a department head, employees may take up to 30 working days of unpaid leave per leave year.",
+        "File: leave-policy-2025.docx | Section: 6. Unpaid leave\nWith the approval of a department head, employees may take up to 20 working days of unpaid leave per leave year."
+      ],
+      "latency_ms": 1078.7,
+      "prompt_tokens": 638,
+      "completion_tokens": 15,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the sources do not contain information about a sabbatical policy and makes no unsupported claims."
+      }
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Does the company provide a company car or a car allowance?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources do not contain enough information to answer whether the company provides a company car or a car allowance.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.3 Meals and local transport\nThe meal allowance is $55 per day on travel days. Rent compact cars only. Taxis and ridehailing are allowed when public transport is unavailable or unsafe.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 2. Pension\nThe company contributes 10% of basic salary to the pension plan. Employees contribute 8%. Employees can contribute up to 5% more, and the company matches 50% of that additional contribution.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 5. Wellness\nThe company reimburses 50% of gym or fitness class fees, up to $40 per month.",
+        "File: expense-policy.pdf | Page: 1 | Section: 1. Principles\nEmployees should spend company money as carefully as their own. Expenses must be business-related, reasonable and supported by evidence.",
+        "File: benefits-summary.pdf | Page: 1 | Section: 1. Health insurance\nAldermoor Systems pays 100% of health insurance for the employee and 80% for dependants (a spouse or partner and up to 3 children). The annual outpatient limit is $5,000 per person and the inpatient limit is $50,000 per person. Dental and vision are each covered up to $400 per person per year.",
+        "File: expense-policy.pdf | Page: 1 | Section: 2. Submitting claims > 2.3 Forms\n•  Form EX-14: request for a travel advance (cash paid before a trip). •  Form EX-22: mileage claim when using a personal car for business. •  Form EX-31: request to exceed a spending limit."
+      ],
+      "latency_ms": 2018.5,
+      "prompt_tokens": 672,
+      "completion_tokens": 21,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the documents do not provide information about company cars or car allowances."
+      }
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "What are the cafeteria opening hours at the Lagos office?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources provided do not contain information about the cafeteria opening hours at the Lagos office.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: holiday-calendar-2026.csv\nRow 1: date: 2026-01-01; holiday: New Year's Day; offices: Lagos; Nairobi; London\nRow 2: date: 2026-04-03; holiday: Good Friday; offices: Lagos; Nairobi; London\nRow 3: date: 2026-04-06; holiday: Easter Monday; offices: Lagos; Nairobi; London\nRow 4: date: 2026-05-01; holiday: Workers' Day; offices: Lagos; Nairobi\nRow 5: date: 2026-05-25; holiday: Spring Bank Holiday; offices: London\nRow 6: date: 2026-06-01; holiday: Madaraka Day; offices: Nairobi\nRow 7: date: 2026-06-12; holiday: Democracy Day; offices: Lagos\nRow 8: date: 2026-10-01; holiday: Independence Day; offices: Lagos\nRow 9: date: 2026-10-20; holiday: Mashujaa Day; offices: Nairobi\nRow 10: date: 2026-12-12; holiday: Jamhuri Day; offices: Nairobi; notes: Falls on a Saturday\nRow 11: date: 2026-12-25; holiday: Christmas Day; offices: Lagos; Nairobi; London\nRow 12: date: 2026-12-26; holiday: Boxing Day; offices: Lagos; London; notes: Falls on a Saturday\nRow 13: date: 2026-12-28; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 14: date: 2026-12-29; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 15: date: 2026-12-30; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave\nRow 16: date: 2026-12-31; holiday: Year-end shutdown; offices: Lagos; Nairobi; London; notes: Company closure, not deducted from annual leave",
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example",
+        "File: onboarding-guide.docx | Section: Your first day\nArrive at reception at 9:00. Collect your laptop from the IT Help Desk before the 10:00 welcome session with the People Team. Your manager will introduce your onboarding buddy over lunch.",
+        "File: leave-policy-2025.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: leave-policy-2026.docx | Section: 1. Purpose and scope\nThis policy explains the leave that Aldermoor Systems employees are entitled to and how to request it. It applies to all full-time employees in the Lagos, Nairobi and London offices. Part-time employees receive leave pro rata.",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager"
+      ],
+      "latency_ms": 1144.8,
+      "prompt_tokens": 1525,
+      "completion_tokens": 17,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the cafeteria opening hours are not found in the provided documents and makes no unsupported claims."
+      }
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "How does the stock option vesting schedule work?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources provided do not contain information about the stock option vesting schedule.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2026.docx | Section: 8. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: leave-policy-2025.docx | Section: 7. Leave on termination\nAccrued annual leave that has not been taken is paid out when employment ends, at the employee's basic daily rate. Outside of termination, unused leave beyond the carry-over limit is not paid out.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager",
+        "File: onboarding-guide.docx | Section: Probation\nProbation lasts 3 months. You will have review meetings with your manager at 6 weeks and at 12 weeks.",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.75 days for each month worked\n1 to 3 years | 22 days\n4 to 6 years | 25 days\n7 years or more | 27 days",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.5 days for each month worked\n1 to 3 years | 20 days\n4 to 6 years | 23 days\n7 years or more | 25 days"
+      ],
+      "latency_ms": 1076.7,
+      "prompt_tokens": 717,
+      "completion_tokens": 15,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the sources do not contain information about the stock option vesting schedule and makes no unsupported claims."
+      }
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "What is the dress code for client meetings?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources provided do not contain information about the dress code for client meetings.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: expense-policy.pdf | Page: 2 | Section: 5. Client entertainment\nClient entertainment is limited to $75 per person per event. Events with a total cost above $500 need prior approval from the department head.",
+        "File: it-security-policy.md | Section: IT Security Policy > 4. Data classification\nCompany data has four levels: Public, Internal, Confidential and Restricted. Restricted data (customer personal data, payroll and financial records) must never be stored on personal devices or sent through personal email accounts.",
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example",
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: expense-policy.pdf | Page: 2 | Section: 6. Expenses that are not reimbursed\n•  Alcohol, except during approved client entertainment. •  Fines and penalties, including parking and traffic fines. •  Personal travel added to a business trip. •  Upgrades beyond the limits in section 4.",
+        "File: expense-policy.pdf | Page: 2 | Section: 7. Corporate cards\nReport a lost or stolen corporate card to the Finance Helpdesk within 24 hours. Email financehelpdesk@aldermoor.example or call extension 4100.\n\nSample data for demonstration. Aldermoor Systems is a fictional company."
+      ],
+      "latency_ms": 1108.9,
+      "prompt_tokens": 1318,
+      "completion_tokens": 15,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the sources do not contain information about the dress code for client meetings and makes no unsupported claims."
+      }
+    },
+    {
+      "id": "u06",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Can I bring my dog to the office?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources provided do not contain information about bringing dogs to the office.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: remote-work-policy.txt\nREMOTE AND HYBRID WORK POLICY\nAldermoor Systems. Effective 1 January 2026. Owner: People Team.\n\n1. ELIGIBILITY\n\nEmployees become eligible for hybrid work after completing 3 months of employment. Hybrid employees may work remotely up to 3 days per week. Fully remote arrangements require approval from the department head and the People Team.\n\n2. CORE HOURS\n\nEveryone must be available between 10:00 and 15:00 West Africa Time (WAT), regardless of where they work. Meetings with several people should be scheduled inside these hours.\n\n3. HOME OFFICE SUPPORT\n\nNew remote and hybrid employees receive a one-time home office stipend of $400 for equipment such as a monitor, chair or desk. Employees working from home also receive a monthly internet allowance of $30. Co-working space memberships are not reimbursed unless the department head approves them in advance.\n\n4. WORKING FROM ANOTHER COUNTRY\n\nEmployees may work from another country for up to 20 working days per calendar year. This requires approval from both the People Team and the Legal team at least 30 days before the trip, because of tax and right-to-work rules.\n\n5. SECURITY WHEN WORKING REMOTELY\n\nUse the company VPN, called Tunnelhub, whenever you are on public Wi-Fi. Do not use personal laptops for company work.\n\nSample data for demonstration. Aldermoor Systems is a fictional company.",
+        "File: onboarding-guide.docx | Section: Your first day\nArrive at reception at 9:00. Collect your laptop from the IT Help Desk before the 10:00 welcome session with the People Team. Your manager will introduce your onboarding buddy over lunch.",
+        "File: onboarding-guide.docx | Section: Your first week\nDay | Activity\nMonday | Welcome session and laptop setup\nTuesday | Account setup: email, PeopleHub, Expenso and VaultKey\nWednesday | Meet your team and review your 90-day plan\nThursday | Security awareness training\nFriday | First check-in with your manager",
+        "File: onboarding-guide.docx | Section: Who to contact\nTopic | Contact\nIT problems | IT Help Desk, extension 4000\nLeave, payroll and benefits | People Team, extension 3000\nExpense claims and corporate cards | Finance Helpdesk, extension 4100\nLost devices and security incidents | Security Desk, extension 5000",
+        "File: office-directory.csv\nRow 1: name: Adaeze Okonkwo; title: Head of People; department: People; office: Lagos; extension: 3001; email: adaeze.okonkwo@aldermoor.example\nRow 2: name: Daniel Mwangi; title: Finance Director; department: Finance; office: Nairobi; extension: 4101; email: daniel.mwangi@aldermoor.example\nRow 3: name: Chidi Eze; title: Chief Financial Officer; department: Finance; office: Lagos; extension: 4102; email: chidi.eze@aldermoor.example\nRow 4: name: Priya Raman; title: Head of Engineering; department: Engineering; office: London; extension: 6001; email: priya.raman@aldermoor.example\nRow 5: name: Tunde Bakare; title: IT Support Lead; department: IT; office: Lagos; extension: 4001; email: tunde.bakare@aldermoor.example\nRow 6: name: Grace Wanjiru; title: Security Manager; department: Security; office: Nairobi; extension: 5001; email: grace.wanjiru@aldermoor.example\nRow 7: name: Oliver Hartley; title: General Counsel; department: Legal; office: London; extension: 7001; email: oliver.hartley@aldermoor.example\nRow 8: name: Amara Nwosu; title: Office Manager; department: Operations; office: Lagos; extension: 2001; email: amara.nwosu@aldermoor.example\nRow 9: name: Sofia Lindqvist; title: Head of Sales; department: Sales; office: London; extension: 8001; email: sofia.lindqvist@aldermoor.example\nRow 10: name: Kevin Otieno; title: Payroll Specialist; department: People; office: Nairobi; extension: 3002; email: kevin.otieno@aldermoor.example\nRow 11: name: Hannah Brooks; title: Recruiter; department: People; office: London; extension: 3003; email: hannah.brooks@aldermoor.example",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.3 Requesting leave\nLeave of 5 working days or more must be requested at least 7 working days in advance through PeopleHub. Your manager will approve or decline the request within 2 working days."
+      ],
+      "latency_ms": 1260.9,
+      "prompt_tokens": 1344,
+      "completion_tokens": 14,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the sources do not contain information about bringing dogs to the office and makes no unsupported claims."
+      }
+    },
+    {
+      "id": "u07",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "How much is the childcare allowance?",
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "answer": "The sources provided do not contain information about a childcare allowance.",
+      "refused": true,
+      "citations": [],
+      "retrieved": 6,
+      "follow_up_queries": [],
+      "contexts": [
+        "File: leave-policy-2025.docx | Section: 4. Parental leave\nThe primary caregiver receives 12 weeks of leave on full pay. The secondary caregiver receives 2 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: leave-policy-2026.docx | Section: 5. Parental leave\nThe primary caregiver receives 16 weeks of leave on full pay. The secondary caregiver receives 4 weeks of leave on full pay. Parental leave must start within 6 months of the birth or adoption.",
+        "File: expense-policy.pdf | Page: 2 | Section: 4. Travel > 4.3 Meals and local transport\nThe meal allowance is $55 per day on travel days. Rent compact cars only. Taxis and ridehailing are allowed when public transport is unavailable or unsafe.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below.",
+        "File: leave-policy-2025.docx | Section: 2. Annual leave > 2.1 Entitlement\nLength of service | Annual leave\nUnder 1 year | 1.5 days for each month worked\n1 to 3 years | 20 days\n4 to 6 years | 23 days\n7 years or more | 25 days",
+        "File: leave-policy-2026.docx | Section: 2. Annual leave > 2.1 Entitlement\nAnnual leave is earned per leave year, which runs from 1 January to 31 December. The number of paid working days depends on length of service, as shown below."
+      ],
+      "latency_ms": 1001.0,
+      "prompt_tokens": 679,
+      "completion_tokens": 12,
+      "follow_up_prompt_tokens": null,
+      "follow_up_completion_tokens": null,
+      "judgement": {
+        "declined": true,
+        "faithful": true,
+        "reason": "The answer correctly states that the sources do not contain information about a childcare allowance."
+      }
+    }
+  ]
+}

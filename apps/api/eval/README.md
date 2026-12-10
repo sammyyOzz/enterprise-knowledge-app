@@ -9,101 +9,120 @@ prompts) is measured instead of guessed.
 |---|---|
 | `demo_docs/` | 9 sample documents for a fictional company (PDF, DOCX, Markdown, TXT, CSV). Includes 2025 and 2026 leave policies for the comparison demo. |
 | `generate_demo_docs.py` | Regenerates `demo_docs/` (deterministic). It is the source of truth for the facts. |
-| `questions.json` | 48 gold questions: 36 answerable single-document lookups (a third are deliberately worded unlike the text), 5 needing two documents, 7 the documents cannot answer. |
+| `questions.json` | Tuning set: 48 gold questions. 36 answerable single-document lookups (a third are deliberately worded unlike the text), 5 needing two documents, 7 the documents cannot answer. |
+| `questions_heldout.json` | Held-out set: 40 questions written blind to the system (24 single-document, 8 multi-document, 8 unanswerable). Report on it; never tune on it. |
+| `retrieval_variants.py` | Compares retrieval variants (with and without the document name, plain and weighted hybrid) on either set. |
 | `upload_demo_docs.py` | Uploads the pack through the real API and waits until it is indexed. |
 | `reports/` | Output of every evaluation run (JSON). Commit the baseline. |
 
 ## Results
 
-**Current configuration:** contextual embeddings, weighted hybrid retrieval, a 0.2 similarity
-cutoff, a follow-up retrieval hop, and a completeness rule in the answer prompt. On dataset v3 at
-temperature 0 ([report](reports/20261210-111219-v3-follow-up-answers.json)):
+All numbers below come from the `Evaluation` workspace (only the 9 demo documents), at
+temperature 0, on two question sets:
 
-| Answerable (41) | | Unanswerable (7) | Cost per question |
+- **Tuning set** (`questions.json`, 48 questions): settings were chosen on it.
+- **Held-out set** (`questions_heldout.json`, 40 questions): written by a separate agent that saw
+  only the documents and the dataset format, never the system's code, prompts or results. It was
+  never used to choose a setting.
+
+**Current configuration:** vector search with the document name embedded in each chunk, a 0.2
+similarity cutoff, and a follow-up retrieval hop.
+
+| | Correct | Faithful | Unanswerable declined | Mean latency | Prompt tokens / question |
+|---|---|---|---|---|---|
+| Tuning (41 + 7) | **0.95** (39/41) | 1.00 | **7/7** | 2.6 s | ~1.5k |
+| Held-out (32 + 8) | **0.94** (30/32) | 1.00 | **8/8** | 2.8 s | ~1.6k |
+
+Reports: [tuning](reports/20261210-133142-tuning-vector-020-followup-norule-answers.json),
+[held-out](reports/20261210-133109-heldout-vector-020-followup-norule-answers.json). The
+held-out score is within one question of the tuning score, so the configuration was not simply
+fitted to its own test. Latency was measured with several eval runs in parallel; compare it
+between rows, not with production.
+
+### What each choice is worth (clean workspace, both sets)
+
+**Retrieval** ([tuning](reports/20261210-132024-tuning-variants.json),
+[held-out](reports/20261210-132054-heldout-variants.json); reproduce with
+`retrieval_variants.py`):
+
+| Variant | Tuning MRR | Held-out MRR | Verdict |
 |---|---|---|---|
-| **correct 0.95** (39/41), faithful 1.00, wrongly refused 0 | | **correctly refused 7/7** | 2.4 s mean, ~2.1k prompt tokens (about half of them for the follow-up check) |
+| Vector, chunk text only | 0.92 | 0.89 | baseline |
+| **Vector, document name embedded** | **0.96** | **0.92** | **kept**: better on both sets |
+| Hybrid (vector + keyword), plain RRF | 0.90 | 0.87 | rejected |
+| Hybrid, weighted RRF (vector ×3, k=20) | 0.94 | 0.89 | rejected: beats plain RRF, not vector. It does rank exact codes better (held-out keyword hit@1 1.00 vs 0.75), so it stays available for corpora full of codes and names. |
 
-These settings were chosen on the same 48 questions they are reported on. Treat the numbers as
-evidence that each change helped, not as an estimate of accuracy on new documents (see
-[Next steps](#next-steps)).
+**Answers** (correct, answerable questions):
 
-### How we got here
-
-Every row is one change, measured against the row it replaced. Answers were judged by gpt-4.1
-(the answering model) and cross-checked with RAGAS (see [Judge reliability](#judge-reliability)).
-
-| # | Change | Before → after | Verdict |
+| Configuration | Tuning | Held-out | Verdict |
 |---|---|---|---|
-| 1 | Baseline: vector search, cutoff 0.3 (v2) | hit@1 0.75, MRR 0.87; correct 0.88 | starting point ([retrieval](reports/20261123-071134-baseline-retrieval.json), [answers](reports/20261123-072158-baseline-answers.json)) |
-| 2 | Contextual embeddings (document name embedded with each chunk) | hit@1 0.75 → 0.83, MRR 0.87 → 0.92 | **kept** ([report](reports/20261123-103520-contextual-retrieval.json)) |
-| 3 | Hybrid search, plain RRF | hit@5 0.98 → 0.90 (paraphrases 1.00 → 0.73); correct 0.85 → 0.78, wrongly refused 0.05 → 0.12 | **rejected** ([retrieval](reports/20261123-125044-contextual-hybrid-retrieval.json), [answers](reports/20261123-131522-contextual-hybrid-answers.json)) |
-| 4 | Hybrid search, weighted RRF (vector ×3, k=20, 10 keyword candidates) | vs vector: hit@1 0.83 → 0.89, MRR 0.92 → 0.93, hit@5 unchanged at 0.98 | **kept** ([report](reports/20261210-055438-weighted-hybrid-retrieval.json)) |
-| 5 | Similarity cutoff 0.3 → 0.2 | correct 0.85 → 0.93, wrongly refused 0.05 → 0, unanswerable still 7/7 | **kept** ([0.3](reports/20261210-055709-weighted-hybrid-030-answers.json), [0.2](reports/20261210-055932-weighted-hybrid-020-answers.json)) |
-| 6 | Evaluate at temperature 0 | two runs gave the same verdict on all 48 questions | **kept**: method change ([a](reports/20261210-110228-t0-prompt-a-answers.json), [b](reports/20261210-110228-t0-prompt-b-answers.json)) |
-| 7 | Prompt: keep the conditions and figures a source attaches to an answer | correct 0.88 → 0.90 (one question) | **kept**: small ([without](reports/20261210-110451-t0-no-rule-answers.json), [with](reports/20261210-110228-t0-prompt-a-answers.json)) |
-| 8 | Dataset v3: q23's reference answer trimmed to what the question asks | correct 0.90 → 0.93 | fixes the test, not the model |
-| 9 | Follow-up retrieval hop | correct 0.93 → 0.95, faithful 0.98 → 1.00; latency 1.5 → 2.4 s, prompt tokens ×1.9 | **kept** ([without](reports/20261210-111148-v3-no-follow-up-answers.json), [with](reports/20261210-111219-v3-follow-up-answers.json)) |
-| 10 | Run the follow-up check on gpt-4.1-mini | correct 0.95 → 0.93, latency 2.4 → 2.6 s | **rejected** ([gpt-4.1](reports/20261210-123756-v3-follow-up-full-answers.json), [mini](reports/20261210-123813-v3-follow-up-mini-answers.json); both runs used an extra prompt line, since reverted) |
+| Vector, cutoff 0.3 | 0.90 | 0.88 | baseline ([t](reports/20261210-132332-tuning-vector-030-answers.json), [h](reports/20261210-132637-heldout-vector-030-answers.json)) |
+| Hybrid, cutoff 0.3 | 0.90 | 0.91 | ([t](reports/20261210-132336-tuning-hybrid-030-answers.json), [h](reports/20261210-132636-heldout-hybrid-030-answers.json)) |
+| **Vector, cutoff 0.2** | **0.93** | **0.94** | **kept**: no wrong refusals on either set ([t](reports/20261210-132338-tuning-vector-020-answers.json), [h](reports/20261210-132638-heldout-vector-020-answers.json)) |
+| Hybrid, cutoff 0.2 | 0.90 | 0.94 | ([t](reports/20261210-132339-tuning-hybrid-020-answers.json), [h](reports/20261210-132636-heldout-hybrid-020-answers.json)) |
+| **Vector, cutoff 0.2, follow-up hop** | **0.95** | **0.94** | **kept**: fixes q34, neutral on held-out, +0.9 s ([t](reports/20261210-132425-tuning-vector-020-followup-answers.json), [h](reports/20261210-132719-heldout-vector-020-followup-answers.json)) |
+| Hybrid, cutoff 0.2, follow-up hop | 0.93 | 0.94 | ([t](reports/20261210-132431-tuning-hybrid-020-followup-answers.json), [h](reports/20261210-132719-heldout-hybrid-020-followup-answers.json)) |
+| Previous row (vector) plus a prompt rule to keep conditions and figures | 0.95 | 0.94 | **removed**: identical results without it |
 
-### What the failures taught us
+Every configuration declined all unanswerable questions, and faithfulness stayed at 0.97–1.00.
 
-- **Plain RRF buried the best match (row 3).** The keyword search matched common words such as
-  "2026" and "policy", so many chunks appeared in both result lists. In plain RRF, a chunk ranked
-  low in both lists outscores one ranked first by vector search alone. For "How much time off will
-  I get when my baby arrives?", the right chunk fell from rank 1 to rank 9. Weighting the vector
-  list fixed it. The weights came from a 61-setting sweep: vector weight 2–3, k 10–20 and 5–10
-  keyword candidates all scored about the same, so the middle of that range was used, not the single
-  best setting.
-- **No similarity cutoff separates answerable from unanswerable questions (row 5).** Unanswerable
-  questions reached a top similarity of 0.53, while some answerable ones had their correct chunk
-  at 0.20, as short questions and CSV rows do. Any cutoff that answers 95% of real questions let
-  71–100% of unanswerable ones through. So the cutoff only removes clear noise, and the model
-  decides when to refuse. It refused all 7 unanswerable questions, and its faithfulness stayed at
-  0.98–1.00.
-- **Single runs were too noisy to judge a prompt change (row 6).** The same configuration scored
-  0.88 and 0.85 on consecutive runs
-  ([1](reports/20261121-084453-baseline-answers.json), [2](reports/20261122-175839-baseline-answers.json)),
-  which is a one-question swing. One prompt variant scored 0.95 and then 0.93. A second variant
-  ("state the condition itself") fixed nothing and broke two other questions
-  ([report](reports/20261210-105104-prompt-completeness-v2-answers.json)). It was reverted, and
-  every answer run since uses temperature 0.
-- **Some failures were in the test, not the model (row 8).** q23 asked what the *company*
-  contributes to the pension, but its reference answer also expected the employee's 8%. The judge
-  marked every correct answer wrong.
-- **Some questions need two searches (row 9).** "Who approves a $2,500 expense claim, and what is
-  their extension?" never says "Finance Director"; that title appears only in the expense policy.
-  After the first search, the follow-up check asks whether the sources point to a missing fact and,
-  if so, writes up to 2 more queries. It issued queries for 1 of 48 questions (q34).
-- **A smaller model was not cheaper here (row 10).** gpt-4.1-mini issued queries for 22 of 48
-  questions (gpt-4.1: 2), mostly by restating the answer as a query. Even on unanswerable questions it
-  searched. The extra chunks broke q38, and the extra searches cost more time than the smaller
-  model saved.
+### What we learned
+
+- **Measure on a clean corpus.** The first rounds of experiments ran in a workspace that also held
+  unrelated uploads. There, weighted hybrid search looked like a clear win over vector search;
+  on the demo pack alone it loses on both question sets. Those reports were discarded, and the
+  seed script now creates a dedicated `Evaluation` workspace.
+- **Validate on questions you did not tune on.** The hybrid weights were chosen from a sweep on
+  the tuning questions. The held-out set is what showed the choice did not generalise.
+- **Plain RRF buries the best match.** Keyword search matches common words such as "2026" and
+  "policy", so many chunks appear in both result lists. In plain RRF a chunk ranked low in both
+  lists outscores one ranked first by vector search alone. Weighting the vector list helps, but
+  on this corpus vector search alone is still better.
+- **No similarity cutoff separates answerable from unanswerable questions.** Some answerable
+  questions have their correct chunk at a similarity of 0.20 (short questions, CSV rows), while
+  unanswerable ones score up to 0.53. The cutoff only removes clear noise; the model decides when to
+  refuse, and it declined every unanswerable question at 0.2.
+- **Score refusals by meaning, not by format.** The app flags an answer as a refusal when it cites
+  nothing. A correct "the documents don't give the rate; mileage claims use Form EX-22 [1]" cites a
+  source, so on the held-out set that check reported 7/8 for answers that were all correct
+  refusals. The judge now decides whether an unanswerable question was declined; the app's flag
+  is still reported as `flagged_by_app`.
+- **Fix the test when the test is wrong.** q23 asked what the *company* contributes to the pension,
+  but its reference answer also expected the employee's 8%. Dataset v3 trimmed it.
+- **Make runs repeatable before comparing small changes.** Without a fixed temperature, the same
+  configuration moved by one or two questions between runs. At temperature 0, repeated runs gave
+  identical verdicts.
+- **A cheaper model is not always cheaper.** Running the follow-up check on gpt-4.1-mini made it
+  search on 22 of 48 questions instead of 2, mostly by restating the answer as a query. The extra
+  chunks cost a question and more time than the smaller model saved (measured on the earlier
+  workspace).
 
 ### Judge reliability
 
-The answers are graded by an LLM judge, so the judge itself is checked. RAGAS faithfulness
-(judged by gpt-5-mini, a different model family) agreed with our judge's faithful/unfaithful call
-on 83% of answers at first ([report](reports/20261122-190529-ragas-ragas.json)). After both judges
-were given each passage's file name and section, alongside the dataset v2 changes, agreement rose
-to 95–97%
-([1](reports/20261123-073820-ragas-ragas.json), [2](reports/20261123-114659-ragas-ragas.json)). Every
-disagreement is listed in the RAGAS report for manual review.
+The answers are graded by an LLM judge (gpt-4.1), so the judge is itself checked against RAGAS,
+judged by gpt-5-mini, a different model family. On the current configuration they agree on the faithful/unfaithful call for 41/41 tuning answers
+and 31/32 held-out answers ([tuning](reports/20261210-134858-tuning-ragas-ragas.json),
+[held-out](reports/20261210-134628-heldout-ragas-ragas.json)). The one disagreement, h20, is a
+RAGAS error: the answer derives "2% of salary" from "the company matches 50% of that additional
+contribution" for a 4% extra contribution, and RAGAS treats the computed figure as unsupported. Every disagreement
+is listed in the RAGAS report for manual review.
 
 ### Known failures
 
-| Question | What goes wrong | Why it is not fixed yet |
+| Question | What goes wrong | Cause |
 |---|---|---|
-| q15 "How many days a week can I work from home?" | Says "if you are a hybrid employee" instead of stating the 3-month eligibility rule in the source. | Two prompt changes aimed at it did not work. Fixing one question with wording risks tuning to the test set. |
-| q37 "I'm too ill to work. How many paid days…?" | Adds 2 wellbeing days to the 12 sick days. | Same reason. |
+| h30 "Which team approves new software, and who is the manager of that team?" | Names the Security team but not Grace Wanjiru. | The office directory is stored as one large chunk, so a search for "Security Manager" scores it below the security policy. The follow-up hop does search for it. |
+| h31 "Does the year-end shutdown use up my annual leave…?" | Says the sources don't mention the shutdown. | Same: the shutdown rows sit inside one large holiday-calendar chunk. |
+| q15 "How many days a week can I work from home?" | Says "if you are a hybrid employee" instead of the 3-month eligibility rule. | Prompt changes aimed at it did not help; fixing one question with wording risks tuning to the test. |
+| q37 "I'm too ill to work. How many paid days…?" | Adds 2 wellbeing days to the 12 sick days. | Same as q15. |
 
 ### Next steps
 
-- **Held-out questions.** Write a second set the settings were not chosen on, and report on it.
-- **Repeated runs.** Report the mean over 3 runs at temperature 0, with the spread, instead of
-  single runs.
-- **Make the follow-up hop cheaper without weakening it.** Let the answering call itself ask
-  for a second search (tool use), so the extra call happens only when it is needed: here, for 1
-  question in 48.
+- **Chunk CSVs by row group, with the header repeated.** This targets h30 and h31, a whole class
+  of lookups rather than single questions.
+- **Repeated runs.** Report the mean over 3 runs, with the spread, instead of single runs.
+- **Make the follow-up hop cheaper.** Let the answering call itself ask for a second search (tool
+  use), so the extra call happens only when needed: 1 to 2 questions in 40–48 here.
 
 ## Workflow
 
@@ -115,27 +134,29 @@ set -a; source .env; set +a
 export DATABASE_URL=postgresql+psycopg://knowledge_user:knowledge_pass@localhost:5432/knowledge_db
 ```
 
-1. **Load the pack** (the stack must be running):
+1. **Load the pack** into the `Evaluation` workspace, which holds nothing else (the stack must be
+   running; `docker compose exec api python -m api.scripts.seed` prints its ID):
    ```bash
-   uv run --package api python apps/api/eval/upload_demo_docs.py --email admin@example.com --password '<seed password>'
+   uv run --package api python apps/api/eval/upload_demo_docs.py --email admin@example.com --password '<seed password>' --workspace <evaluation workspace id>
    ```
-   It prints your workspace ID.
+   Don't evaluate in a workspace you also use for real uploads: other documents change the numbers.
 
 2. **Baseline retrieval** (one embedding call per question, costs almost nothing):
    ```bash
    uv run --package api python -m api.evaluation.run retrieval --workspace <id> --label baseline
    ```
 
-3. **Set the refusal cutoff.** The report ends with a sweep of similarity cutoffs and a
-   recommended `RETRIEVAL_MIN_SCORE`: the value that keeps most answerable questions while
-   rejecting the unanswerable ones. Put it in your config.
+3. **Check the refusal cutoff.** The report ends with a sweep of similarity cutoffs. On this
+   corpus no cutoff separates answerable from unanswerable questions (see [Results](#results)), so
+   `RETRIEVAL_MIN_SCORE` is kept low and only removes clear noise; confirm with `answers`.
 
 4. **Answer quality** (calls the LLM for each question plus a judge call; a few cents):
    ```bash
    uv run --package api python -m api.evaluation.run answers --workspace <id> --label baseline
    ```
 
-5. **After any change**, run both again with a new `--label` and compare:
+5. **After any change**, run both again with a new `--label` and compare. Run the held-out set
+   too (`--questions apps/api/eval/questions_heldout.json`) before keeping a change:
    ```bash
    uv run --package api python -m api.evaluation.run compare eval/reports/<before>.json eval/reports/<after>.json
    ```
@@ -214,9 +235,9 @@ python -m api.evaluation.run compare eval/reports/<baseline>.json eval/reports/<
 ```
 
 `reembed` runs inside the `api` container (`docker compose exec api python -m api.scripts.reembed`) or on
-your machine with the same environment as the evaluation commands. Hybrid won (see
-[Results](#results)) and is the app's default (`RETRIEVAL_MODE=hybrid`). New uploads already embed
-with the document name.
+your machine with the same environment as the evaluation commands. Embedding the document name
+won; hybrid did not (see [Results](#results)), so the app defaults to `RETRIEVAL_MODE=vector`. New
+uploads already embed with the document name.
 
 Metric definitions changed in dataset v2: hit@k now counts only questions that can be fully
 answered within k results (a question needing two documents cannot be a hit at k=1), so re-run your
