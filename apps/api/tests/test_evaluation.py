@@ -152,6 +152,25 @@ def test_aggregate_answers():
     assert s["tokens"]["prompt"] == 30
 
 
+def test_unanswerable_uses_the_judges_decline_verdict_over_the_app_flag():
+    base = {"answerable": False, "citations": [1], "latency_ms": 10, "prompt_tokens": 1, "completion_tokens": 1}
+    cited_not_found = {**base, "refused": False, "judgement": {"declined": True, "faithful": True, "reason": ""}}
+    invented = {**base, "refused": False, "judgement": {"declined": False, "faithful": False, "reason": ""}}
+    canned = {**base, "refused": True, "citations": []}  # nothing retrieved: no judge call
+    s = aggregate_answers([cited_not_found, invented, canned])
+    assert s["unanswerable"]["correctly_refused"] == round(2 / 3, 4)
+    assert s["unanswerable"]["flagged_by_app"] == round(1 / 3, 4)
+
+
+def test_parse_decline():
+    from api.evaluation.judge import parse_decline
+
+    v = parse_decline('Sure: {"declined": true, "faithful": true, "reason": "says not found"}')
+    assert v.declined and v.faithful and v.reason == "says not found"
+    with pytest.raises(JudgeParseError):
+        parse_decline('{"correct": true}')
+
+
 def test_compare_command_runs(tmp_path, capsys):
     from api.evaluation.run import cmd_compare
 
@@ -178,8 +197,12 @@ def load_chunks():
     return chunks
 
 
-def test_every_gold_phrase_sits_inside_a_single_chunk_of_its_document():
-    dataset = load_dataset(EVAL_DIR / "questions.json")
+DATASETS = ["questions.json", "questions_heldout.json"]
+
+
+@pytest.mark.parametrize("filename", DATASETS)
+def test_every_gold_phrase_sits_inside_a_single_chunk_of_its_document(filename):
+    dataset = load_dataset(EVAL_DIR / filename)
     chunks = load_chunks()
     problems = []
     for q in dataset.questions:
@@ -203,6 +226,24 @@ def test_unanswerable_topics_really_are_absent_from_every_document():
     for qid, terms in absent.items():
         for term in terms:
             assert not re.search(rf"\b{re.escape(term)}\b", corpus), f"{qid}: '{term}' appears in the documents"
+
+
+def test_heldout_unanswerable_terms_are_absent_from_every_document():
+    raw = json.loads((EVAL_DIR / "questions_heldout.json").read_text(encoding="utf-8"))
+    corpus = normalize(" ".join(c.content for cs in load_chunks().values() for c in cs))
+    unanswerable = [q for q in raw["questions"] if not q["answerable"]]
+    assert unanswerable and all(q.get("absent_terms") for q in unanswerable)
+    for q in unanswerable:
+        for term in q["absent_terms"]:
+            assert not re.search(rf"\b{re.escape(normalize(term))}\b", corpus), f"{q['id']}: '{term}' appears"
+
+
+def test_heldout_set_is_disjoint_and_shaped():
+    tuned = {normalize(q.question) for q in load_dataset(EVAL_DIR / "questions.json").questions}
+    heldout = load_dataset(EVAL_DIR / "questions_heldout.json")
+    assert not tuned & {normalize(q.question) for q in heldout.questions}
+    counts = Counter(q.category for q in heldout.questions)
+    assert len(heldout.questions) == 40 and counts["multi_doc"] == 8 and counts["unanswerable"] == 8
 
 
 def test_dataset_shape():

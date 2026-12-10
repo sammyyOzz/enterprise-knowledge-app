@@ -22,7 +22,10 @@ from api.evaluation.dataset import Dataset, load_dataset
 from api.evaluation.judge import (
     JudgeParseError,
     aggregate_answers,
+    build_decline_messages,
     build_judge_messages,
+    declined,
+    parse_decline,
     parse_judgement,
 )
 from api.evaluation.metrics import KS, aggregate, score_question, threshold_sweep
@@ -272,6 +275,15 @@ def cmd_answers(args) -> int:
                     record["judge_error"] = str(exc)[:200]
             elif question.answerable:
                 record["judgement"] = {"correct": False, "faithful": True, "reason": "The assistant declined to answer."}
+            elif final.sources:
+                # Unanswerable and the model was called: judge whether it declined, whatever its wording.
+                sources = [(i, describe_source(s)) for i, s in enumerate(final.sources, start=1)]
+                try:
+                    reply = judge.complete(build_decline_messages(question.question, final.answer, sources), max_tokens=1000)
+                    verdict = parse_decline(reply.text)
+                    record["judgement"] = {"declined": verdict.declined, "faithful": verdict.faithful, "reason": verdict.reason}
+                except (JudgeParseError, Exception) as exc:  # noqa: BLE001  falls back to the app's refusal flag
+                    record["judge_error"] = str(exc)[:200]
 
             records.append(record)
             print(f"\r{number}/{len(questions)} questions", end="", flush=True)
@@ -297,7 +309,8 @@ def _print_answers(report: dict) -> None:
           f"temperature={meta.get('temperature', 'unset')})")
     print(f"answerable ({a['n']}): correct {_fmt(a['correct'])}, faithful {_fmt(a['faithful'])}, "
           f"cites a source {_fmt(a['cited_a_source'])}, wrongly refused {_fmt(a['wrongly_refused'])}")
-    print(f"unanswerable ({u['n']}): correctly refused {_fmt(u['correctly_refused'])}")
+    print(f"unanswerable ({u['n']}): correctly refused {_fmt(u['correctly_refused'])} "
+          f"(flagged as refused by the app: {_fmt(u.get('flagged_by_app'))})")
     print(f"latency: mean {s['latency_ms']['mean']:.0f} ms   tokens: {s['tokens']['prompt']:,} prompt, {s['tokens']['completion']:,} completion")
     if s["tokens"].get("follow_up_prompt"):
         print(f"follow-up check ({meta.get('follow_up_model')}): {s['tokens']['follow_up_prompt']:,} prompt, "
@@ -306,7 +319,7 @@ def _print_answers(report: dict) -> None:
     failures = [
         r for r in report["questions"]
         if (r["answerable"] and (not r.get("judgement") or not r["judgement"]["correct"] or not r["judgement"]["faithful"]))
-        or (not r["answerable"] and not r["refused"])
+        or (not r["answerable"] and (not declined(r) or not (r.get("judgement") or {}).get("faithful", True)))
     ]
     if failures:
         print("\nTo review:")

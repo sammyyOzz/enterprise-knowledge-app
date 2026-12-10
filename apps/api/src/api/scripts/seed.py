@@ -24,6 +24,8 @@ from api.models.workspace_member import WorkspaceMember
 ORG_SLUG = "demo"
 USER_EMAIL = "admin@example.com"
 WORKSPACE_NAME = "Default Workspace"
+# Holds only the demo pack, so evaluation numbers never depend on what else was uploaded.
+EVAL_WORKSPACE_NAME = "Evaluation"
 DEFAULT_PASSWORD = "password"
 
 
@@ -50,26 +52,26 @@ def main() -> None:
         elif not verify_password(user.hashed_password, password):
             user.hashed_password = hash_password(password)
 
-        workspace = db.scalar(
-            select(Workspace).where(
-                Workspace.organization_id == org.id, Workspace.name == WORKSPACE_NAME
-            )
-        )
-        if workspace is None:
-            workspace = Workspace(organization_id=org.id, name=WORKSPACE_NAME)
-            db.add(workspace)
-            db.flush()
-
-        if db.get(WorkspaceMember, (workspace.id, user.id)) is None:
-            db.add(
-                WorkspaceMember(
-                    workspace_id=workspace.id, user_id=user.id, role=WorkspaceRole.OWNER
-                )
-            )
+        workspace = _owned_workspace(db, org, user, WORKSPACE_NAME)
+        eval_workspace = _owned_workspace(db, org, user, EVAL_WORKSPACE_NAME)
 
         db.commit()
         print(f"Sign in with  {USER_EMAIL}  /  {password}")
         print(f"workspace_id = {workspace.id}")
+        print(f"evaluation workspace_id = {eval_workspace.id}  (upload only the demo pack here)")
+
+
+def _owned_workspace(db, org: Organization, user: User, name: str) -> Workspace:
+    workspace = db.scalar(
+        select(Workspace).where(Workspace.organization_id == org.id, Workspace.name == name)
+    )
+    if workspace is None:
+        workspace = Workspace(organization_id=org.id, name=name)
+        db.add(workspace)
+        db.flush()
+    if db.get(WorkspaceMember, (workspace.id, user.id)) is None:
+        db.add(WorkspaceMember(workspace_id=workspace.id, user_id=user.id, role=WorkspaceRole.OWNER))
+    return workspace
 
 
 if __name__ == "__main__":

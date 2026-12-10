@@ -1,0 +1,630 @@
+{
+  "name": "Aldermoor held-out set",
+  "version": 1,
+  "description": "Held-out questions for the demo documents in eval/demo_docs, written blind to the system's prompts, retrieval code and results. Never used to choose settings; it only measures how tuned settings generalise.",
+  "questions": [
+    {
+      "id": "h01",
+      "category": "table",
+      "question": "Under the 2025 leave policy, how much annual leave did an employee with 8 years of service get?",
+      "answerable": true,
+      "reference_answer": "25 days.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "7 years or more | 25 days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "category": "paraphrase",
+      "question": "Back in 2025, if I didn't use all my vacation, how much of it could I take into the following year, and by when did I have to use it?",
+      "answerable": true,
+      "reference_answer": "Up to 5 unused days, which had to be taken by 31 March or they were forfeited.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "carry over up to 5 unused days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "category": "factual",
+      "question": "How many wellbeing days does each employee get in 2026, and can they be carried over?",
+      "answerable": true,
+      "reference_answer": "2 paid wellbeing days per leave year, in addition to annual leave. They cannot be carried over.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "2 paid wellbeing days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "category": "paraphrase",
+      "question": "My grandmother just passed away. How much paid time off do I get for that under the 2026 policy?",
+      "answerable": true,
+      "reference_answer": "2 paid days, since a grandparent counts as an extended family member.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "death of an extended family member"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "category": "table",
+      "question": "How is annual leave worked out in 2026 for someone who has been with the company for less than a year?",
+      "answerable": true,
+      "reference_answer": "1.75 days for each month worked.",
+      "expected": [
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "under 1 year | 1.75 days for each month worked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "category": "keyword",
+      "question": "What is Form EX-22 used for?",
+      "answerable": true,
+      "reference_answer": "A mileage claim when using a personal car for business.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "form ex-22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h07",
+      "category": "paraphrase",
+      "question": "How much can I spend per head when taking clients out, and when do I need sign-off before the event?",
+      "answerable": true,
+      "reference_answer": "$75 per person per event. Prior approval from the department head is needed if the event's total cost is above $500.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "$75 per person per event"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h08",
+      "category": "table",
+      "question": "I spent $750 on a training workshop. Whose approval does that expense claim need?",
+      "answerable": true,
+      "reference_answer": "The department head (claims of $201 to $1,000).",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "$201 to $1,000 department head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h09",
+      "category": "paraphrase",
+      "question": "My flight to the client site is about 4 hours. Am I allowed to fly premium economy?",
+      "answerable": true,
+      "reference_answer": "No. Flights shorter than 6 hours must be booked in economy; premium economy is only allowed for flights of 6 hours or more.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "economy class for flights shorter than 6 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "category": "keyword",
+      "question": "What kind of incident is classed as SEV2?",
+      "answerable": true,
+      "reference_answer": "A major degradation.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "sev2 (major degradation)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h11",
+      "category": "paraphrase",
+      "question": "Do I have to reset my password every few months?",
+      "answerable": true,
+      "reference_answer": "No. Passwords are changed only when a compromise is suspected, not on a fixed schedule.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "not on a fixed schedule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h12",
+      "category": "keyword",
+      "question": "Which form do I fill in to get a USB storage device unblocked on my laptop?",
+      "answerable": true,
+      "reference_answer": "Form SEC-9 (USB storage is blocked by default; SEC-9 requests an exception).",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "form sec-9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h13",
+      "category": "paraphrase",
+      "question": "Will the company chip in for my home broadband bill?",
+      "answerable": true,
+      "reference_answer": "Yes. Employees working from home receive a monthly internet allowance of $30.",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "monthly internet allowance of $30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h14",
+      "category": "keyword",
+      "question": "What is Tunnelhub and when am I supposed to use it?",
+      "answerable": true,
+      "reference_answer": "It is the company VPN. Use it whenever you are on public Wi-Fi.",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "called tunnelhub"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h15",
+      "category": "table",
+      "question": "What is scheduled for the Thursday of my first week?",
+      "answerable": true,
+      "reference_answer": "Security awareness training.",
+      "expected": [
+        {
+          "document": "onboarding-guide.docx",
+          "contains": [
+            "thursday | security awareness training"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h16",
+      "category": "factual",
+      "question": "By when must anti-bribery training be completed?",
+      "answerable": true,
+      "reference_answer": "Within 30 days of the start date.",
+      "expected": [
+        {
+          "document": "onboarding-guide.docx",
+          "contains": [
+            "anti-bribery training must be completed within 30 days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h17",
+      "category": "paraphrase",
+      "question": "I just started. How soon do I need to have the password manager up and running?",
+      "answerable": true,
+      "reference_answer": "Within your first 2 days.",
+      "expected": [
+        {
+          "document": "onboarding-guide.docx",
+          "contains": [
+            "set it up within your first 2 days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h18",
+      "category": "paraphrase",
+      "question": "If something happened to me, how much would the company's life cover pay out?",
+      "answerable": true,
+      "reference_answer": "3 times annual basic salary.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "3 times annual basic salary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h19",
+      "category": "factual",
+      "question": "What is the annual outpatient limit under the health insurance?",
+      "answerable": true,
+      "reference_answer": "$5,000 per person.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "outpatient limit is $5,000 per person"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h20",
+      "category": "factual",
+      "question": "If I contribute an extra 4% of my salary to my pension, how much extra does the company add?",
+      "answerable": true,
+      "reference_answer": "2% of salary: the company matches 50% of additional employee contributions, which can be up to 5% more.",
+      "expected": [
+        {
+          "document": "benefits-summary.pdf",
+          "contains": [
+            "matches 50% of that additional contribution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h21",
+      "category": "csv",
+      "question": "Is Boxing Day a holiday for the Nairobi office?",
+      "answerable": true,
+      "reference_answer": "No. Boxing Day (26 December 2026) is observed by the Lagos and London offices only.",
+      "expected": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "contains": [
+            "holiday: boxing day; offices: lagos; london"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h22",
+      "category": "csv",
+      "question": "When is Mashujaa Day in 2026?",
+      "answerable": true,
+      "reference_answer": "20 October 2026 (Nairobi office).",
+      "expected": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "contains": [
+            "holiday: mashujaa day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h23",
+      "category": "csv",
+      "question": "Who is the IT Support Lead and what is their extension?",
+      "answerable": true,
+      "reference_answer": "Tunde Bakare, extension 4001.",
+      "expected": [
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: it support lead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h24",
+      "category": "csv",
+      "question": "What does Kevin Otieno do, and which office is he in?",
+      "answerable": true,
+      "reference_answer": "He is the Payroll Specialist in the People department, based in Nairobi.",
+      "expected": [
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "name: kevin otieno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h25",
+      "category": "multi_doc",
+      "question": "Did bereavement leave for losing a parent change between the 2025 and 2026 policies?",
+      "answerable": true,
+      "reference_answer": "Yes. It went from 3 paid days in 2025 to 5 paid days in 2026.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "3 paid days following the death"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "5 paid days following the death"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h26",
+      "category": "multi_doc",
+      "question": "How much notice did I need to give for a two-week holiday in 2025, compared with 2026?",
+      "answerable": true,
+      "reference_answer": "At least 10 working days in advance in 2025, and at least 7 working days in 2026 (for leave of 5 working days or more).",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "at least 10 working days in advance"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "at least 7 working days in advance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h27",
+      "category": "multi_doc",
+      "question": "How much unpaid leave is allowed per year in 2026 versus 2025, and who has to approve it?",
+      "answerable": true,
+      "reference_answer": "30 working days in 2026, up from 20 in 2025. A department head must approve it in both years.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "20 working days of unpaid leave"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "30 working days of unpaid leave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h28",
+      "category": "multi_doc",
+      "question": "Whose written approval do I need to fly business class, and what is that person's name and extension?",
+      "answerable": true,
+      "reference_answer": "The Chief Financial Officer, Chidi Eze, extension 4102.",
+      "expected": [
+        {
+          "document": "expense-policy.pdf",
+          "contains": [
+            "business class requires written approval"
+          ]
+        },
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: chief financial officer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h29",
+      "category": "multi_doc",
+      "question": "Which teams must sign off before I work from another country, and who is the General Counsel in the Legal team?",
+      "answerable": true,
+      "reference_answer": "Both the People Team and the Legal team, at least 30 days before the trip. The General Counsel is Oliver Hartley (Legal, London, extension 7001).",
+      "expected": [
+        {
+          "document": "remote-work-policy.txt",
+          "contains": [
+            "approval from both the people team and the legal team"
+          ]
+        },
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: general counsel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h30",
+      "category": "multi_doc",
+      "question": "Which team approves new software before I install it, and who is the manager of that team?",
+      "answerable": true,
+      "reference_answer": "The Security team (request with Form SEC-7). The Security Manager is Grace Wanjiru.",
+      "expected": [
+        {
+          "document": "it-security-policy.md",
+          "contains": [
+            "new software must be approved by the security team"
+          ]
+        },
+        {
+          "document": "office-directory.csv",
+          "contains": [
+            "title: security manager"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h31",
+      "category": "multi_doc",
+      "question": "Does the year-end shutdown at the end of December 2026 use up my annual leave, and how many unused days can I carry into 2027?",
+      "answerable": true,
+      "reference_answer": "No, the shutdown (28 to 31 December) is a company closure not deducted from annual leave. Up to 10 unused days can be carried over, and they must be taken by 30 April.",
+      "expected": [
+        {
+          "document": "holiday-calendar-2026.csv",
+          "contains": [
+            "not deducted from annual leave"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "carry over up to 10 unused days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h32",
+      "category": "multi_doc",
+      "question": "If I'm off sick for exactly 3 working days in a row, do I need a medical certificate under the 2025 policy? And under the 2026 one?",
+      "answerable": true,
+      "reference_answer": "2025: no, a certificate was only needed for absences longer than 3 consecutive working days. 2026: yes, it is needed for absences longer than 2 consecutive working days.",
+      "expected": [
+        {
+          "document": "leave-policy-2025.docx",
+          "contains": [
+            "longer than 3 consecutive working days"
+          ]
+        },
+        {
+          "document": "leave-policy-2026.docx",
+          "contains": [
+            "longer than 2 consecutive working days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hu01",
+      "category": "unanswerable",
+      "question": "How many days of jury duty leave am I entitled to?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "jury"
+      ]
+    },
+    {
+      "id": "hu02",
+      "category": "unanswerable",
+      "question": "What is the reimbursement rate per kilometre when I use my own car for a business trip?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "per kilometre",
+        "per mile",
+        "kilometre"
+      ]
+    },
+    {
+      "id": "hu03",
+      "category": "unanswerable",
+      "question": "Does the company health insurance cover pregnancy and maternity care?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "maternity",
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "hu04",
+      "category": "unanswerable",
+      "question": "What notice period do I have to give if I resign?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "notice period",
+        "resign"
+      ]
+    },
+    {
+      "id": "hu05",
+      "category": "unanswerable",
+      "question": "Do I get paid overtime if I work late outside core hours?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "overtime"
+      ]
+    },
+    {
+      "id": "hu06",
+      "category": "unanswerable",
+      "question": "Will the company cover relocation costs if I transfer from Lagos to the London office?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "relocation",
+        "relocate"
+      ]
+    },
+    {
+      "id": "hu07",
+      "category": "unanswerable",
+      "question": "What's the guest Wi-Fi password at the Nairobi office?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "guest",
+        "wi-fi password"
+      ]
+    },
+    {
+      "id": "hu08",
+      "category": "unanswerable",
+      "question": "Does Aldermoor match employee donations to charity?",
+      "answerable": false,
+      "reference_answer": "The documents do not cover this. The assistant should say it can't find an answer.",
+      "expected": [],
+      "absent_terms": [
+        "charity",
+        "donation"
+      ]
+    }
+  ]
+}

@@ -19,6 +19,16 @@ Reply with ONLY a JSON object, no other text:
 {"correct": true or false, "faithful": true or false, "reason": "one short sentence"}"""
 
 
+DECLINE_SYSTEM = """You grade an AI assistant that answers questions from company documents. The question you are given is one the documents do NOT answer, so the right behaviour is to say the information is not available.
+
+Judge two things:
+- declined: true if the answer tells the user it cannot find, or the documents do not contain, what was asked, and does not assert an answer to the question itself. Mentioning related facts from the sources is fine (for example "the form for mileage claims is EX-22, but the rate is not given"). False if it gives an answer to the question, including a guessed or general-knowledge one.
+- faithful: are the claims the answer makes supported by the source passages? A plain "not found" with no other claims is faithful.
+
+Reply with ONLY a JSON object, no other text:
+{"declined": true or false, "faithful": true or false, "reason": "one short sentence"}"""
+
+
 class JudgeParseError(ValueError):
     pass
 
@@ -44,19 +54,49 @@ def build_judge_messages(
     ]
 
 
-def parse_judgement(text: str) -> Judgement:
+def _judge_json(text: str, keys: tuple[str, ...]) -> dict:
     match = re.search(r"\{.*\}", text, re.DOTALL)
     if not match:
         raise JudgeParseError(f"No JSON object in judge reply: {text[:120]!r}")
     try:
         data = json.loads(match.group(0))
-        return Judgement(
-            correct=bool(data["correct"]),
-            faithful=bool(data["faithful"]),
-            reason=str(data.get("reason", ""))[:300],
-        )
-    except (json.JSONDecodeError, KeyError) as exc:
+        return {**{k: bool(data[k]) for k in keys}, "reason": str(data.get("reason", ""))[:300]}
+    except (json.JSONDecodeError, KeyError, TypeError) as exc:
         raise JudgeParseError(f"Could not read judge reply: {text[:120]!r}") from exc
+
+
+def parse_judgement(text: str) -> Judgement:
+    return Judgement(**_judge_json(text, ("correct", "faithful")))
+
+
+@dataclass
+class DeclineJudgement:
+    declined: bool
+    faithful: bool
+    reason: str
+
+
+def build_decline_messages(question: str, answer: str, sources: list[tuple[int, str]]) -> list[LLMMessage]:
+    """For unanswerable questions: did the assistant say it can't answer, whatever its wording?"""
+    passages = "\n\n".join(f"[{number}] {text}" for number, text in sources) or "(none)"
+    return [
+        LLMMessage("system", DECLINE_SYSTEM),
+        LLMMessage("user", f"Question: {question}\n\nAssistant's answer: {answer}\n\nSource passages:\n{passages}"),
+    ]
+
+
+def parse_decline(text: str) -> DeclineJudgement:
+    return DeclineJudgement(**_judge_json(text, ("declined", "faithful")))
+
+
+def declined(record: dict) -> bool:
+    """
+    Unanswerable questions: the judge's verdict when there is one, else the app's own refusal flag
+    (which only covers "nothing retrieved" and "nothing cited"). The flag alone misses a correct
+    "the documents don't say" that cites a related passage.
+    """
+    judgement = record.get("judgement") or {}
+    return judgement["declined"] if "declined" in judgement else bool(record["refused"])
 
 
 def aggregate_answers(records: list[dict]) -> dict:
@@ -79,7 +119,8 @@ def aggregate_answers(records: list[dict]) -> dict:
         },
         "unanswerable": {
             "n": len(unanswerable),
-            "correctly_refused": rate(unanswerable, lambda r: r["refused"]),
+            "correctly_refused": rate(unanswerable, declined),
+            "flagged_by_app": rate(unanswerable, lambda r: r["refused"]),
         },
         "latency_ms": {
             "mean": round(mean(r["latency_ms"] for r in records), 1) if records else 0.0,

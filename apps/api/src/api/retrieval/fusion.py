@@ -7,12 +7,12 @@ from collections.abc import Hashable, Sequence
 RRF_K = 60  # standard constant: dampens the gap between rank 1 and rank 2
 CANDIDATES = 30  # how many results the vector method contributes to the fusion
 
-# Hybrid tuning, chosen with the eval (demo pack v2, sweep over weight 1-5, k 10-60, keyword
-# candidates 5-30). Plain RRF (equal weights, k=60, 30 keyword candidates) let chunks that merely
-# share common words ("2026", "policy") with the question outrank the best semantic match, and
-# paraphrase hit@5 fell from 1.00 to 0.73. Favouring the vector list, a smaller k (so rank 1
-# counts for more) and a shorter keyword list keep keyword search as a tie-breaker that rescues
-# exact terms. Weights 2-3, k 10-20 and 5-10 keyword candidates all scored about the same.
+# Hybrid tuning. Plain RRF (equal weights, k=60, 30 keyword candidates) lets chunks that merely
+# share common words ("2026", "policy") with the question outrank the best semantic match.
+# Favouring the vector list, a smaller k (so rank 1 counts for more) and a shorter keyword list
+# keep keyword search as a tie-breaker. These values came from a sweep on a workspace that also
+# held unrelated documents; on the clean demo pack, weighted hybrid beats plain RRF but not plain
+# vector search, so the app defaults to vector (eval/README.md, eval/retrieval_variants.py).
 HYBRID_RRF_K = 20
 HYBRID_VECTOR_WEIGHT = 3.0
 HYBRID_KEYWORD_WEIGHT = 1.0
