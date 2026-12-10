@@ -194,6 +194,12 @@ def test_openai_reasoning_effort_only_when_configured():
     assert completions.kwargs["reasoning_effort"] == "low"
 
 
+def test_openai_temperature_only_when_given():
+    completions = FakeCompletions(chunks=[chunk("x")])
+    list(provider(completions, temperature=0.0).stream(MESSAGES, max_tokens=10))
+    assert completions.kwargs["temperature"] == 0.0  # 0 is sent, not treated as "unset"
+
+
 def test_openai_complete():
     response = SimpleNamespace(
         choices=[SimpleNamespace(message=SimpleNamespace(content=" hi "))],

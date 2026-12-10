@@ -31,16 +31,25 @@ def _translate(exc: openai.OpenAIError) -> LLMError:
 
 class OpenAIProvider(LLMProvider):
     """
-    Chat Completions API. Deliberately sends no `temperature`/`top_p`: current OpenAI reasoning
-    models reject them. `reasoning_effort` is only sent when you configure it.
+    Chat Completions API. Sends no `temperature` unless one is given: current OpenAI reasoning
+    models reject it. The app leaves it unset; the evaluation sets 0 so runs are repeatable.
+    `reasoning_effort` is only sent when you configure it.
     """
 
     name = "openai"
 
-    def __init__(self, client: Any, *, model: str, reasoning_effort: str | None = None) -> None:
+    def __init__(
+        self,
+        client: Any,
+        *,
+        model: str,
+        reasoning_effort: str | None = None,
+        temperature: float | None = None,
+    ) -> None:
         self.client = client
         self.model = model
         self.reasoning_effort = reasoning_effort
+        self.temperature = temperature
 
     def _kwargs(self, messages: list[LLMMessage], max_tokens: int) -> dict[str, Any]:
         kwargs: dict[str, Any] = {
@@ -50,6 +59,8 @@ class OpenAIProvider(LLMProvider):
         }
         if self.reasoning_effort:
             kwargs["reasoning_effort"] = self.reasoning_effort
+        if self.temperature is not None:
+            kwargs["temperature"] = self.temperature
         return kwargs
 
     def complete(self, messages: list[LLMMessage], *, max_tokens: int) -> Completion:

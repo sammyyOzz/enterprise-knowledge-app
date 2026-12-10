@@ -163,23 +163,42 @@ def _print_retrieval(report: dict, scores) -> None:
 # --------------------------------------------------------------------------- #
 # answers (end to end + LLM judge)
 # --------------------------------------------------------------------------- #
-def _build_judge(model: str | None):
-    from api.llm.factory import get_llm
+def _parse_temperature(value: str) -> float | None:
+    if value.strip().lower() in ("off", "none", "default"):
+        return None
+    try:
+        return float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a number, or 'off' to send none") from None
 
-    llm = get_llm()
-    if not model:
-        return llm
+
+def _eval_llm(model: str | None, temperature: float | None):
+    """
+    The configured LLM, optionally with another model, at the evaluation's temperature. A fixed
+    temperature (0 by default) makes runs repeatable enough to compare small changes such as a
+    prompt edit; the app itself sends none.
+    """
+    from api.llm.factory import get_llm
     from api.llm.openai_provider import OpenAIProvider
 
-    if not hasattr(llm, "client"):
-        raise SystemExit("--judge-model is only supported with the OpenAI provider")
-    return OpenAIProvider(llm.client, model=model)
+    llm = get_llm()
+    if not isinstance(llm, OpenAIProvider):
+        if model:
+            raise SystemExit("--judge-model is only supported with the OpenAI provider")
+        if temperature is not None:
+            print(f"Note: --temperature is not supported for provider '{llm.name}'; using its default.")
+        return llm
+    return OpenAIProvider(
+        llm.client,
+        model=model or llm.model,
+        reasoning_effort=None if model else llm.reasoning_effort,
+        temperature=temperature,
+    )
 
 
 def cmd_answers(args) -> int:
     from api.core.config import app_config
     from api.core.database import SessionLocal
-    from api.llm.factory import get_llm
     from api.rag import Final, run_rag
     from api.rag.prompts import describe_source
 
@@ -189,7 +208,7 @@ def cmd_answers(args) -> int:
     workspace_id = uuid.UUID(args.workspace)
     min_score = app_config.RETRIEVAL_MIN_SCORE if args.min_score is None else args.min_score
     top_k = args.top_k or app_config.RETRIEVAL_TOP_K
-    llm, judge = get_llm(), _build_judge(args.judge_model)
+    llm, judge = _eval_llm(None, args.temperature), _eval_llm(args.judge_model, args.temperature)
 
     records = []
     with SessionLocal() as db:
@@ -250,7 +269,7 @@ def cmd_answers(args) -> int:
 
     report = {
         "meta": {**_meta(args, dataset, "answers"), "top_k": top_k, "min_score": min_score,
-                 "judge_model": args.judge_model or app_config.LLM_MODEL},
+                 "judge_model": args.judge_model or app_config.LLM_MODEL, "temperature": args.temperature},
         "summary": aggregate_answers(records),
         "questions": records,
     }
@@ -263,7 +282,8 @@ def cmd_answers(args) -> int:
 def _print_answers(report: dict) -> None:
     s, meta = report["summary"], report["meta"]
     a, u = s["answerable"], s["unanswerable"]
-    print(f"\nAnswers: {meta['label']}  (model={meta['llm_model']}, judge={meta['judge_model']}, min_score={meta['min_score']})")
+    print(f"\nAnswers: {meta['label']}  (model={meta['llm_model']}, judge={meta['judge_model']}, min_score={meta['min_score']}, "
+          f"temperature={meta.get('temperature', 'unset')})")
     print(f"answerable ({a['n']}): correct {_fmt(a['correct'])}, faithful {_fmt(a['faithful'])}, "
           f"cites a source {_fmt(a['cited_a_source'])}, wrongly refused {_fmt(a['wrongly_refused'])}")
     print(f"unanswerable ({u['n']}): correctly refused {_fmt(u['correctly_refused'])}")
@@ -448,6 +468,9 @@ def main() -> int:
     a.add_argument("--top-k", type=int, help="chunks passed to the model (default: RETRIEVAL_TOP_K)")
     a.add_argument("--min-score", type=float, help="refusal cutoff (default: RETRIEVAL_MIN_SCORE)")
     a.add_argument("--judge-model", help="use a different model as judge (OpenAI provider only)")
+    a.add_argument("--temperature", type=_parse_temperature, default=0.0,
+                   help="temperature for the answering model and the judge (default 0, for repeatable runs); "
+                        "'off' sends none, which reasoning models require")
     a.set_defaults(func=cmd_answers)
 
     g = sub.add_parser("ragas", help="score a saved answers report with RAGAS (second opinion on answer quality)")
