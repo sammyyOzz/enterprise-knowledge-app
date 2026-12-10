@@ -68,7 +68,7 @@ class Config(BaseSettings):
     LLM_REASONING_EFFORT: str | None = None
     LLM_MAX_OUTPUT_TOKENS: int = 2000
     RETRIEVAL_TOP_K: int = 6
-    RETRIEVAL_MIN_SCORE: float = 0.3
+    RETRIEVAL_MIN_SCORE: float = 0.325
     CHAT_HISTORY_MESSAGES: int = 6
     RETRIEVAL_MODE: str = "vector"
 
