@@ -208,6 +208,7 @@ def cmd_answers(args) -> int:
     workspace_id = uuid.UUID(args.workspace)
     min_score = app_config.RETRIEVAL_MIN_SCORE if args.min_score is None else args.min_score
     top_k = args.top_k or app_config.RETRIEVAL_TOP_K
+    follow_up = app_config.RETRIEVAL_FOLLOW_UP if args.follow_up is None else args.follow_up
     llm, judge = _eval_llm(None, args.temperature), _eval_llm(args.judge_model, args.temperature)
 
     records = []
@@ -223,7 +224,8 @@ def cmd_answers(args) -> int:
             started = time.perf_counter()
             final = None
             for event in run_rag(
-                question.question, [], retrieve=retrieve_fn, llm=llm, max_output_tokens=app_config.LLM_MAX_OUTPUT_TOKENS
+                question.question, [], retrieve=retrieve_fn, llm=llm,
+                max_output_tokens=app_config.LLM_MAX_OUTPUT_TOKENS, follow_up=follow_up,
             ):
                 if isinstance(event, Final):
                     final = event
@@ -239,6 +241,7 @@ def cmd_answers(args) -> int:
                 "refused": final.refused,
                 "citations": [{"document": c.filename, "page": c.page_number, "heading": c.heading_path} for c in final.citations],
                 "retrieved": len(final.sources),
+                "follow_up_queries": final.follow_up_queries,
                 "contexts": [describe_source(source) for source in final.sources],  # as the model saw them
                 "latency_ms": round(latency, 1),
                 "prompt_tokens": final.usage.prompt_tokens,
@@ -269,7 +272,8 @@ def cmd_answers(args) -> int:
 
     report = {
         "meta": {**_meta(args, dataset, "answers"), "top_k": top_k, "min_score": min_score,
-                 "judge_model": args.judge_model or app_config.LLM_MODEL, "temperature": args.temperature},
+                 "judge_model": args.judge_model or app_config.LLM_MODEL, "temperature": args.temperature,
+                 "follow_up": follow_up},
         "summary": aggregate_answers(records),
         "questions": records,
     }
@@ -468,6 +472,8 @@ def main() -> int:
     a.add_argument("--top-k", type=int, help="chunks passed to the model (default: RETRIEVAL_TOP_K)")
     a.add_argument("--min-score", type=float, help="refusal cutoff (default: RETRIEVAL_MIN_SCORE)")
     a.add_argument("--judge-model", help="use a different model as judge (OpenAI provider only)")
+    a.add_argument("--follow-up", action=argparse.BooleanOptionalAction, default=None,
+                   help="second retrieval hop for facts the first results point to (default: RETRIEVAL_FOLLOW_UP)")
     a.add_argument("--temperature", type=_parse_temperature, default=0.0,
                    help="temperature for the answering model and the judge (default 0, for repeatable runs); "
                         "'off' sends none, which reasoning models require")

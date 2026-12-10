@@ -121,6 +121,7 @@ def stream_answer(
                 retrieve=retrieve_fn,
                 llm=llm,
                 max_output_tokens=app_config.LLM_MAX_OUTPUT_TOKENS,
+                follow_up=app_config.RETRIEVAL_FOLLOW_UP,
             ):
                 if isinstance(event, Token):
                     yield {"type": "token", "text": event.text}

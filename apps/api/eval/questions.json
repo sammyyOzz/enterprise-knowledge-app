@@ -1,7 +1,7 @@
 {
   "name": "Aldermoor demo pack",
-  "version": 2,
-  "description": "Gold questions for the generated demo documents in eval/demo_docs. A retrieved chunk counts as relevant when it comes from the expected document AND contains at least one of the listed phrases (case and whitespace are ignored). v2: q29's reference answer trimmed to what the question asks.",
+  "version": 3,
+  "description": "Gold questions for the generated demo documents in eval/demo_docs. A retrieved chunk counts as relevant when it comes from the expected document AND contains at least one of the listed phrases (case and whitespace are ignored). v2: q29's reference answer trimmed to what the question asks. v3: q23's reference answer trimmed to the company's contribution, which is all the question asks.",
   "questions": [
     {
       "id": "q01",
@@ -338,7 +338,7 @@
       "category": "factual",
       "question": "How much does the company contribute to my pension?",
       "answerable": true,
-      "reference_answer": "10% of basic salary (employees contribute 8%).",
+      "reference_answer": "The company contributes 10% of basic salary.",
       "expected": [
         {
           "document": "benefits-summary.pdf",

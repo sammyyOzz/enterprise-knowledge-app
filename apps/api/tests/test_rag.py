@@ -9,7 +9,8 @@ import pytest
 from api.llm import LLMError, LLMMessage, LLMProvider, LLMUnavailable, StreamChunk, Usage, Completion
 from api.llm.openai_provider import OpenAIProvider
 from api.rag import Final, Token, build_citations, run_rag, strip_citation_markers
-from api.rag.prompts import NO_SOURCES_MESSAGE, build_messages, format_source
+from api.rag.pipeline import parse_follow_up
+from api.rag.prompts import FOLLOW_UP_PROMPT, NO_SOURCES_MESSAGE, build_messages, format_source
 from api.retrieval.types import RetrievedChunk
 
 
@@ -73,14 +74,18 @@ def test_source_cannot_break_out_of_its_tag():
 class FakeLLM(LLMProvider):
     name, model = "fake", "fake-1"
 
-    def __init__(self, reply="Annual leave is 20 days [1].", condensed="annual leave days", fail_complete=False):
+    def __init__(self, reply="Annual leave is 20 days [1].", condensed="annual leave days", fail_complete=False,
+                 follow_up="NONE"):
         self.reply, self.condensed, self.fail_complete = reply, condensed, fail_complete
+        self.follow_up = follow_up
         self.stream_calls, self.complete_calls = [], []
 
     def complete(self, messages, *, max_tokens):
         self.complete_calls.append(messages)
         if self.fail_complete:
             raise LLMUnavailable("down")
+        if messages[0].content == FOLLOW_UP_PROMPT:
+            return Completion(text=self.follow_up, usage=Usage(prompt_tokens=50, completion_tokens=5))
         return Completion(text=self.condensed)
 
     def stream(self, messages, *, max_tokens) -> Iterator[StreamChunk]:
@@ -90,16 +95,18 @@ class FakeLLM(LLMProvider):
         yield StreamChunk(usage=Usage(prompt_tokens=100, completion_tokens=7))
 
 
-def run(question="How many leave days?", history=None, sources=None, llm=None, retrieved_queries=None):
+def run(question="How many leave days?", history=None, sources=None, llm=None, retrieved_queries=None,
+        follow_up=False, by_query=None):
     llm = llm or FakeLLM()
     sources = [source()] if sources is None else sources
 
     def retrieve(query):
         if retrieved_queries is not None:
             retrieved_queries.append(query)
-        return sources
+        return (by_query or {}).get(query, sources)
 
-    events = list(run_rag(question, history or [], retrieve=retrieve, llm=llm, max_output_tokens=500))
+    events = list(run_rag(question, history or [], retrieve=retrieve, llm=llm, max_output_tokens=500,
+                          follow_up=follow_up))
     tokens = [e for e in events if isinstance(e, Token)]
     final = events[-1]
     assert isinstance(final, Final)
@@ -143,6 +150,52 @@ def test_rewrite_failure_falls_back_to_original_question():
     history = [("user", "q"), ("assistant", "a")]
     run("what about sick leave?", history, llm=FakeLLM(fail_complete=True), retrieved_queries=queries)
     assert queries == ["what about sick leave?"]
+
+
+# ---------------------------- follow-up hop ---------------------------- #
+def test_parse_follow_up():
+    assert parse_follow_up("NONE") == []
+    assert parse_follow_up("none.") == []
+    assert parse_follow_up('1. "Finance Director extension"\n- Finance Director name\n\nthird') == [
+        "Finance Director extension", "Finance Director name",
+    ]  # numbering, bullets and quotes stripped; at most 2
+    assert parse_follow_up("x" * 201) == []
+
+
+def test_follow_up_adds_new_chunks_from_each_query():
+    first = [source("Claims of $1,001 to $5,000 are approved by the Finance Director.")]
+    directory = [first[0], source("Daniel Mwangi, Finance Director, 4101"), source("a"), source("b")]
+    queries = []
+    llm, _, final = run(
+        "Who approves a $2,500 claim, and what is their extension?",
+        sources=first,
+        llm=FakeLLM(follow_up="Finance Director extension"),
+        retrieved_queries=queries,
+        follow_up=True,
+        by_query={"Finance Director extension": directory},
+    )
+    assert queries[1:] == ["Finance Director extension"]
+    assert final.follow_up_queries == ["Finance Director extension"]
+    # the duplicate is skipped and only FOLLOW_UP_PER_QUERY (2) new chunks are kept
+    assert [s.content for s in final.sources] == [first[0].content, directory[1].content, "a"]
+    assert "Daniel Mwangi" in llm.stream_calls[0][-1].content
+    assert (final.usage.prompt_tokens, final.usage.completion_tokens) == (150, 12)  # follow-up call counted
+
+
+def test_follow_up_none_keeps_first_results():
+    queries = []
+    _, _, final = run(follow_up=True, retrieved_queries=queries)
+    assert len(queries) == 1 and final.follow_up_queries == [] and len(final.sources) == 1
+
+
+def test_follow_up_failure_answers_from_first_results():
+    _, _, final = run(llm=FakeLLM(fail_complete=True), follow_up=True)
+    assert not final.refused and len(final.sources) == 1
+
+
+def test_follow_up_is_skipped_when_nothing_was_retrieved():
+    llm, _, final = run(sources=[], follow_up=True)
+    assert final.refused and llm.complete_calls == []
 
 
 # --------------------------- OpenAI provider --------------------------- #

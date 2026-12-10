@@ -70,6 +70,7 @@ class Config(BaseSettings):
     RETRIEVAL_TOP_K: int = 6
     RETRIEVAL_MIN_SCORE: float = 0.2  # eval: 0.3+ refused answerable questions; the model refuses unanswerable ones itself
     CHAT_HISTORY_MESSAGES: int = 6
+    RETRIEVAL_FOLLOW_UP: bool = True  # second search for facts the first results point to (one extra LLM call)
     RETRIEVAL_MODE: str = "hybrid"  # weighted RRF; see retrieval/fusion.py
 
     # ================================

@@ -2,21 +2,32 @@
 The RAG flow, free of database and HTTP concerns so it can be tested with fakes:
 
     question (+ history) -> standalone query -> retrieve -> [no sources? refuse]
+                         -> [follow-up: search again for facts the sources point to]
                          -> prompt -> stream answer -> validate citations -> Final
 """
 
 import logging
+import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 from api.llm.base import LLMError, LLMProvider, Usage
 from api.rag.citations import Citation, build_citations
-from api.rag.prompts import NO_SOURCES_MESSAGE, build_condense_messages, build_messages
+from api.rag.prompts import (
+    NO_SOURCES_MESSAGE,
+    build_condense_messages,
+    build_follow_up_messages,
+    build_messages,
+)
 from api.retrieval.types import RetrievedChunk
 
 logger = logging.getLogger(__name__)
 
 CONDENSE_MAX_TOKENS = 1000  # generous: reasoning models spend part of this budget thinking
+FOLLOW_UP_MAX_TOKENS = 1000
+FOLLOW_UP_MAX_QUERIES = 2
+FOLLOW_UP_PER_QUERY = 2  # new chunks kept from each follow-up search
+_LIST_PREFIX = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s*")
 
 
 @dataclass
@@ -32,6 +43,7 @@ class Final:
     standalone_query: str
     sources: list[RetrievedChunk] = field(default_factory=list)
     usage: Usage = field(default_factory=Usage)
+    follow_up_queries: list[str] = field(default_factory=list)
 
 
 def _standalone_query(question: str, history: list[tuple[str, str]], llm: LLMProvider) -> str:
@@ -48,6 +60,59 @@ def _standalone_query(question: str, history: list[tuple[str, str]], llm: LLMPro
         return question
 
 
+def parse_follow_up(text: str) -> list[str]:
+    """The follow-up model's reply as search queries. "NONE" (or nothing usable) means no queries."""
+    queries: list[str] = []
+    for line in text.splitlines():
+        query = _LIST_PREFIX.sub("", line).strip().strip('"\'').strip()
+        if not query or query.upper().rstrip(".") == "NONE" or len(query) > 200:
+            continue
+        if query not in queries:
+            queries.append(query)
+    return queries[:FOLLOW_UP_MAX_QUERIES]
+
+
+def _follow_up(
+    question: str,
+    sources: list[RetrievedChunk],
+    retrieve: Callable[[str], list[RetrievedChunk]],
+    llm: LLMProvider,
+) -> tuple[list[str], list[RetrievedChunk], Usage]:
+    """
+    Second retrieval hop, for questions whose answer is split across documents and the link is
+    only visible in the first results: "who approves a $2,500 claim, and what is their extension?"
+    finds "Finance Director" in the expense policy, then needs the directory row for that title.
+    Any failure leaves the first results unchanged.
+    """
+    try:
+        reply = llm.complete(build_follow_up_messages(question, sources), max_tokens=FOLLOW_UP_MAX_TOKENS)
+    except LLMError as exc:
+        logger.warning("Follow-up check failed, answering from the first results: %s", exc)
+        return [], [], Usage()
+
+    queries = parse_follow_up(reply.text)
+    seen = {s.chunk_id for s in sources}
+    extra: list[RetrievedChunk] = []
+    for query in queries:
+        added = 0
+        for chunk in retrieve(query):
+            if chunk.chunk_id in seen:
+                continue
+            seen.add(chunk.chunk_id)
+            extra.append(chunk)
+            added += 1
+            if added == FOLLOW_UP_PER_QUERY:
+                break
+    return queries, extra, reply.usage
+
+
+def _add_usage(a: Usage, b: Usage) -> Usage:
+    def total(x, y):
+        return None if x is None and y is None else (x or 0) + (y or 0)
+
+    return Usage(total(a.prompt_tokens, b.prompt_tokens), total(a.completion_tokens, b.completion_tokens))
+
+
 def run_rag(
     question: str,
     history: list[tuple[str, str]],
@@ -55,6 +120,7 @@ def run_rag(
     retrieve: Callable[[str], list[RetrievedChunk]],
     llm: LLMProvider,
     max_output_tokens: int,
+    follow_up: bool = False,
 ) -> Iterator[Token | Final]:
     standalone = _standalone_query(question, history, llm)
     sources = retrieve(standalone)
@@ -69,6 +135,12 @@ def run_rag(
             standalone_query=standalone,
         )
         return
+
+    follow_up_queries: list[str] = []
+    follow_up_usage = Usage()
+    if follow_up:
+        follow_up_queries, extra, follow_up_usage = _follow_up(standalone, sources, retrieve, llm)
+        sources = sources + extra
 
     messages = build_messages(question, history, sources)
     parts: list[str] = []
@@ -88,5 +160,6 @@ def run_rag(
         refused=not citations,
         standalone_query=standalone,
         sources=sources,
-        usage=usage,
+        usage=_add_usage(usage, follow_up_usage) if follow_up else usage,
+        follow_up_queries=follow_up_queries,
     )
