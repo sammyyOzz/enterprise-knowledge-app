@@ -26,6 +26,8 @@ USER_EMAIL = "admin@example.com"
 WORKSPACE_NAME = "Default Workspace"
 # Holds only the demo pack, so evaluation numbers never depend on what else was uploaded.
 EVAL_WORKSPACE_NAME = "Evaluation"
+# The same pack, re-embedded the original way (no document name), to measure the baseline.
+EVAL_BASELINE_WORKSPACE_NAME = "Evaluation (baseline)"
 DEFAULT_PASSWORD = "password"
 
 
@@ -54,11 +56,14 @@ def main() -> None:
 
         workspace = _owned_workspace(db, org, user, WORKSPACE_NAME)
         eval_workspace = _owned_workspace(db, org, user, EVAL_WORKSPACE_NAME)
+        baseline_workspace = _owned_workspace(db, org, user, EVAL_BASELINE_WORKSPACE_NAME)
 
         db.commit()
         print(f"Sign in with  {USER_EMAIL}  /  {password}")
         print(f"workspace_id = {workspace.id}")
         print(f"evaluation workspace_id = {eval_workspace.id}  (upload only the demo pack here)")
+        print(f"baseline evaluation workspace_id = {baseline_workspace.id}  "
+              "(demo pack, then reembed --no-document-name)")
 
 
 def _owned_workspace(db, org: Organization, user: User, name: str) -> Workspace:

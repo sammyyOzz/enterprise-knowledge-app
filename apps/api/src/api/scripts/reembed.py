@@ -7,6 +7,7 @@ embedding models. Safe to re-run; each batch is committed on its own.
     python -m api.scripts.reembed --dry-run              # how much would this cost?
     python -m api.scripts.reembed                        # every workspace
     python -m api.scripts.reembed --workspace <id>
+    python -m api.scripts.reembed --workspace <id> --no-document-name   # evaluation baseline only
 """
 
 import argparse
@@ -30,7 +31,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--workspace", type=uuid.UUID, help="only this workspace")
     parser.add_argument("--dry-run", action="store_true", help="count tokens, change nothing")
+    parser.add_argument(
+        "--no-document-name",
+        action="store_true",
+        help="embed section path + text only, as before document names were added. For the "
+        "evaluation baseline workspace; requires --workspace. New uploads still embed the name.",
+    )
     args = parser.parse_args()
+    if args.no_document_name and not args.workspace:
+        parser.error("--no-document-name changes retrieval quality; it needs --workspace")
 
     embedder = get_embedder()
     count_tokens = get_token_counter()
@@ -53,7 +62,12 @@ def main() -> None:
             if not rows:
                 break
             offset += PAGE
-            texts = [build_embedding_text(r.heading_path, r.content, document_label(r.filename)) for r in rows]
+            texts = [
+                build_embedding_text(
+                    r.heading_path, r.content, None if args.no_document_name else document_label(r.filename)
+                )
+                for r in rows
+            ]
             total_chunks += len(rows)
 
             if args.dry_run:

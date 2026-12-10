@@ -17,27 +17,45 @@ prompts) is measured instead of guessed.
 
 ## Results
 
-All numbers below come from the `Evaluation` workspace (only the 9 demo documents), at
-temperature 0, on two question sets:
+All numbers below come from workspaces that hold only the 9 demo documents, at temperature 0:
+`Evaluation` (the app's current embeddings) and `Evaluation (baseline)` (the same pack embedded
+the original way, without document names). There are two question sets:
 
 - **Tuning set** (`questions.json`, 48 questions): settings were chosen on it.
 - **Held-out set** (`questions_heldout.json`, 40 questions): written by a separate agent that saw
   only the documents and the dataset format, never the system's code, prompts or results. It was
   never used to choose a setting.
 
-**Current configuration:** vector search with the document name embedded in each chunk, a 0.2
-similarity cutoff, and a follow-up retrieval hop.
+- **Baseline** (where the project started): vector search over section path + chunk text, a 0.3
+  similarity cutoff, one retrieval pass.
+- **Current configuration:** vector search with the document name also embedded in each chunk, a
+  0.2 cutoff, and a follow-up retrieval hop.
 
-| | Correct | Faithful | Unanswerable declined | Mean latency | Prompt tokens / question |
-|---|---|---|---|---|---|
-| Tuning (41 + 7) | **0.95** (39/41) | 1.00 | **7/7** | 2.6 s | ~1.5k |
-| Held-out (32 + 8) | **0.94** (30/32) | 1.00 | **8/8** | 2.8 s | ~1.6k |
+| | Baseline | Current |
+|---|---|---|
+| Tuning: correct (41 answerable) | 0.90 (37/41) | **0.95** (39/41) |
+| Held-out: correct (32 answerable) | 0.91 (29/32) | **0.94** (30/32) |
+| Faithful (both sets) | 1.00 | 1.00 |
+| Unanswerable declined | 7/7, 8/8 | 7/7, 8/8 |
+| Wrongly refused | 1/41, 1/32 | 0, 0 |
+| Retrieval MRR (tuning / held-out) | 0.92 / 0.89 | 0.96 / 0.92 |
+| Mean latency (tuning) | 1.4 s | 2.6 s |
+| Prompt tokens per question (tuning) | ~0.6k | ~1.5k |
 
-Reports: [tuning](reports/20261210-133142-tuning-vector-020-followup-norule-answers.json),
-[held-out](reports/20261210-133109-heldout-vector-020-followup-norule-answers.json). The
-held-out score is within one question of the tuning score, so the configuration was not simply
-fitted to its own test. Latency was measured with several eval runs in parallel; compare it
-between rows, not with production.
+Reports: baseline answers ([tuning](reports/20261210-141103-tuning-baseline-answers.json),
+[held-out](reports/20261210-141043-heldout-baseline-answers.json)) and retrieval
+([tuning](reports/20261210-140858-tuning-baseline-retrieval.json),
+[held-out](reports/20261210-140853-heldout-baseline-retrieval.json)); current answers
+([tuning](reports/20261210-133142-tuning-vector-020-followup-norule-answers.json),
+[held-out](reports/20261210-133109-heldout-vector-020-followup-norule-answers.json)) and retrieval
+([tuning](reports/20261210-140857-tuning-current-retrieval.json),
+[held-out](reports/20261210-140855-heldout-current-retrieval.json)).
+
+The current configuration gains 2 questions on the tuning set (q30, q34) and 1 on the held-out
+set (h14), and stops wrongly refusing. The held-out score is within one question of the tuning
+score, so the configuration was not simply fitted to its own test. The cost is about 1 s and
+twice the prompt tokens per question, mostly from the follow-up check. Latency was measured with
+several eval runs in parallel; compare it between columns, not with production.
 
 ### What each choice is worth (clean workspace, both sets)
 
@@ -47,16 +65,17 @@ between rows, not with production.
 
 | Variant | Tuning MRR | Held-out MRR | Verdict |
 |---|---|---|---|
-| Vector, chunk text only | 0.92 | 0.89 | baseline |
+| Vector, section path + text (baseline) | 0.92 | 0.89 | baseline |
 | **Vector, document name embedded** | **0.96** | **0.92** | **kept**: better on both sets |
 | Hybrid (vector + keyword), plain RRF | 0.90 | 0.87 | rejected |
 | Hybrid, weighted RRF (vector ×3, k=20) | 0.94 | 0.89 | rejected: beats plain RRF, not vector. It does rank exact codes better (held-out keyword hit@1 1.00 vs 0.75), so it stays available for corpora full of codes and names. |
 
-**Answers** (correct, answerable questions):
+**Answers** (correct, answerable questions; every row below the baseline embeds the document name):
 
 | Configuration | Tuning | Held-out | Verdict |
 |---|---|---|---|
-| Vector, cutoff 0.3 | 0.90 | 0.88 | baseline ([t](reports/20261210-132332-tuning-vector-030-answers.json), [h](reports/20261210-132637-heldout-vector-030-answers.json)) |
+| Baseline: no document name, vector, cutoff 0.3 | 0.90 | 0.91 | baseline ([t](reports/20261210-141103-tuning-baseline-answers.json), [h](reports/20261210-141043-heldout-baseline-answers.json)) |
+| Document name embedded, vector, cutoff 0.3 | 0.90 | 0.88 | within one question of baseline: the retrieval gain barely shows in answers ([t](reports/20261210-132332-tuning-vector-030-answers.json), [h](reports/20261210-132637-heldout-vector-030-answers.json)) |
 | Hybrid, cutoff 0.3 | 0.90 | 0.91 | ([t](reports/20261210-132336-tuning-hybrid-030-answers.json), [h](reports/20261210-132636-heldout-hybrid-030-answers.json)) |
 | **Vector, cutoff 0.2** | **0.93** | **0.94** | **kept**: no wrong refusals on either set ([t](reports/20261210-132338-tuning-vector-020-answers.json), [h](reports/20261210-132638-heldout-vector-020-answers.json)) |
 | Hybrid, cutoff 0.2 | 0.90 | 0.94 | ([t](reports/20261210-132339-tuning-hybrid-020-answers.json), [h](reports/20261210-132636-heldout-hybrid-020-answers.json)) |
@@ -65,6 +84,29 @@ between rows, not with production.
 | Previous row (vector) plus a prompt rule to keep conditions and figures | 0.95 | 0.94 | **removed**: identical results without it |
 
 Every configuration declined all unanswerable questions, and faithfulness stayed at 0.97–1.00.
+
+### How we got here
+
+The project did not reach this configuration in a straight line. Steps 1–10 were measured in a
+workspace that, it turned out, also held about ten unrelated uploads, on the tuning set only.
+Those reports were discarded (they contained text from private documents), so those steps have
+no links; the right-hand column is what the clean re-measurement showed.
+
+| # | What we tried | What it seemed to show then | On the clean re-measurement |
+|---|---|---|---|
+| 1 | Baseline: vector search, cutoff 0.3 | hit@1 0.75, correct 0.88 | Re-measured: correct 0.90 tuning, 0.91 held-out |
+| 2 | Embed the document name with each chunk | hit@1 0.75 → 0.83 | **Held up** for retrieval (MRR 0.92 → 0.96, held-out 0.89 → 0.92); in answers it is within one question |
+| 3 | Hybrid search (vector + keyword), plain RRF; cutoff raised to 0.325 | correct 0.85 → 0.78, 12% of answerable questions refused. Diagnosed: keyword matches on common words outranked the best vector hit | **Held up**: plain RRF is the worst retrieval variant |
+| 4 | Weighted RRF, chosen from a 61-setting sweep | best retrieval so far (MRR 0.93); made the default | **Did not hold up**: loses to plain vector search on both sets. Default reverted to vector |
+| 5 | Cutoff 0.3 → 0.2 | correct 0.85 → 0.93, no wrong refusals | **Held up** on both sets |
+| 6 | Evaluate at temperature 0 | the same prompt had scored 0.95 then 0.93; at temperature 0, repeat runs matched exactly | Method change, used for every run since |
+| 7 | Prompt rule: keep the conditions and figures a source attaches to an answer | +1 question; a stronger variant made things worse and was reverted | **Did not hold up**: no change on either set. Removed |
+| 8 | Dataset v3: q23's reference answer trimmed to what the question asks | correct +1 question | A fix to the test, not the model |
+| 9 | Follow-up retrieval hop | fixed q34 (a fact found only by searching for a title named in the first results) | **Held up** on tuning; neutral on held-out, where its searches hit the CSV chunking problem (see Known failures) |
+| 10 | Run the follow-up check on gpt-4.1-mini | searched on 22/48 questions instead of 2, slower overall, lost a question | Rejected; not re-run |
+| 11 | Write a held-out set, blind to the system | hybrid did worse than vector on it; the refusal check miscounted; the eval workspace held unrelated documents | Led to steps 12–13 |
+| 12 | Clean `Evaluation` workspace, judged refusals, re-measure everything | | The tables above |
+| 13 | `Evaluation (baseline)` workspace, re-embedded without document names (`reembed --no-document-name`) | | The baseline column above |
 
 ### What we learned
 
@@ -230,6 +272,9 @@ python -m api.evaluation.run retrieval --workspace <id> --label contextual
 
 # B. add keyword search next to the vectors (no re-embedding or migration needed)
 python -m api.evaluation.run retrieval --workspace <id> --label contextual-hybrid --mode hybrid
+
+# The original baseline after A: a second workspace with the same pack, embedded without names
+python -m api.scripts.reembed --workspace <baseline workspace id> --no-document-name
 
 python -m api.evaluation.run compare eval/reports/<baseline>.json eval/reports/<contextual-hybrid>.json
 ```
