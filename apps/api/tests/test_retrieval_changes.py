@@ -60,6 +60,25 @@ def test_rrf_with_empty_rankings():
     assert rrf_fuse([[], []]) == []
 
 
+def test_weighted_rrf_lets_the_favoured_list_win():
+    # "a" is first in the vector list only; "x" tops the keyword list but is 12th by meaning.
+    vector = ["a", *[f"v{i}" for i in range(10)], "x"]
+    keyword = ["x", "y", "z"]
+    assert rrf_fuse([vector, keyword])[0][0] == "x"  # plain RRF: agreement beats a lone top hit
+    assert rrf_fuse([vector, keyword], k=20, weights=[3.0, 1.0])[0][0] == "a"
+
+
+def test_weighted_rrf_scores():
+    fused = dict(rrf_fuse([["a"], ["a", "b"]], k=10, weights=[2.0, 1.0]))
+    assert fused["a"] == pytest.approx(2 / 11 + 1 / 11)
+    assert fused["b"] == pytest.approx(1 / 12)
+
+
+def test_rrf_weights_must_match_rankings():
+    with pytest.raises(ValueError):
+        rrf_fuse([["a"], ["b"]], weights=[1.0])
+
+
 # -------------------------------- source description -------------------------------- #
 def chunk(**kw):
     base = dict(chunk_id=uuid.uuid4(), document_id=uuid.uuid4(), version_id=uuid.uuid4(), version_number=1,

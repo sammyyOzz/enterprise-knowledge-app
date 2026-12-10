@@ -22,14 +22,25 @@ from sqlalchemy.orm import Session
 
 from api.embeddings.openai_client import get_embedder
 from api.models.chunk import Chunk
-from api.retrieval.fusion import CANDIDATES, bm25_idf, keyword_terms, rrf_fuse
+from api.retrieval.fusion import (
+    CANDIDATES,
+    HYBRID_KEYWORD_WEIGHT,
+    HYBRID_RRF_K,
+    HYBRID_VECTOR_WEIGHT,
+    KEYWORD_CANDIDATES,
+    bm25_idf,
+    keyword_terms,
+    rrf_fuse,
+)
 from api.retrieval.search import enable_iterative_scan, to_retrieved, visible_chunks
 from api.retrieval.types import RetrievedChunk
 
 # --------------------------------------------------------------------------- #
 # Keyword channel
 # --------------------------------------------------------------------------- #
-def keyword_candidates(db: Session, workspace_id: uuid.UUID, query: str, limit: int = CANDIDATES) -> list[uuid.UUID]:
+def keyword_candidates(
+    db: Session, workspace_id: uuid.UUID, query: str, limit: int = KEYWORD_CANDIDATES
+) -> list[uuid.UUID]:
     """Chunk ids, best keyword match first. Empty if the question has no searchable words."""
     terms = keyword_terms(query)
     if not terms:
@@ -82,8 +93,14 @@ def retrieve_hybrid(
     ).all()
     keyword_ids = keyword_candidates(db, workspace_id, query)
 
-    fused = rrf_fuse([[row.id for row in vector_rows], keyword_ids])
-    ranked_ids = [chunk_id for chunk_id, _ in fused[: max(2 * k, k + 5)]]
+    fused = rrf_fuse(
+        [[row.id for row in vector_rows], keyword_ids],
+        k=HYBRID_RRF_K,
+        weights=[HYBRID_VECTOR_WEIGHT, HYBRID_KEYWORD_WEIGHT],
+    )
+    # Keep the whole fused list (at most CANDIDATES + KEYWORD_CANDIDATES ids): `min_score` is
+    # applied before taking k, so a good chunk ranked just past k is not lost to a weak one above it.
+    ranked_ids = [chunk_id for chunk_id, _ in fused]
 
     # Keyword-only hits have no similarity yet: fetch it so every result carries a cosine score.
     rows = {row.id: row for row in vector_rows}
