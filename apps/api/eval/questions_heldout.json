@@ -1,7 +1,7 @@
 {
   "name": "Aldermoor held-out set",
-  "version": 1,
-  "description": "Held-out questions for the demo documents in eval/demo_docs, written blind to the system's prompts, retrieval code and results. Never used to choose settings; it only measures how tuned settings generalise.",
+  "version": 2,
+  "description": "Held-out questions for the demo documents in eval/demo_docs, written blind to the system's prompts, retrieval code and results. Never used to choose settings; it only measures how tuned settings generalise. v2: h24's reference answer no longer requires the department, which the question does not ask for (the only change since the blind draft; no answer was tuned to it).",
   "questions": [
     {
       "id": "h01",
@@ -353,7 +353,7 @@
       "category": "csv",
       "question": "What does Kevin Otieno do, and which office is he in?",
       "answerable": true,
-      "reference_answer": "He is the Payroll Specialist in the People department, based in Nairobi.",
+      "reference_answer": "He is the Payroll Specialist, based in the Nairobi office.",
       "expected": [
         {
           "document": "office-directory.csv",

@@ -4,6 +4,7 @@ Evaluation CLI. Run from the repo root on the host (it needs your .env values; s
     python -m api.evaluation.run retrieval --workspace <id> --label baseline
     python -m api.evaluation.run answers   --workspace <id> --label baseline
     python -m api.evaluation.run ragas     eval/reports/<answers-report>.json
+    python -m api.evaluation.run rejudge   eval/reports/<answers-report>.json --questions <file>
     python -m api.evaluation.run compare   eval/reports/<before>.json eval/reports/<after>.json
 
 Every run writes a JSON report to eval/reports/, so changes (hybrid search, reranking, new chunk
@@ -473,6 +474,65 @@ def cmd_compare(args) -> int:
 
 
 # --------------------------------------------------------------------------- #
+# rejudge: re-grade saved answers after a reference answer is corrected
+# --------------------------------------------------------------------------- #
+def stale_references(records: list[dict], dataset: Dataset) -> list[str]:
+    """IDs of graded answers whose reference answer has changed in the question file since the run."""
+    current = {q.id: q.reference_answer for q in dataset.questions}
+    return [
+        r["id"] for r in records
+        if r["answerable"] and not r["refused"] and r["id"] in current and r["reference_answer"] != current[r["id"]]
+    ]
+
+
+def cmd_rejudge(args) -> int:
+    """Correcting a reference answer should not force a full re-run: the pipeline's answers did not change,
+    only the grading. This re-grades just the affected questions from the saved report (one judge call each)."""
+    from api.core.config import app_config
+
+    source = Path(args.report)
+    report = json.loads(source.read_text(encoding="utf-8"))
+    if report["meta"].get("kind") != "answers":
+        raise SystemExit("rejudge needs an ...-answers.json report")
+    dataset = load_dataset(args.questions)
+    records = report["questions"]
+    ids = args.ids.split(",") if args.ids else stale_references(records, dataset)
+    if not ids:
+        print("No reference answers changed since this run; nothing to re-grade.")
+        return 0
+
+    by_id = {q.id: q for q in dataset.questions}
+    judge_model = report["meta"].get("judge_model") or app_config.LLM_MODEL
+    judge = _eval_llm(judge_model, report["meta"].get("temperature", 0.0))
+    for record in records:
+        if record["id"] not in ids:
+            continue
+        question = by_id[record["id"]]
+        record["reference_answer"] = question.reference_answer
+        # The report keeps every source as the model saw it, not which ones were cited, so the judge sees all of them.
+        sources = list(enumerate(record["contexts"], start=1))
+        reply = judge.complete(
+            build_judge_messages(question.question, question.reference_answer, record["answer"], sources),
+            max_tokens=1000,
+        )
+        verdict = parse_judgement(reply.text)
+        before = record["judgement"]
+        record["judgement"] = {"correct": verdict.correct, "faithful": verdict.faithful, "reason": verdict.reason}
+        print(f"{record['id']}: correct {before and before.get('correct')} -> {verdict.correct} ({verdict.reason})")
+
+    report["meta"] = {
+        **report["meta"], "label": args.label or f"{report['meta']['label']}-rejudged",
+        "dataset": f"{dataset.name} v{dataset.version}",
+        "rejudged": {"from": source.name, "ids": ids, "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+    }
+    report["summary"] = aggregate_answers(records)
+    path = _write_report(report, Path(args.out_dir), report["meta"]["label"], "answers")
+    _print_answers(report)
+    print(f"\nReport written to {path}")
+    return 0
+
+
+# --------------------------------------------------------------------------- #
 def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m api.evaluation.run", description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -513,7 +573,15 @@ def main() -> int:
     g.add_argument("--concurrency", type=int, default=4, help="parallel judge calls")
     g.set_defaults(func=cmd_ragas)
 
-    c = sub.add_parser("compare", help="show the change between two reports of the same kind")
+    j = sub.add_parser("rejudge", help="re-grade a saved answers report after reference answers were corrected")
+    j.add_argument("report", help="path to an ...-answers.json report")
+    j.add_argument("--questions", default=str(DEFAULT_QUESTIONS), help="question file with the corrected references")
+    j.add_argument("--ids", help="comma-separated question IDs (default: those whose reference answer changed)")
+    j.add_argument("--label", help="report label (default: <original label>-rejudged)")
+    j.add_argument("--out-dir", default=str(DEFAULT_REPORTS))
+    j.set_defaults(func=cmd_rejudge)
+
+    c = sub.add_parser("compare",help="show the change between two reports of the same kind")
     c.add_argument("before")
     c.add_argument("after")
     c.set_defaults(func=cmd_compare)

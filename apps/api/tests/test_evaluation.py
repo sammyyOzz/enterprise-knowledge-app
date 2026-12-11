@@ -288,3 +288,17 @@ def test_harness_end_to_end_with_a_crude_keyword_retriever(capsys):
     # A trivial keyword matcher should already find most passages; this guards the dataset and metrics.
     assert overall["hit@10"] >= 0.8
     assert 0 < overall["mrr"] <= 1
+
+def test_stale_references_finds_only_graded_answers_whose_reference_changed():
+    from api.evaluation.dataset import Dataset
+    from api.evaluation.run import stale_references
+
+    def q(id_, ref, answerable=True):
+        return Question(id=id_, category="fact", question=id_, answerable=answerable, reference_answer=ref)
+
+    def rec(id_, ref, refused=False, answerable=True):
+        return {"id": id_, "reference_answer": ref, "refused": refused, "answerable": answerable}
+
+    dataset = Dataset("d", 2, [q("a", "new"), q("b", "same"), q("c", "new"), q("d", "", answerable=False)])
+    records = [rec("a", "old"), rec("b", "same"), rec("c", "old", refused=True), rec("d", "x", answerable=False), rec("gone", "old")]
+    assert stale_references(records, dataset) == ["a"]
