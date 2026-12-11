@@ -12,6 +12,7 @@ prompts) is measured instead of guessed.
 | `questions.json` | Tuning set: 48 gold questions. 36 answerable single-document lookups (a third are deliberately worded unlike the text), 5 needing two documents, 7 the documents cannot answer. |
 | `questions_heldout.json` | Held-out set: 40 questions written blind to the system (24 single-document, 8 multi-document, 8 unanswerable). Report on it; never tune on it. |
 | `retrieval_variants.py` | Compares retrieval variants (with and without the document name, plain and weighted hybrid) on either set. |
+| `csv_chunking_variants.py` | Compares how many CSV rows go into one chunk, in memory (no re-upload). |
 | `upload_demo_docs.py` | Uploads the pack through the real API and waits until it is indexed. |
 | `reports/` | Output of every evaluation run (JSON). Commit the baseline. |
 
@@ -29,32 +30,36 @@ the original way, without document names). There are two question sets:
 - **Baseline** (where the project started): vector search over section path + chunk text, a 0.3
   similarity cutoff, one retrieval pass.
 - **Current configuration:** vector search with the document name also embedded in each chunk, a
-  0.2 cutoff, and a follow-up retrieval hop.
+  0.2 cutoff, a follow-up retrieval hop, and CSV files chunked 5 rows at a time (was 20).
 
 | | Baseline | Current |
 |---|---|---|
 | Tuning: correct (41 answerable) | 0.90 (37/41) | **0.95** (39/41) |
-| Held-out: correct (32 answerable) | 0.91 (29/32) | **0.94** (30/32) |
+| Held-out: correct (32 answerable) | 0.91 (29/32) | **0.97** (31/32) |
 | Faithful (both sets) | 1.00 | 1.00 |
 | Unanswerable declined | 7/7, 8/8 | 7/7, 8/8 |
 | Wrongly refused | 1/41, 1/32 | 0, 0 |
-| Retrieval MRR (tuning / held-out) | 0.92 / 0.89 | 0.96 / 0.92 |
+| Retrieval MRR (tuning / held-out) | 0.92 / 0.89 | 0.98 / 0.91 |
 | Mean latency (tuning) | 1.4 s | 2.6 s |
-| Prompt tokens per question (tuning) | ~0.6k | ~1.5k |
+| Prompt tokens per question (tuning) | ~0.6k | ~1.4k |
 
 Reports: baseline answers ([tuning](reports/20261210-141103-tuning-baseline-answers.json),
 [held-out](reports/20261210-141043-heldout-baseline-answers.json)) and retrieval
 ([tuning](reports/20261210-140858-tuning-baseline-retrieval.json),
 [held-out](reports/20261210-140853-heldout-baseline-retrieval.json)); current answers
-([tuning](reports/20261210-133142-tuning-vector-020-followup-norule-answers.json),
-[held-out](reports/20261210-133109-heldout-vector-020-followup-norule-answers.json)) and retrieval
-([tuning](reports/20261210-140857-tuning-current-retrieval.json),
-[held-out](reports/20261210-140855-heldout-current-retrieval.json)).
+([tuning](reports/20261210-152408-tuning-csv5-oldprompt-answers.json),
+[held-out](reports/20261211-100040-heldout-csv5-rejudged-answers.json)) and retrieval
+([tuning](reports/20261210-151705-tuning-csv5-retrieval.json),
+[held-out](reports/20261210-151702-heldout-csv5-retrieval.json)). The held-out answers report is
+the saved run re-graded for h24 only, after its reference answer was corrected (held-out v2, see
+step 15 below); the baseline's h24 answer is correct under both versions.
 
-The current configuration gains 2 questions on the tuning set (q30, q34) and 1 on the held-out
-set (h14), and stops wrongly refusing. The held-out score is within one question of the tuning
-score, so the configuration was not simply fitted to its own test. The cost is about 1 s and
-twice the prompt tokens per question, mostly from the follow-up check. Latency was measured with
+The current configuration gains 2 questions on the tuning set (q30, q34) and 2 on the held-out
+set (h14, h31), and stops wrongly refusing. The held-out score is as good as the tuning score, so
+the configuration was not simply fitted to its own test. Held-out retrieval MRR is flat
+(0.92 → 0.91 with the CSV change); the answer gain there comes from the follow-up hop and
+smaller CSV chunks putting the right rows in front of the model. The cost is about 1 s and
+more than twice the prompt tokens per question, mostly from the follow-up check. Latency was measured with
 several eval runs in parallel; compare it between columns, not with production.
 
 ### What each choice is worth (clean workspace, both sets)
@@ -82,8 +87,28 @@ several eval runs in parallel; compare it between columns, not with production.
 | **Vector, cutoff 0.2, follow-up hop** | **0.95** | **0.94** | **kept**: fixes q34, neutral on held-out, +0.9 s ([t](reports/20261210-132425-tuning-vector-020-followup-answers.json), [h](reports/20261210-132719-heldout-vector-020-followup-answers.json)) |
 | Hybrid, cutoff 0.2, follow-up hop | 0.93 | 0.94 | ([t](reports/20261210-132431-tuning-hybrid-020-followup-answers.json), [h](reports/20261210-132719-heldout-hybrid-020-followup-answers.json)) |
 | Previous row (vector) plus a prompt rule to keep conditions and figures | 0.95 | 0.94 | **removed**: identical results without it |
+| **Vector, cutoff 0.2, follow-up hop, CSV 5 rows per chunk** | **0.95** | **0.97** | **kept**: fixes h31 ([t](reports/20261210-152408-tuning-csv5-oldprompt-answers.json), [h](reports/20261211-100040-heldout-csv5-rejudged-answers.json)) |
+| Previous row plus a fixed refusal sentence | 0.93 | 0.94 | **rejected**: h21 and q38 regress ([t](reports/20261210-152010-tuning-csv5-refusal-answers.json), [h](reports/20261210-151942-heldout-csv5-refusal-answers.json)) |
+| Same, with the sentence required only as a format, not as a rule | 0.95 | 0.94 | **rejected**: h21 still regresses ([t](reports/20261210-152833-tuning-csv5-refusal-format-answers.json), [h](reports/20261210-152807-heldout-csv5-refusal-format-answers.json)) |
 
 Every configuration declined all unanswerable questions, and faithfulness stayed at 0.97–1.00.
+Held-out scores in this table use the v1 reference for h24, except the kept CSV row; the
+correction changes no other row, because every other run named the department.
+
+**CSV rows per chunk** ([tuning](reports/20261210-151255-tuning-csv-chunking.json),
+[held-out](reports/20261210-151330-heldout-csv-chunking.json); reproduce with
+`csv_chunking_variants.py`). Chosen on the tuning set; the held-out set was only checked at the
+old and the chosen size:
+
+| Rows per chunk | Chunks | Tuning MRR | Tuning CSV MRR | Held-out MRR |
+|---|---|---|---|---|
+| 20 (old) | 61 | 0.96 | 0.85 | 0.92 |
+| 10 | 63 | 0.96 | 0.87 | |
+| **5** | **66** | **0.98** | **1.00** | **0.91** |
+| 3 | 69 | 0.98 | 1.00 | |
+| 1 | 86 | 0.98 | 1.00 | |
+
+5 is the largest size that reaches the best score, so it adds the fewest chunks.
 
 ### How we got here
 
@@ -107,6 +132,9 @@ no links; the right-hand column is what the clean re-measurement showed.
 | 11 | Write a held-out set, blind to the system | hybrid did worse than vector on it; the refusal check miscounted; the eval workspace held unrelated documents | Led to steps 12–13 |
 | 12 | Clean `Evaluation` workspace, judged refusals, re-measure everything | | The tables above |
 | 13 | `Evaluation (baseline)` workspace, re-embedded without document names (`reembed --no-document-name`) | | The baseline column above |
+| 14 | CSV chunks of 5 rows instead of 20 (sweep on tuning) | tuning CSV MRR 0.85 → 1.00 | **Held up**: fixes h31 on held-out; tuning answers unchanged |
+| 15 | Held-out v2: h24's reference no longer requires the department, which the question does not ask for | the step-14 answer ("Payroll Specialist in the Nairobi office") was marked wrong only for that | Re-graded from the saved report (`rejudge`, one judge call) instead of a new run. A fix to the test, as in step 8 |
+| 16 | Make every "not in the documents" answer start with a fixed sentence, so the app's refusal flag is exact | | **Rejected**: the model began a correct "No" (h21, Boxing Day in Nairobi) with the refusal sentence, and on tuning dropped half of q38. The flag only affects a UI label, which already behaves well |
 
 ### What we learned
 
@@ -129,8 +157,17 @@ no links; the right-hand column is what the clean re-measurement showed.
   source, so on the held-out set that check reported 7/8 for answers that were all correct
   refusals. The judge now decides whether an unanswerable question was declined; the app's flag
   is still reported as `flagged_by_app`.
-- **Fix the test when the test is wrong.** q23 asked what the *company* contributes to the pension,
-  but its reference answer also expected the employee's 8%. Dataset v3 trimmed it.
+- **Fix the test when the test is wrong, and say so.** q23 asked what the *company* contributes to
+  the pension, but its reference answer also expected the employee's 8%; tuning v3 trimmed it.
+  h24's reference expected a department the question never asked for; held-out v2 trimmed it.
+  Both changes are recorded in the question files, and re-grading a saved report (`rejudge`)
+  makes such a fix cost one judge call, not a new run.
+- **Chunk structured data by what a question needs.** A 20-row CSV chunk blends many people or
+  dates into one vector, so a question about one row scored it below prose. 5-row chunks put the
+  right rows first for every CSV question on tuning and fixed h31 on held-out, for 5 more chunks.
+- **Don't make the model's wording carry an app signal.** Requiring a fixed refusal sentence made
+  the model use it in front of correct "No" answers. A side channel the model must remember
+  costs accuracy; a judged metric (`correctly_refused`) measures refusals without that.
 - **Make runs repeatable before comparing small changes.** Without a fixed temperature, the same
   configuration moved by one or two questions between runs. At temperature 0, repeated runs gave
   identical verdicts.
@@ -142,7 +179,7 @@ no links; the right-hand column is what the clean re-measurement showed.
 ### Judge reliability
 
 The answers are graded by an LLM judge (gpt-4.1), so the judge is itself checked against RAGAS,
-judged by gpt-5-mini, a different model family. On the current configuration they agree on the faithful/unfaithful call for 41/41 tuning answers
+judged by gpt-5-mini, a different model family. On the configuration before the CSV change they agree on the faithful/unfaithful call for 41/41 tuning answers
 and 31/32 held-out answers ([tuning](reports/20261210-134858-tuning-ragas-ragas.json),
 [held-out](reports/20261210-134628-heldout-ragas-ragas.json)). The one disagreement, h20, is a
 RAGAS error: the answer derives "2% of salary" from "the company matches 50% of that additional
@@ -153,15 +190,20 @@ is listed in the RAGAS report for manual review.
 
 | Question | What goes wrong | Cause |
 |---|---|---|
-| h30 "Which team approves new software, and who is the manager of that team?" | Names the Security team but not Grace Wanjiru. | The office directory is stored as one large chunk, so a search for "Security Manager" scores it below the security policy. The follow-up hop does search for it. |
-| h31 "Does the year-end shutdown use up my annual leave…?" | Says the sources don't mention the shutdown. | Same: the shutdown rows sit inside one large holiday-calendar chunk. |
+| h30 "Which team approves new software, and who is the manager of that team?" | Names the Security team but not Grace Wanjiru. | The follow-up hop searches for "Security team manager", but the security policy outranks Grace Wanjiru's directory row even in 5-row chunks. Fixing it needs a tuning question of the same kind first, so the fix is not chosen on held-out. |
 | q15 "How many days a week can I work from home?" | Says "if you are a hybrid employee" instead of the 3-month eligibility rule. | Prompt changes aimed at it did not help; fixing one question with wording risks tuning to the test. |
 | q37 "I'm too ill to work. How many paid days…?" | Adds 2 wellbeing days to the 12 sick days. | Same as q15. |
 
 ### Next steps
 
-- **Chunk CSVs by row group, with the header repeated.** This targets h30 and h31, a whole class
-  of lookups rather than single questions.
+- **h30-type questions** (find a role in one document, then the person in another): add 2–3 such
+  questions to the tuning set, then try hybrid search for follow-up queries only, where exact
+  titles matter.
+- **Keep follow-up queries clean.** They can carry values from the first results: in the hybrid
+  run, q34's query was "Finance Director extension 4100", the Finance Helpdesk's number. The answer
+  was still right, but a wrong value in a query can pull in the wrong row. Tighten the follow-up
+  prompt and check on q34 alone.
+- **A judge from another model family** for the main grading, not just the RAGAS cross-check.
 - **Repeated runs.** Report the mean over 3 runs, with the spread, instead of single runs.
 - **Make the follow-up hop cheaper.** Let the answering call itself ask for a second search (tool
   use), so the extra call happens only when needed: 1 to 2 questions in 40–48 here.
@@ -201,6 +243,13 @@ export DATABASE_URL=postgresql+psycopg://knowledge_user:knowledge_pass@localhost
    too (`--questions apps/api/eval/questions_heldout.json`) before keeping a change:
    ```bash
    uv run --package api python -m api.evaluation.run compare eval/reports/<before>.json eval/reports/<after>.json
+   ```
+
+6. **If a reference answer was wrong**, fix it in the question file (bump `version`, note why in
+   `description`) and re-grade the saved report instead of running again. Only answers whose
+   reference changed are re-judged, one judge call each:
+   ```bash
+   uv run --package api python -m api.evaluation.run rejudge eval/reports/<answers>.json --questions <file>
    ```
 
 New retrieval strategies are added to the `RETRIEVERS` dict in `src/api/evaluation/run.py` and
