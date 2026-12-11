@@ -9,7 +9,7 @@ import pytest
 from api.llm import LLMError, LLMMessage, LLMProvider, LLMUnavailable, StreamChunk, Usage, Completion
 from api.llm.openai_provider import OpenAIProvider
 from api.rag import Final, Token, build_citations, run_rag, strip_citation_markers
-from api.rag.pipeline import parse_follow_up
+from api.rag.pipeline import parse_follow_up, strip_copied_values
 from api.rag.prompts import FOLLOW_UP_PROMPT, NO_SOURCES_MESSAGE, build_messages, format_source
 from api.retrieval.types import RetrievedChunk
 
@@ -292,3 +292,14 @@ def test_openai_error_mapping():
     with pytest.raises(LLMError, match="not configured") as info:
         provider(FakeCompletions(error=http_error(openai.AuthenticationError, 401))).complete(MESSAGES, max_tokens=10)
     assert "boom" not in str(info.value) and info.value.__cause__ is not None
+
+def test_follow_up_queries_drop_values_copied_from_sources():
+    question = "Who approves a $2,500 expense claim, and what is their extension?"
+    assert strip_copied_values("Finance Director extension 4100", question) == "Finance Director extension"
+    assert strip_copied_values("expense claims over $2,500 approver", question) == "expense claims over $2,500 approver"
+    assert strip_copied_values("Form EX-22 mileage claim rate", "What is the mileage rate?") == "Form EX-22 mileage claim rate"
+    assert strip_copied_values("2026 leave policy carry-over", "How much leave carries over in 2026?") == (
+        "2026 leave policy carry-over"
+    )
+    assert strip_copied_values("extension 3.5% 14:00 Q3 ISO-27001", "?") == "extension Q3 ISO-27001"
+    assert parse_follow_up("4100\nFinance Director extension 4100", question) == ["Finance Director extension"]

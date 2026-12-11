@@ -135,6 +135,7 @@ no links; the right-hand column is what the clean re-measurement showed.
 | 14 | CSV chunks of 5 rows instead of 20 (sweep on tuning) | tuning CSV MRR 0.85 → 1.00 | **Held up**: fixes h31 on held-out; tuning answers unchanged |
 | 15 | Held-out v2: h24's reference no longer requires the department, which the question does not ask for | the step-14 answer ("Payroll Specialist in the Nairobi office") was marked wrong only for that | Re-graded from the saved report (`rejudge`, one judge call) instead of a new run. A fix to the test, as in step 8 |
 | 16 | Make every "not in the documents" answer start with a fixed sentence, so the app's refusal flag is exact | | **Rejected**: the model began a correct "No" (h21, Boxing Day in Nairobi) with the refusal sentence, and on tuning dropped half of q38. The flag only affects a UI label, which already behaves well |
+| 17 | Strip numbers copied from the sources out of follow-up queries, unless the question contains them | in the hybrid run, q34 searched for "Finance Director extension 4100", the Finance Helpdesk's number | Done in code, not the prompt, so nothing else moves: replayed over all 25 follow-up queries in the saved reports, it changes only that one, and with 5-row CSV chunks the right row ranks first either way. A safeguard, not a score change |
 
 ### What we learned
 
@@ -199,10 +200,6 @@ is listed in the RAGAS report for manual review.
 - **h30-type questions** (find a role in one document, then the person in another): add 2–3 such
   questions to the tuning set, then try hybrid search for follow-up queries only, where exact
   titles matter.
-- **Keep follow-up queries clean.** They can carry values from the first results: in the hybrid
-  run, q34's query was "Finance Director extension 4100", the Finance Helpdesk's number. The answer
-  was still right, but a wrong value in a query can pull in the wrong row. Tighten the follow-up
-  prompt and check on q34 alone.
 - **A judge from another model family** for the main grading, not just the RAGAS cross-check.
 - **Repeated runs.** Report the mean over 3 runs, with the spread, instead of single runs.
 - **Make the follow-up hop cheaper.** Let the answering call itself ask for a second search (tool

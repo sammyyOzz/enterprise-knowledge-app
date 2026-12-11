@@ -28,6 +28,8 @@ FOLLOW_UP_MAX_TOKENS = 1000
 FOLLOW_UP_MAX_QUERIES = 2
 FOLLOW_UP_PER_QUERY = 2  # new chunks kept from each follow-up search
 _LIST_PREFIX = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s*")
+# A standalone value: 4100, $2,500, 3.5%, 14:00. Identifiers such as EX-22 are not matched.
+_VALUE = re.compile(r"(?<![\w-])[$\u00a3\u20ac]?\d[\d,.:]*%?(?![\w-])")
 
 
 @dataclass
@@ -61,11 +63,24 @@ def _standalone_query(question: str, history: list[tuple[str, str]], llm: LLMPro
         return question
 
 
-def parse_follow_up(text: str) -> list[str]:
+def strip_copied_values(query: str, question: str) -> str:
+    """
+    Remove numbers the follow-up model copied from the sources into a query. It is asked for the
+    name of what to look up ("Finance Director extension"), but sometimes adds a value it saw next
+    to a different entry ("Finance Director extension 4100", the Finance Helpdesk's number), which
+    can pull the search toward that entry. Values the user's question contains are kept.
+    """
+    asked = {m.group().rstrip(".,:") for m in _VALUE.finditer(question)}
+    kept = _VALUE.sub(lambda m: m.group() if m.group().rstrip(".,:") in asked else "", query)
+    return " ".join(kept.split())
+
+
+def parse_follow_up(text: str, question: str = "") -> list[str]:
     """The follow-up model's reply as search queries. "NONE" (or nothing usable) means no queries."""
     queries: list[str] = []
     for line in text.splitlines():
         query = _LIST_PREFIX.sub("", line).strip().strip('"\'').strip()
+        query = strip_copied_values(query, question)
         if not query or query.upper().rstrip(".") == "NONE" or len(query) > 200:
             continue
         if query not in queries:
@@ -91,7 +106,7 @@ def _follow_up(
         logger.warning("Follow-up check failed, answering from the first results: %s", exc)
         return [], [], Usage()
 
-    queries = parse_follow_up(reply.text)
+    queries = parse_follow_up(reply.text, question)
     seen = {s.chunk_id for s in sources}
     extra: list[RetrievedChunk] = []
     for query in queries:
