@@ -1,10 +1,12 @@
 "use client";
 
 import { Fragment, useRef, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { StatusBadge } from "@/components/StatusBadge";
 import { VersionPanel } from "@/components/knowledge/VersionPanel";
 import type { DocumentSummary } from "@/lib/api";
 import { relativeTime } from "@/lib/format";
+import { button } from "@/lib/ui";
 import { ACCEPTED_EXTENSIONS, type Notify, uploadFiles } from "@/lib/upload";
 
 interface Props {
@@ -14,23 +16,49 @@ interface Props {
   notify: Notify;
 }
 
+// Muted per-type colours, so a long list can be scanned by kind.
+const TYPE_STYLE: Record<string, string> = {
+  pdf: "bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300",
+  docx: "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300",
+  csv: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300",
+  md: "bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300",
+  txt: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
+};
+
+function FileType({ filename }: { filename: string }) {
+  const ext = filename.includes(".") ? filename.split(".").pop()!.toLowerCase() : "";
+  return (
+    <span
+      className={`hidden h-6 w-11 shrink-0 sm:inline-flex items-center justify-center rounded text-[10.5px] font-semibold tracking-wide uppercase ${
+        TYPE_STYLE[ext] ?? TYPE_STYLE.txt
+      }`}
+    >
+      {ext || "file"}
+    </span>
+  );
+}
+
+const TH = "px-4 py-2.5 text-[12px] font-medium tracking-wide text-faint uppercase";
+
 export function DocumentTable({ docs, workspaceId, onChanged, notify }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-left">
+    <div className="overflow-x-auto rounded-xl border border-rule">
+      <table className="w-full text-left sm:min-w-[44rem]">
         <caption className="sr-only">Documents in this workspace</caption>
-        <thead>
-          <tr className="border-b border-rule text-sm text-muted">
-            <th scope="col" className="py-2 pr-4 font-medium">Document</th>
-            <th scope="col" className="py-2 pr-4 font-medium">Version</th>
-            <th scope="col" className="py-2 pr-4 font-medium">Status</th>
-            <th scope="col" className="py-2 pr-4 font-medium">Updated</th>
-            <th scope="col" className="py-2 text-right font-medium">Actions</th>
+        <thead className="border-b border-rule bg-sunken">
+          <tr>
+            <th scope="col" className={TH}>Document</th>
+            <th scope="col" className={`${TH} whitespace-nowrap`}>Status</th>
+            <th scope="col" className={`${TH} hidden sm:table-cell`}>Version</th>
+            <th scope="col" className={`${TH} hidden sm:table-cell`}>Updated</th>
+            <th scope="col" className={`${TH} text-right`}>
+              <span className="sr-only">Actions</span>
+            </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-rule">
           {docs.map((doc) => (
             <DocumentRow
               key={doc.id}
@@ -76,33 +104,45 @@ function DocumentRow({ doc, open, onToggle, workspaceId, onChanged, notify }: Ro
 
   return (
     <Fragment>
-      <tr className="border-b border-rule align-top">
-        <th scope="row" className="max-w-[22rem] py-3 pr-4 font-medium">
-          <span className="block truncate" title={doc.filename}>
-            {doc.filename}
-          </span>
+      <tr className={`group ${open ? "bg-sunken" : "hover:bg-sunken/70"}`}>
+        <th scope="row" className="w-full max-w-0 px-4 py-3 font-normal">
+          <button
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={detailId}
+            className="flex w-full max-w-[36rem] min-w-0 items-center gap-3 text-left"
+          >
+            <FileType filename={doc.filename} />
+            <span className="truncate font-medium" title={doc.filename}>
+              {doc.filename}
+            </span>
+          </button>
         </th>
-        <td className="py-3 pr-4">v{doc.current_version}</td>
-        <td className="py-3 pr-4">
+        <td className="px-4 py-3">
           <StatusBadge status={doc.status} />
         </td>
-        <td className="py-3 pr-4 text-muted">{relativeTime(doc.updated_at)}</td>
-        <td className="py-3 text-right">
-          <div className="flex flex-wrap justify-end gap-x-4 gap-y-1">
+        <td className="hidden px-4 py-3 text-muted tabular-nums sm:table-cell">v{doc.current_version}</td>
+        <td className="hidden px-4 py-3 text-muted sm:table-cell">{relativeTime(doc.updated_at)}</td>
+        <td className="px-4 py-3">
+          <div className="flex justify-end gap-1.5">
             <button
               onClick={() => inputRef.current?.click()}
               disabled={uploading}
-              className="underline underline-offset-2 hover:text-accent disabled:opacity-50"
+              className={button.small}
+              aria-label={`Upload a new version of ${doc.filename}`}
             >
-              {uploading ? "Uploading" : "Upload new version"}
+              <Icon name="upload" className="size-3.5" />
+              <span className="hidden sm:inline">{uploading ? "Uploading" : "New version"}</span>
             </button>
             <button
               onClick={onToggle}
               aria-expanded={open}
               aria-controls={detailId}
-              className="underline underline-offset-2 hover:text-accent"
+              className={`${button.small} ${open ? "bg-sunken" : ""}`}
             >
-              {open ? "Hide history" : "History"}
+              <Icon name="history" className="size-3.5" />
+              <span className="hidden sm:inline">History</span>
+              <span className="sr-only sm:hidden">Version history</span>
             </button>
           </div>
           <input
@@ -120,14 +160,16 @@ function DocumentRow({ doc, open, onToggle, workspaceId, onChanged, notify }: Ro
         </td>
       </tr>
       {open && (
-        <tr id={detailId} className="border-b border-rule">
-          <td colSpan={5} className="bg-surface px-4 py-4">
-            <VersionPanel
-              documentId={doc.id}
-              refreshToken={`${doc.updated_at}:${doc.status}`}
-              onChanged={onChanged}
-              notify={notify}
-            />
+        <tr id={detailId} className="bg-sunken">
+          <td colSpan={5} className="px-3 pt-1 pb-4 sm:px-4">
+            <div className="rounded-lg border border-rule bg-surface px-4 py-3 sm:ml-14">
+              <VersionPanel
+                documentId={doc.id}
+                refreshToken={`${doc.updated_at}:${doc.status}`}
+                onChanged={onChanged}
+                notify={notify}
+              />
+            </div>
           </td>
         </tr>
       )}

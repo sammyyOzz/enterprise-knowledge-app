@@ -14,6 +14,7 @@ import {
 } from "@/lib/api";
 import { fileSize, relativeTime } from "@/lib/format";
 import type { Notify } from "@/lib/upload";
+import { button } from "@/lib/ui";
 
 const STAGE_LABEL: Record<IngestionStage, string> = {
   parsing: "Reading the file",
@@ -64,7 +65,7 @@ export function VersionPanel({ documentId, refreshToken, onChanged, notify }: Pr
 
   const versions = [...detail.versions].sort((a, b) => b.version_number - a.version_number);
   return (
-    <ul className="divide-y divide-rule">
+    <ul className="divide-y divide-rule" aria-label="Version history">
       {versions.map((version) => (
         <VersionRow key={version.id} version={version} onChanged={changed} notify={notify} />
       ))}
@@ -124,13 +125,13 @@ function VersionRow({
   const stage = live?.latest_job?.stage;
 
   return (
-    <li className="grid gap-x-6 gap-y-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[5rem_9rem_1fr]">
-      <span className="font-medium">Version {version.version_number}</span>
+    <li className="grid items-start gap-x-6 gap-y-1 py-2.5 first:pt-0.5 last:pb-0.5 sm:grid-cols-[6rem_8rem_1fr]">
+      <span className="font-medium tabular-nums">Version {version.version_number}</span>
       <span>
         <StatusBadge status={version.status} />
       </span>
       <div className="min-w-0">
-        <p className="text-muted">
+        <p className="text-[13.5px] text-muted">
           {fileSize(version.file_size)}, uploaded {relativeTime(version.created_at)}
         </p>
 
@@ -154,11 +155,11 @@ function VersionRow({
 
         {version.status === "failed" && (
           <div className="mt-2">
-            <p className="text-bad">{version.error_message ?? "Processing failed."}</p>
+            <p className="text-[13.5px] text-bad">{version.error_message ?? "Processing failed."}</p>
             <button
               onClick={() => void retry()}
               disabled={retrying}
-              className="mt-1 underline underline-offset-2 hover:text-accent disabled:opacity-50"
+              className={`${button.small} mt-2`}
             >
               {retrying ? "Retrying" : "Retry processing"}
             </button>

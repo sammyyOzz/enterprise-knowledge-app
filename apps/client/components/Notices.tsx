@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon } from "@/components/Icon";
+
 import { useCallback, useRef, useState } from "react";
 
 export type NoticeTone = "info" | "success" | "error";
@@ -42,15 +44,15 @@ export function Notices({ notices, onDismiss }: { notices: Notice[]; onDismiss: 
         <div
           key={notice.id}
           role={notice.tone === "error" ? "alert" : "status"}
-          className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-md border border-rule border-l-[3px] bg-surface px-3 py-2 shadow-sm ${RULE[notice.tone]}`}
+          className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-lg border border-rule border-l-[3px] bg-surface py-2.5 pr-2 pl-3.5 text-[13.5px] shadow-[0_4px_16px_rgb(0_0_0/0.08)] ${RULE[notice.tone]}`}
         >
           <p className="flex-1 break-words">{notice.text}</p>
           <button
             onClick={() => onDismiss(notice.id)}
             aria-label="Dismiss message"
-            className="rounded px-1 text-muted hover:text-ink"
+            className="-my-0.5 grid size-6 place-items-center rounded text-muted hover:bg-sunken hover:text-ink"
           >
-            Close
+            <Icon name="close" className="size-3.5" />
           </button>
         </div>
       ))}
