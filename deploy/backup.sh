@@ -8,7 +8,10 @@ set -a; . ./.env; set +a
 
 mkdir -p backups
 stamp=$(date +%F-%H%M)
-compose() { docker compose -f docker-compose.prod.yml "$@"; }
+# Compose files: COMPOSE_FILE from .env if set (e.g. to add docker-compose.shared-proxy.yml).
+export COMPOSE_FILE="$(sed -n 's/^COMPOSE_FILE=//p' .env | tail -1)"
+COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.prod.yml}"
+compose() { docker compose "$@"; }
 
 compose exec -T db pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB" > "backups/db-$stamp.dump"
 compose exec -T minio tar -C /data -czf - . > "backups/files-$stamp.tar.gz"

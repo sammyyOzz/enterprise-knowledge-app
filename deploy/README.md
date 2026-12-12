@@ -9,7 +9,8 @@ wrong.
 | File | Purpose |
 |---|---|
 | `docker-compose.prod.yml` | The production stack: no published ports except 80/443, no reload, secure cookies |
-| `deploy/Caddyfile` | HTTPS and routing |
+| `docker-compose.shared-proxy.yml` | Add-on for a server where another proxy already owns 80/443 |
+| `deploy/Caddyfile` | Routing (`/api` to the API), and HTTPS when it faces the internet |
 | `deploy/env.production.example` | Template for the server's `.env` |
 | `deploy/deploy.sh` | Build, migrate, restart (`--pull` to update from git first) |
 | `deploy/backup.sh` | Daily database and file backups |
@@ -71,10 +72,43 @@ The first build takes several minutes. Then create your account:
 docker compose -f docker-compose.prod.yml exec api python -m api.scripts.seed
 ```
 
+(With `COMPOSE_FILE` set in `.env`, as in the next section, leave out `-f docker-compose.prod.yml`
+in this and the other commands.)
+
 This signs you in as `admin@example.com` with `SEED_ADMIN_PASSWORD` from `.env`. Open
 `https://APP_DOMAIN`. The API docs are at `https://APP_DOMAIN/api/docs`.
 
 For a minute after each start, the API may return 502 while its workers load.
+
+## Sharing the server with other apps
+
+Only one program can listen on ports 80 and 443. If the server hosts other sites, run one front
+proxy that owns those ports and handles HTTPS for every domain. Each app then keeps its own
+internal proxy, which publishes no ports, on a shared Docker network called `web`:
+
+```
+internet ─► front Caddy (80/443, all certificates)
+              ├─► knowledge-proxy:80 ─► client / api      (this app)
+              └─► other-app-proxy:80 ─► ...               (another app)
+```
+
+Only the proxies join `web`, so apps can't reach each other's databases or services. For this
+app:
+
+1. Create the network once: `docker network create web`.
+2. In `.env`, uncomment
+   `COMPOSE_FILE=docker-compose.prod.yml:docker-compose.shared-proxy.yml`.
+   `deploy.sh` and `backup.sh` read it.
+3. In the front proxy's Caddyfile:
+
+   ```
+   knowledge.samueloziegbe.com {
+   	reverse_proxy knowledge-proxy:80
+   }
+   ```
+
+The internal Caddy trusts `X-Forwarded-For` only from Docker-internal addresses, so the API still
+sees each visitor's IP.
 
 ## Updating
 

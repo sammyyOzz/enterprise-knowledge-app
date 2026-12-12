@@ -1,7 +1,19 @@
-# Caddy gets and renews the HTTPS certificate for APP_DOMAIN by itself, as soon as the domain's
-# DNS record points at this server and ports 80 and 443 are open.
+# Routing for the app: /api/... to FastAPI, everything else to the Next.js client.
+#
+# SITE_ADDRESS is APP_DOMAIN when this Caddy faces the internet (docker-compose.prod.yml): it
+# then gets and renews the HTTPS certificate itself, once the domain's DNS record points at this
+# server and ports 80 and 443 are open. Behind another proxy (docker-compose.shared-proxy.yml)
+# it is ":80", plain HTTP inside Docker, and the other proxy handles HTTPS.
 
-{$APP_DOMAIN} {
+{
+	servers {
+		# Keep the X-Forwarded-For set by a proxy in front of us (only Docker-internal
+		# addresses are trusted), so the API sees the visitor's IP, not the proxy's.
+		trusted_proxies static private_ranges
+	}
+}
+
+{$SITE_ADDRESS} {
 	# The API, with the /api prefix removed. Not compressed: compression would hold back the
 	# chat answers, which are streamed as server-sent events.
 	handle_path /api/* {

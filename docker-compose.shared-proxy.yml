@@ -1,0 +1,27 @@
+# For a server where another reverse proxy (e.g. another app's Caddy) already owns ports 80/443.
+# Select it in .env:
+#   COMPOSE_FILE=docker-compose.prod.yml:docker-compose.shared-proxy.yml
+#
+# This app's Caddy then publishes no ports and serves plain HTTP on the shared Docker network
+# "web", reachable there as knowledge-proxy:80. The front proxy joins "web" too and forwards
+# the domain to it, e.g. in its Caddyfile:
+#   knowledge.example.com {
+#       reverse_proxy knowledge-proxy:80
+#   }
+# Only this Caddy joins "web", so other apps on that network can't reach the API, database,
+# Redis or object storage directly. Create the network once: docker network create web
+
+services:
+  caddy:
+    ports: !reset []
+    environment:
+      SITE_ADDRESS: ":80"
+    networks:
+      default:
+      web:
+        aliases: [knowledge-proxy]
+
+networks:
+  web:
+    external: true
+    name: ${PROXY_NETWORK:-web}
