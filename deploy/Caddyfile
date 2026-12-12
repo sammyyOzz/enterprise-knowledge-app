@@ -1,0 +1,25 @@
+# Caddy gets and renews the HTTPS certificate for APP_DOMAIN by itself, as soon as the domain's
+# DNS record points at this server and ports 80 and 443 are open.
+
+{$APP_DOMAIN} {
+	# The API, with the /api prefix removed. Not compressed: compression would hold back the
+	# chat answers, which are streamed as server-sent events.
+	handle_path /api/* {
+		request_body {
+			max_size 30MB # uploads are capped at 25 MB by the API
+		}
+		reverse_proxy api:8000
+	}
+
+	handle {
+		encode zstd gzip
+		reverse_proxy client:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
