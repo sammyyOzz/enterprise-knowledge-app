@@ -302,3 +302,15 @@ def test_stale_references_finds_only_graded_answers_whose_reference_changed():
     dataset = Dataset("d", 2, [q("a", "new"), q("b", "same"), q("c", "new"), q("d", "", answerable=False)])
     records = [rec("a", "old"), rec("b", "same"), rec("c", "old", refused=True), rec("d", "x", answerable=False), rec("gone", "old")]
     assert stale_references(records, dataset) == ["a"]
+
+
+def test_cited_contexts_recovers_the_sources_the_answer_cited():
+    from api.evaluation.run import cited_contexts
+
+    record = {
+        "contexts": ["File: a.md | Section: Intro\nx", "File: b.pdf | Page: 2\ny", "File: c.csv\nrow 1", "File: c.csv\nrow 6"],
+        "citations": [{"document": "b.pdf", "page": 2, "heading": None}, {"document": "c.csv", "page": None, "heading": None}],
+    }
+    assert [i for i, _ in cited_contexts(record)] == [2, 3, 4]
+    record["citations"] = []
+    assert [i for i, _ in cited_contexts(record)] == [1, 2, 3, 4]

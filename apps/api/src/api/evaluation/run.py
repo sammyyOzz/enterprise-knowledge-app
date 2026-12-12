@@ -167,6 +167,25 @@ def _print_retrieval(report: dict, scores) -> None:
 # --------------------------------------------------------------------------- #
 # answers (end to end + LLM judge)
 # --------------------------------------------------------------------------- #
+GEMINI_PREFIX = "gemini:"
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+
+def _gemini_judge(model: str, temperature: float | None):
+    """
+    A judge from another model family, so the answering model (OpenAI) is not graded only by its
+    own family. Uses Gemini's OpenAI-compatible endpoint and GOOGLE_API_KEY. Thinking is turned
+    off, matching gpt-4.1, which does not reason either, and keeping the calls cheap.
+    """
+    import openai
+
+    from api.core.config import app_config
+    from api.llm.openai_provider import OpenAIProvider
+
+    client = openai.OpenAI(api_key=app_config.GOOGLE_API_KEY, base_url=GEMINI_BASE_URL)
+    return OpenAIProvider(client, model=model, reasoning_effort="none", temperature=temperature)
+
+
 def _parse_temperature(value: str) -> float | None:
     if value.strip().lower() in ("off", "none", "default"):
         return None
@@ -185,6 +204,8 @@ def _eval_llm(model: str | None, temperature: float | None, *, model_flag: str =
     from api.llm.factory import get_llm
     from api.llm.openai_provider import OpenAIProvider
 
+    if model and model.startswith(GEMINI_PREFIX):
+        return _gemini_judge(model.removeprefix(GEMINI_PREFIX), temperature)
     llm = get_llm()
     if not isinstance(llm, OpenAIProvider):
         if model and model_flag == "--judge-model":
@@ -485,9 +506,51 @@ def stale_references(records: list[dict], dataset: Dataset) -> list[str]:
     ]
 
 
+def cited_contexts(record: dict) -> list[tuple[int, str]]:
+    """
+    The sources the answer cited, numbered as the model saw them: what the judge was given during
+    the run. Reports store citations by file, page and section rather than by number, so they are
+    matched back to the stored contexts. Several chunks of one CSV share a header, so all of them
+    are included then. Falls back to every context, as the run does when nothing was cited.
+    """
+    contexts = list(enumerate(record["contexts"], start=1))
+    headers = set()
+    for c in record["citations"]:
+        parts = [f"File: {c['document']}"]
+        if c.get("page"):
+            parts.append(f"Page: {c['page']}")
+        if c.get("heading"):
+            parts.append(f"Section: {c['heading']}")
+        headers.add(" | ".join(parts))
+    cited = [(i, text) for i, text in contexts if text.split("\n", 1)[0] in headers]
+    return cited or contexts
+
+
+def _complete_with_retry(llm, messages, *, max_tokens: int, waits=(10, 20, 40, 60)):
+    """A judge call that waits and retries when the provider is busy (rate limits on free tiers)."""
+    from api.llm.base import LLMUnavailable
+
+    for wait in (*waits, None):
+        try:
+            return llm.complete(messages, max_tokens=max_tokens)
+        except LLMUnavailable:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
+def _verdict_keys(judgement: dict | None) -> dict:
+    return {k: judgement[k] for k in ("correct", "faithful", "declined") if judgement and k in judgement}
+
+
 def cmd_rejudge(args) -> int:
-    """Correcting a reference answer should not force a full re-run: the pipeline's answers did not change,
-    only the grading. This re-grades just the affected questions from the saved report (one judge call each)."""
+    """
+    Re-grade a saved answers report without re-running the pipeline: the answers are unchanged,
+    only the grading is. Two uses:
+      - a reference answer was corrected: only those questions are re-graded (the default);
+      - --all with another --judge-model: every answer is re-graded and agreement with the
+        original judge is reported, to check the judge itself.
+    """
     from api.core.config import app_config
 
     source = Path(args.report)
@@ -496,38 +559,72 @@ def cmd_rejudge(args) -> int:
         raise SystemExit("rejudge needs an ...-answers.json report")
     dataset = load_dataset(args.questions)
     records = report["questions"]
-    ids = args.ids.split(",") if args.ids else stale_references(records, dataset)
+    if args.all:
+        ids = [r["id"] for r in records if (r["answerable"] and not r["refused"]) or (not r["answerable"] and r["contexts"])]
+    else:
+        ids = args.ids.split(",") if args.ids else stale_references(records, dataset)
     if not ids:
         print("No reference answers changed since this run; nothing to re-grade.")
         return 0
 
     by_id = {q.id: q for q in dataset.questions}
-    judge_model = report["meta"].get("judge_model") or app_config.LLM_MODEL
+    original_judge = report["meta"].get("judge_model") or app_config.LLM_MODEL
+    judge_model = args.judge_model or original_judge
     judge = _eval_llm(judge_model, report["meta"].get("temperature", 0.0))
-    for record in records:
-        if record["id"] not in ids:
-            continue
+    usage = {"prompt": 0, "completion": 0}
+    changes: list[dict] = []
+    for number, record in enumerate(r for r in records if r["id"] in ids):
         question = by_id[record["id"]]
         record["reference_answer"] = question.reference_answer
-        # The report keeps every source as the model saw it, not which ones were cited, so the judge sees all of them.
-        sources = list(enumerate(record["contexts"], start=1))
-        reply = judge.complete(
-            build_judge_messages(question.question, question.reference_answer, record["answer"], sources),
-            max_tokens=1000,
-        )
-        verdict = parse_judgement(reply.text)
-        before = record["judgement"]
-        record["judgement"] = {"correct": verdict.correct, "faithful": verdict.faithful, "reason": verdict.reason}
-        print(f"{record['id']}: correct {before and before.get('correct')} -> {verdict.correct} ({verdict.reason})")
+        before = _verdict_keys(record["judgement"])
+        try:
+            if question.answerable:
+                messages = build_judge_messages(question.question, question.reference_answer, record["answer"],
+                                                cited_contexts(record))
+                reply = _complete_with_retry(judge, messages, max_tokens=1000)
+                verdict = parse_judgement(reply.text)
+                record["judgement"] = {"correct": verdict.correct, "faithful": verdict.faithful, "reason": verdict.reason}
+            else:
+                sources = list(enumerate(record["contexts"], start=1))
+                reply = _complete_with_retry(
+                    judge, build_decline_messages(question.question, record["answer"], sources), max_tokens=1000
+                )
+                verdict = parse_decline(reply.text)
+                record["judgement"] = {"declined": verdict.declined, "faithful": verdict.faithful, "reason": verdict.reason}
+            record.pop("judge_error", None)
+            usage["prompt"] += reply.usage.prompt_tokens
+            usage["completion"] += reply.usage.completion_tokens
+        except (JudgeParseError, Exception) as exc:  # noqa: BLE001  keep going; reported unjudged
+            record["judgement"] = None
+            record["judge_error"] = str(exc)[:200]
+        after = _verdict_keys(record["judgement"])
+        for key in before:
+            if key in after and before[key] != after[key]:
+                changes.append({"id": record["id"], "verdict": key, "before": before[key], "after": after[key],
+                                "reason": record["judgement"]["reason"]})
+        print(f"\r{number + 1}/{len(ids)} re-graded", end="", flush=True)
+    print()
 
+    compared = {key: sum(1 for r in records if r["id"] in ids and key in _verdict_keys(r["judgement"]))
+                for key in ("correct", "faithful", "declined")}
+    unjudged = [r["id"] for r in records if r["id"] in ids and r.get("judge_error")]
+    agreement = {key: f"{n - sum(1 for c in changes if c['verdict'] == key)}/{n}" for key, n in compared.items() if n}
     report["meta"] = {
         **report["meta"], "label": args.label or f"{report['meta']['label']}-rejudged",
-        "dataset": f"{dataset.name} v{dataset.version}",
-        "rejudged": {"from": source.name, "ids": ids, "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+        "dataset": f"{dataset.name} v{dataset.version}", "judge_model": judge_model,
+        "rejudged": {"from": source.name, "ids": ids, "original_judge": original_judge,
+                     "judge_tokens": usage, "agreement": agreement, "changes": changes, "unjudged": unjudged,
+                     "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")},
     }
     report["summary"] = aggregate_answers(records)
     path = _write_report(report, Path(args.out_dir), report["meta"]["label"], "answers")
     _print_answers(report)
+    print(f"\nJudge {judge_model} vs {original_judge}: agreement {agreement}; "
+          f"judge tokens {usage['prompt']:,} prompt, {usage['completion']:,} completion")
+    if unjudged:
+        print(f"WARNING: {len(unjudged)} answers could not be re-graded: {', '.join(unjudged)}")
+    for c in changes:
+        print(f"  {c['id']} {c['verdict']}: {c['before']} -> {c['after']}  ({c['reason']})")
     print(f"\nReport written to {path}")
     return 0
 
@@ -554,7 +651,7 @@ def main() -> int:
     a.add_argument("--limit", type=int, help="only the first N questions")
     a.add_argument("--top-k", type=int, help="chunks passed to the model (default: RETRIEVAL_TOP_K)")
     a.add_argument("--min-score", type=float, help="refusal cutoff (default: RETRIEVAL_MIN_SCORE)")
-    a.add_argument("--judge-model", help="use a different model as judge (OpenAI provider only)")
+    a.add_argument("--judge-model", help="use a different model as judge (an OpenAI model, or 'gemini:<model>')")
     a.add_argument("--follow-up", action=argparse.BooleanOptionalAction, default=None,
                    help="second retrieval hop for facts the first results point to (default: RETRIEVAL_FOLLOW_UP)")
     a.add_argument("--follow-up-model", help="model for the follow-up check ('' = LLM_MODEL; default: LLM_FOLLOW_UP_MODEL)")
@@ -573,10 +670,13 @@ def main() -> int:
     g.add_argument("--concurrency", type=int, default=4, help="parallel judge calls")
     g.set_defaults(func=cmd_ragas)
 
-    j = sub.add_parser("rejudge", help="re-grade a saved answers report after reference answers were corrected")
+    j = sub.add_parser("rejudge", help="re-grade a saved answers report (corrected references, or another judge with --all)")
     j.add_argument("report", help="path to an ...-answers.json report")
     j.add_argument("--questions", default=str(DEFAULT_QUESTIONS), help="question file with the corrected references")
     j.add_argument("--ids", help="comma-separated question IDs (default: those whose reference answer changed)")
+    j.add_argument("--all", action="store_true", help="re-grade every judged answer and report agreement with the original judge")
+    j.add_argument("--judge-model", help="judge for the re-grading (default: the report's judge); "
+                                         "'gemini:<model>' uses Gemini via GOOGLE_API_KEY")
     j.add_argument("--label", help="report label (default: <original label>-rejudged)")
     j.add_argument("--out-dir", default=str(DEFAULT_REPORTS))
     j.set_defaults(func=cmd_rejudge)

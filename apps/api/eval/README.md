@@ -136,6 +136,7 @@ no links; the right-hand column is what the clean re-measurement showed.
 | 15 | Held-out v2: h24's reference no longer requires the department, which the question does not ask for | the step-14 answer ("Payroll Specialist in the Nairobi office") was marked wrong only for that | Re-graded from the saved report (`rejudge`, one judge call) instead of a new run. A fix to the test, as in step 8 |
 | 16 | Make every "not in the documents" answer start with a fixed sentence, so the app's refusal flag is exact | | **Rejected**: the model began a correct "No" (h21, Boxing Day in Nairobi) with the refusal sentence, and on tuning dropped half of q38. The flag only affects a UI label, which already behaves well |
 | 17 | Strip numbers copied from the sources out of follow-up queries, unless the question contains them | in the hybrid run, q34 searched for "Finance Director extension 4100", the Finance Helpdesk's number | Done in code, not the prompt, so nothing else moves: replayed over all 25 follow-up queries in the saved reports, it changes only that one, and with 5-row CSV chunks the right row ranks first either way. A safeguard, not a score change |
+| 18 | Re-grade the current answers with a judge from another family (gemini-2.5-flash) | | Agrees on 71/73 correctness, all faithfulness and all refusal verdicts. The two disagreements (q15, q37) are gpt-4.1 being stricter, so no sign of self-preference. See Judge reliability |
 
 ### What we learned
 
@@ -179,8 +180,29 @@ no links; the right-hand column is what the clean re-measurement showed.
 
 ### Judge reliability
 
-The answers are graded by an LLM judge (gpt-4.1), so the judge is itself checked against RAGAS,
-judged by gpt-5-mini, a different model family. On the configuration before the CSV change they agree on the faithful/unfaithful call for 41/41 tuning answers
+The answers are graded by an LLM judge (gpt-4.1), the same model family as the answering model,
+so the judge is itself checked twice.
+
+**A judge from another family.** The current configuration's answers were re-graded by
+gemini-2.5-flash (thinking off, temperature 0), from the saved reports
+([tuning](reports/20261212-004904-tuning-gemini-judge-answers.json),
+[held-out](reports/20261212-005130-heldout-gemini-judge-answers.json); about $0.02):
+
+| | Tuning | Held-out |
+|---|---|---|
+| Correct / incorrect, same verdict | 39/41 | 32/32 |
+| Faithful / unfaithful, same verdict | 48/48 | 40/40 |
+| Unanswerable declined, same verdict | 7/7 | 8/8 |
+
+The two disagreements are q15 and q37, the two known tuning failures, and in both gpt-4.1 is
+the stricter judge: Gemini accepts q15 without the 3-month eligibility rule the reference
+requires, and accepts q37's 14-day total (sick plus wellbeing days), which is arguably
+defensible. So the gpt-4.1 judge does not favour answers from its own family here, and the
+headline scores are the conservative reading. The h30 failure is confirmed by both judges.
+
+**RAGAS**, judged by gpt-5-mini (another OpenAI model, so a different method rather than a
+different family). On the configuration before the CSV change it agrees with our judge on the
+faithful/unfaithful call for 41/41 tuning answers
 and 31/32 held-out answers ([tuning](reports/20261210-134858-tuning-ragas-ragas.json),
 [held-out](reports/20261210-134628-heldout-ragas-ragas.json)). The one disagreement, h20, is a
 RAGAS error: the answer derives "2% of salary" from "the company matches 50% of that additional
@@ -200,7 +222,6 @@ is listed in the RAGAS report for manual review.
 - **h30-type questions** (find a role in one document, then the person in another): add 2–3 such
   questions to the tuning set, then try hybrid search for follow-up queries only, where exact
   titles matter.
-- **A judge from another model family** for the main grading, not just the RAGAS cross-check.
 - **Repeated runs.** Report the mean over 3 runs, with the spread, instead of single runs.
 - **Make the follow-up hop cheaper.** Let the answering call itself ask for a second search (tool
   use), so the extra call happens only when needed: 1 to 2 questions in 40–48 here.
@@ -249,6 +270,12 @@ export DATABASE_URL=postgresql+psycopg://knowledge_user:knowledge_pass@localhost
    uv run --package api python -m api.evaluation.run rejudge eval/reports/<answers>.json --questions <file>
    ```
 
+7. **Check the judge** by re-grading every answer in a saved report with a model from another
+   family and reading the disagreements it lists (needs `GOOGLE_API_KEY`; retries when rate-limited):
+   ```bash
+   uv run --package api python -m api.evaluation.run rejudge eval/reports/<answers>.json --questions <file> --all --judge-model gemini:gemini-2.5-flash
+   ```
+
 New retrieval strategies are added to the `RETRIEVERS` dict in `src/api/evaluation/run.py` and
 selected with `--mode`, so each is scored on the same questions.
 
@@ -267,9 +294,11 @@ selected with `--mode`, so each is scored on the same questions.
 - The corpus is small (about 60 chunks), so it is an easy test. It catches regressions and
   separates methods on hit@1/MRR, but absolute numbers will look better than on a real
   document set. Add distractor documents, or your own non-confidential ones, to make it harder.
-- The LLM judge is imperfect and favours its own model family. Read the "To review" list the
-  command prints rather than trusting the percentages alone, and use `--judge-model` to grade
-  with a different model than the one answering.
+- The LLM judge is imperfect, and judges can favour their own model family. Read the "To review"
+  list the command prints rather than trusting the percentages alone, and cross-check with a
+  judge from another family (`rejudge --all --judge-model gemini:<model>`, see
+  [Judge reliability](#judge-reliability)). Judges also differ in strictness: on omitted
+  conditions, gpt-4.1 is stricter than gemini-2.5-flash.
 - With 41 answerable questions, one question is 2.4 points. `answers` runs the answering model and
   the judge at temperature 0 (`--temperature`, `off` for reasoning models that reject it), which
   made repeated runs give identical verdicts. Without it, the same setup moved by a question or
