@@ -1,0 +1,155 @@
+# Production stack for a single VPS. Run it with:
+#   docker compose -f docker-compose.prod.yml up -d --build
+# (deploy/deploy.sh does this, plus migrations; see deploy/README.md).
+#
+# Differences from docker-compose.yml (development):
+# - Caddy is the only service published on the host (80/443) and gets HTTPS certificates itself.
+#   The app is served at https://$APP_DOMAIN and the API at https://$APP_DOMAIN/api.
+#   Nothing else publishes a port: Docker's published ports bypass ufw, so a published
+#   Postgres, Redis or MinIO port would be reachable from the internet.
+# - No source-code mounts, no --reload and no watchmedo: the code is the code in the image.
+# - Secure cookies and a CORS/Origin allow-list limited to the public origin.
+
+x-backend-env: &backend-env
+  DATABASE_URL: ${DATABASE_URL}
+  REDIS_URL: ${REDIS_URL}
+  S3_ENDPOINT_URL: ${S3_ENDPOINT_URL}
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+  S3_SECRET_KEY: ${S3_SECRET_KEY}
+  S3_BUCKET: ${S3_BUCKET}
+  RENDERER_URL: http://renderer:3001
+  COOKIE_SECURE: "true"
+  CORS_ORIGINS: https://${APP_DOMAIN:?set APP_DOMAIN in .env}
+  # Closed unless .env turns it on: every account can spend OpenAI credit.
+  ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: apps/api/Dockerfile
+  env_file:
+    - .env
+  environment:
+    <<: *backend-env
+  networks: [default, renderer]
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    minio:
+      condition: service_started
+  restart: unless-stopped
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp  # HTTP/3
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # certificates: keep this volume, or Let's Encrypt rate limits may bite
+      - caddy_config:/config
+    depends_on:
+      - client
+      - api
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./apps/client
+      args:
+        # Inlined into the browser bundle at build time.
+        NEXT_PUBLIC_API_URL: https://${APP_DOMAIN}/api
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    # --root-path: Caddy strips the /api prefix, and this tells FastAPI so (e.g. for /api/docs).
+    # --proxy-headers: take the client IP from Caddy's X-Forwarded-For, so per-IP login and
+    # signup rate limits see real visitors. Port 8000 is only reachable from inside Docker.
+    command: >
+      uvicorn api.app:app --host 0.0.0.0 --port 8000 --workers 2
+      --root-path /api --proxy-headers --forwarded-allow-ips=*
+
+  worker:
+    <<: *backend
+    command: celery -A api.tasks.celery.celery_app worker --loglevel=info --concurrency=2
+    environment:
+      <<: *backend-env
+      TIKTOKEN_CACHE_DIR: /tmp/tiktoken-cache
+
+  beat:
+    <<: *backend
+    command: celery -A api.tasks.celery.celery_app beat --loglevel=info --schedule=/tmp/celerybeat-schedule
+    networks: [default]
+
+  # Headless Chrome for JavaScript-built pages, on its own network with no route to the
+  # database, Redis or object storage. See docker-compose.yml for why the sandbox is off.
+  renderer:
+    build:
+      context: ./apps/renderer
+    environment:
+      ALLOW_PRIVATE_NETWORKS: "false"
+      CHROME_NO_SANDBOX: "1"
+    networks: [renderer]
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/pptruser/.config
+      - /home/pptruser/.local
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    shm_size: 512m
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  minio:
+    image: pgsty/silo:latest
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+    volumes:
+      - miniodata:/data
+    restart: unless-stopped
+
+networks:
+  renderer:
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  caddy_data:
+  caddy_config:

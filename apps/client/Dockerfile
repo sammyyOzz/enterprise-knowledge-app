@@ -11,6 +11,10 @@ WORKDIR /app
 RUN corepack enable
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
+# NEXT_PUBLIC_* values are inlined into the browser bundle at build time, so the API's public
+# URL must be known here; setting it when the container starts has no effect on the browser.
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN yarn build
 
 FROM node:22-alpine AS runner

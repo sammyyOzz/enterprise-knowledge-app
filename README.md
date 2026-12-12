@@ -112,6 +112,8 @@ Sheets and Slides shared as "anyone with the link" can be added.
 The app itself only calls OpenAI (plus the sites and services you connect). The settings also expect `GROQ_API_KEY` and `GOOGLE_API_KEY`
 to be set; `GOOGLE_API_KEY` is used only by the Gemini judge in the evaluation.
 
+To run it on a server with HTTPS, see [deploy/README.md](deploy/README.md).
+
 ## Tests and evaluation
 
 ```bash
