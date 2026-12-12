@@ -1,0 +1,778 @@
+{
+  "kind": "web-extraction",
+  "label": "handbook",
+  "created_at": "2026-12-12T08:48:13.709948+00:00",
+  "snapshot": {
+    "start": "https://handbook.gitlab.com/handbook/finance/",
+    "fetched_at": "2026-12-12T08:30:57.721971+00:00",
+    "pages": 40,
+    "urls": [
+      "https://handbook.gitlab.com/handbook/finance/",
+      "https://handbook.gitlab.com/handbook/finance/travel/",
+      "https://handbook.gitlab.com/handbook/finance/travel/sponsored/",
+      "https://handbook.gitlab.com/handbook/finance/accounting/",
+      "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/",
+      "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/billing-ops/",
+      "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/billing-ops-gpo/",
+      "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/teck-stack-guide-netsuite/",
+      "https://handbook.gitlab.com/handbook/finance/accounts-payable/",
+      "https://handbook.gitlab.com/handbook/finance/accounts-payable/tech-stack-guide-coupa/",
+      "https://handbook.gitlab.com/handbook/finance/accounts-payable/tech-stack-guide-liquid/",
+      "https://handbook.gitlab.com/handbook/finance/accounts-payable/corp-credit-cards/",
+      "https://handbook.gitlab.com/handbook/finance/accounts-payable/coupa-virtual-card-guide-for-accounts-payable/",
+      "https://handbook.gitlab.com/handbook/finance/authorization-matrix/",
+      "https://handbook.gitlab.com/handbook/finance/committee-composition/",
+      "https://handbook.gitlab.com/handbook/finance/growth-and-development/",
+      "https://handbook.gitlab.com/handbook/finance/growth-and-development/cfo-shadow-program/",
+      "https://handbook.gitlab.com/handbook/finance/growth-and-development/career-growth/",
+      "https://handbook.gitlab.com/handbook/finance/growth-and-development/learning-development/",
+      "https://handbook.gitlab.com/handbook/finance/growth-and-development/mentorship/",
+      "https://handbook.gitlab.com/handbook/finance/growth-and-development/finbt-mentorship/",
+      "https://handbook.gitlab.com/handbook/finance/finance-team-performance-indicators/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/adaptive-insights/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/corporate-finance/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/fpa-definitions/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/fpa-metrics/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/fpa-processes/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/team-structure/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/ga-finance/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/gtm-analytics-hub/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/headcount-metrics-and-processes/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/r-and-d-finance/",
+      "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/r-and-d-finance/hosting-main/",
+      "https://handbook.gitlab.com/handbook/finance/readmes/",
+      "https://handbook.gitlab.com/handbook/finance/readmes/danielle-ritter/",
+      "https://handbook.gitlab.com/handbook/finance/readmes/james-gladen/",
+      "https://handbook.gitlab.com/handbook/finance/readmes/jessica-ross/",
+      "https://handbook.gitlab.com/handbook/finance/readmes/julie-malloy/",
+      "https://handbook.gitlab.com/handbook/finance/readmes/yao-chew/"
+    ]
+  },
+  "questions_file": "questions_web.json",
+  "embedding_model": "text-embedding-3-small",
+  "k": 6,
+  "min_score": 0.2,
+  "results": {
+    "raw": {
+      "chunks": 130,
+      "chunk_tokens": 61989,
+      "embedding_tokens": 63279,
+      "answer_kept": 1.0,
+      "passage_hit@1": 0.5416666666666666,
+      "passage_hit@6": 0.9583333333333334,
+      "passage_mrr": 0.7041666666666666,
+      "page_hit@6": 1.0,
+      "questions": [
+        {
+          "id": "w01",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w02",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w03",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 3,
+          "other_pages_above": 1
+        },
+        {
+          "id": "w04",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w05",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w06",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w07",
+          "kept": true,
+          "page_rank": 3,
+          "passage_rank": null,
+          "other_pages_above": 5
+        },
+        {
+          "id": "w08",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w09",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w10",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w11",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w12",
+          "kept": true,
+          "page_rank": 3,
+          "passage_rank": 3,
+          "other_pages_above": 2
+        },
+        {
+          "id": "w13",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w14",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w15",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w16",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w17",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w18",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w19",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w20",
+          "kept": true,
+          "page_rank": 5,
+          "passage_rank": 5,
+          "other_pages_above": 4
+        },
+        {
+          "id": "w21",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w22",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 5,
+          "other_pages_above": 3
+        },
+        {
+          "id": "w23",
+          "kept": true,
+          "page_rank": 2,
+          "passage_rank": 3,
+          "other_pages_above": 1
+        },
+        {
+          "id": "w24",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        }
+      ]
+    },
+    "recall": {
+      "chunks": 404,
+      "chunk_tokens": 57221,
+      "embedding_tokens": 65294,
+      "answer_kept": 1.0,
+      "passage_hit@1": 0.7083333333333334,
+      "passage_hit@6": 0.9166666666666666,
+      "passage_mrr": 0.7805555555555556,
+      "page_hit@6": 1.0,
+      "questions": [
+        {
+          "id": "w01",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w02",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w03",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w04",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w05",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w06",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w07",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w08",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w09",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w10",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w11",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w12",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 5,
+          "other_pages_above": 3
+        },
+        {
+          "id": "w13",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w14",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w15",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 3,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w16",
+          "kept": true,
+          "page_rank": 2,
+          "passage_rank": 2,
+          "other_pages_above": 1
+        },
+        {
+          "id": "w17",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 5,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w18",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w19",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": null,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w20",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": null,
+          "other_pages_above": 3
+        },
+        {
+          "id": "w21",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w22",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w23",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w24",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        }
+      ]
+    },
+    "balanced": {
+      "chunks": 404,
+      "chunk_tokens": 57135,
+      "embedding_tokens": 65199,
+      "answer_kept": 1.0,
+      "passage_hit@1": 0.7083333333333334,
+      "passage_hit@6": 0.9166666666666666,
+      "passage_mrr": 0.7805555555555556,
+      "page_hit@6": 1.0,
+      "questions": [
+        {
+          "id": "w01",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w02",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w03",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w04",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w05",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w06",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w07",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w08",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w09",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w10",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w11",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w12",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 5,
+          "other_pages_above": 3
+        },
+        {
+          "id": "w13",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w14",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w15",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 3,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w16",
+          "kept": true,
+          "page_rank": 2,
+          "passage_rank": 2,
+          "other_pages_above": 1
+        },
+        {
+          "id": "w17",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 5,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w18",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w19",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": null,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w20",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": null,
+          "other_pages_above": 3
+        },
+        {
+          "id": "w21",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w22",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w23",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w24",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        }
+      ]
+    },
+    "precision": {
+      "chunks": 145,
+      "chunk_tokens": 58822,
+      "embedding_tokens": 60349,
+      "answer_kept": 1.0,
+      "passage_hit@1": 0.5833333333333334,
+      "passage_hit@6": 1.0,
+      "passage_mrr": 0.7618055555555556,
+      "page_hit@6": 1.0,
+      "questions": [
+        {
+          "id": "w01",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w02",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w03",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w04",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w05",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w06",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w07",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 4,
+          "other_pages_above": 2
+        },
+        {
+          "id": "w08",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w09",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w10",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w11",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w12",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w13",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w14",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w15",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w16",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w17",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w18",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w19",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 2,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w20",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 5,
+          "other_pages_above": 3
+        },
+        {
+          "id": "w21",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w22",
+          "kept": true,
+          "page_rank": 2,
+          "passage_rank": 3,
+          "other_pages_above": 1
+        },
+        {
+          "id": "w23",
+          "kept": true,
+          "page_rank": 1,
+          "passage_rank": 1,
+          "other_pages_above": 0
+        },
+        {
+          "id": "w24",
+          "kept": true,
+          "page_rank": 2,
+          "passage_rank": 2,
+          "other_pages_above": 1
+        }
+      ]
+    }
+  }
+}

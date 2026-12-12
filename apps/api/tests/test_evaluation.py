@@ -314,3 +314,12 @@ def test_cited_contexts_recovers_the_sources_the_answer_cited():
     assert [i for i, _ in cited_contexts(record)] == [2, 3, 4]
     record["citations"] = []
     assert [i for i, _ in cited_contexts(record)] == [1, 2, 3, 4]
+
+
+def test_phrases_match_chunks_that_put_them_in_markdown_emphasis():
+    from api.evaluation.dataset import Expectation
+    from api.evaluation.metrics import chunk_matches
+
+    expectation = Expectation("travel.md", ["Receipts are required for all lodging"])
+    assert chunk_matches("travel.md", "**Receipts are required** for all `lodging`.", expectation)
+    assert not chunk_matches("other.md", "Receipts are required for all lodging", expectation)
