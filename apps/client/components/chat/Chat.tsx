@@ -47,6 +47,7 @@ export function Chat({ workspaceId }: { workspaceId: string }) {
   }, [workspaceId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount: state is set after the request resolves, not synchronously
     void loadConversations();
   }, [loadConversations]);
 
