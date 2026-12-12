@@ -1,7 +1,9 @@
 "use client";
 
+import { Icon } from "@/components/Icon";
 import type { ConversationSummary } from "@/lib/api";
 import { relativeTime } from "@/lib/format";
+import { button } from "@/lib/ui";
 
 interface Props {
   conversations: ConversationSummary[];
@@ -13,19 +15,17 @@ interface Props {
 export function ConversationList({ conversations, activeId, onSelect, onNew }: Props) {
   return (
     <div className="flex h-full flex-col">
-      <div className="p-3">
-        <button
-          onClick={onNew}
-          className="w-full rounded-md bg-accent px-3 py-2 font-medium text-accent-ink hover:opacity-90"
-        >
-          New conversation
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-rule pr-2.5 pl-4">
+        <h2 className="font-medium">Conversations</h2>
+        <button onClick={onNew} className={button.icon} aria-label="New conversation" title="New conversation">
+          <Icon name="plus" className="size-4.5" />
         </button>
       </div>
-      <nav aria-label="Conversations" className="flex-1 overflow-y-auto pb-3">
+      <nav aria-label="Conversations" className="flex-1 overflow-y-auto p-2">
         {conversations.length === 0 ? (
-          <p className="px-4 py-2 text-muted">Your conversations will appear here.</p>
+          <p className="px-2 py-2 text-[13.5px] text-muted">Questions you ask are saved here.</p>
         ) : (
-          <ul>
+          <ul className="space-y-0.5">
             {conversations.map((c) => {
               const active = c.id === activeId;
               return (
@@ -33,12 +33,14 @@ export function ConversationList({ conversations, activeId, onSelect, onNew }: P
                   <button
                     onClick={() => onSelect(c.id)}
                     aria-current={active ? "true" : undefined}
-                    className={`block w-full border-l-2 px-4 py-2 text-left ${
-                      active ? "border-accent bg-paper font-medium" : "border-transparent hover:bg-paper"
+                    className={`block w-full rounded-md px-2.5 py-2 text-left ${
+                      active ? "bg-accent-soft" : "hover:bg-sunken"
                     }`}
                   >
-                    <span className="block truncate">{c.title}</span>
-                    <span className="block text-sm font-normal text-muted">{relativeTime(c.updated_at)}</span>
+                    <span className={`block truncate text-[13.5px] ${active ? "font-medium text-ink" : ""}`}>
+                      {c.title}
+                    </span>
+                    <span className="block text-[12px] text-faint">{relativeTime(c.updated_at)}</span>
                   </button>
                 </li>
               );

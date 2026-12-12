@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 /*
-  Palette: cool paper, blue-slate ink, one teal for actions, and a marker yellow that is only
-  used where the product points at a passage in a document (citations, quoted snippets).
+  Palette: a light grey frame (sidebar, toolbars) around white working surfaces, blue-slate ink,
+  one teal for actions, and a marker yellow used only where the product points at a passage in
+  a document (citations, quoted snippets).
 */
 :root {
-  --paper: #f4f6f8;
+  --paper: #f3f5f7;
   --surface: #ffffff;
-  --ink: #1b2430;
-  --muted: #5c6978;
-  --rule: #d8dee6;
+  --sunken: #f7f8fa;
+  --ink: #17202b;
+  --muted: #5f6b79;
+  --faint: #8a95a3;
+  --rule: #e2e6eb;
   --accent: #1f5f5b;
   --accent-ink: #ffffff;
+  --accent-soft: #e6f0ef;
   --mark: #ffe27a;
   --mark-ink: #3b3000;
   --ok: #2b7a4b;
@@ -21,13 +25,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #10151b;
-    --surface: #171e27;
+    --paper: #0e1318;
+    --surface: #151b22;
+    --sunken: #11161c;
     --ink: #e6ebf1;
-    --muted: #98a5b4;
-    --rule: #2a3441;
-    --accent: #59b5ae;
+    --muted: #9aa6b4;
+    --faint: #6d7988;
+    --rule: #262f3a;
+    --accent: #5fb8b0;
     --accent-ink: #0b1f1e;
+    --accent-soft: #17302e;
     --mark: #6b5a12;
     --mark-ink: #fff1b8;
     --ok: #6ccb8f;
@@ -39,11 +46,14 @@
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-mark: var(--mark);
   --color-mark-ink: var(--mark-ink);
   --color-ok: var(--ok);
@@ -61,7 +71,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }

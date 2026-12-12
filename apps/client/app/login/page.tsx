@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AuthLayout, Field } from "@/components/AuthLayout";
 import { errorMessage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { button } from "@/lib/ui";
 
 export default function LoginPage() {
   const { signIn } = useAuth();
@@ -31,7 +32,7 @@ export default function LoginPage() {
       footer={
         <>
           New here?{" "}
-          <Link href="/signup" className="underline underline-offset-2 hover:text-ink">
+          <Link href="/signup" className="font-medium text-accent hover:underline">
             Create an account
           </Link>
         </>
@@ -57,14 +58,14 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
         />
         {error && (
-          <p role="alert" className="mt-4 border-l-2 border-bad pl-3 text-bad">
+          <p role="alert" className="mt-4 rounded-md border border-bad/30 bg-bad/5 px-3 py-2 text-[13.5px] text-bad">
             {error}
           </p>
         )}
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 rounded-md bg-accent px-5 py-2 font-medium text-accent-ink hover:opacity-90 disabled:opacity-50"
+          className={`${button.primary} mt-6 h-10 w-full`}
         >
           {busy ? "Signing in" : "Sign in"}
         </button>
