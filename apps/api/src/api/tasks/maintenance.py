@@ -10,13 +10,14 @@ an honest status and the user can retry.
 import logging
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import and_, delete, func, or_, select
+from sqlalchemy import and_, delete, func, or_, select, update
 
 import api.models  # noqa: F401  (registers all models)
 from api.core.database import SessionLocal
-from api.enums.enums import JobStatus, ProcessingStatus
+from api.enums.enums import JobStatus, ProcessingStatus, SourceStatus
 from api.models.auth_session import AuthSession
 from api.models.ingestion_job import IngestionJob
+from api.models.source import Source
 from api.tasks.celery import celery_app
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,9 @@ logger = logging.getLogger(__name__)
 STALE_RUNNING_AFTER = timedelta(minutes=20)
 # A QUEUED job normally starts within seconds; this generous limit covers a worker outage.
 STALE_QUEUED_AFTER = timedelta(hours=1)
+
+# Source syncs are hard-killed after ~32 minutes and update their timestamp after every item.
+STALE_SYNCING_AFTER = timedelta(minutes=40)
 
 TIMED_OUT_MESSAGE = "Processing timed out. You can retry."
 NEVER_STARTED_MESSAGE = "Processing did not start. You can retry."
@@ -82,7 +86,22 @@ def reap_stale_jobs() -> dict:
 
         db.commit()
 
-    return {"reaped": reaped}
+        # Sources stuck in a sync that died, or queued while no worker was running.
+        stale_sources = db.execute(
+            update(Source)
+            .where(
+                or_(
+                    and_(Source.status == SourceStatus.SYNCING, Source.updated_at < now - STALE_SYNCING_AFTER),
+                    and_(Source.status == SourceStatus.QUEUED, Source.updated_at < now - STALE_QUEUED_AFTER),
+                )
+            )
+            .values(status=SourceStatus.FAILED, last_error="The sync stopped unexpectedly. You can sync again.")
+        ).rowcount
+        db.commit()
+        if stale_sources:
+            logger.warning("Marked %d stuck source syncs as failed", stale_sources)
+
+    return {"reaped": reaped, "stale_sources": stale_sources}
 
 
 @celery_app.task(name="maintenance.purge_expired_sessions")

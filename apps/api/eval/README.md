@@ -11,6 +11,7 @@ prompts) is measured instead of guessed.
 | `generate_demo_docs.py` | Regenerates `demo_docs/` (deterministic). It is the source of truth for the facts. |
 | `questions.json` | Tuning set: 48 gold questions. 36 answerable single-document lookups (a third are deliberately worded unlike the text), 5 needing two documents, 7 the documents cannot answer. |
 | `questions_heldout.json` | Held-out set: 40 questions written blind to the system (24 single-document, 8 multi-document, 8 unanswerable). Report on it; never tune on it. |
+| `questions_web.json` | Web set: 30 questions about 40 pages of the public GitLab Handbook (finance), for the web connector (24 answerable, 6 unanswerable). |
 | `retrieval_variants.py` | Compares retrieval variants (with and without the document name, plain and weighted hybrid) on either set. |
 | `csv_chunking_variants.py` | Compares how many CSV rows go into one chunk, in memory (no re-upload). |
 | `upload_demo_docs.py` | Uploads the pack through the real API and waits until it is indexed. |
@@ -217,12 +218,71 @@ is listed in the RAGAS report for manual review.
 | q15 "How many days a week can I work from home?" | Says "if you are a hybrid employee" instead of the 3-month eligibility rule. | Prompt changes aimed at it did not help; fixing one question with wording risks tuning to the test. |
 | q37 "I'm too ill to work. How many paid days…?" | Adds 2 wellbeing days to the 12 sick days. | Same as q15. |
 
+### Web sources: a real site
+
+The web connector was tested on 40 pages of the public
+[GitLab Handbook](https://handbook.gitlab.com/handbook/finance/) finance section (CC BY-SA 4.0), crawled
+through the real connector (Puppeteer renderer, robots.txt, 1 s between pages) into its own workspace.
+A separate agent wrote [30 questions](questions_web.json) from the pages' full visible text, without
+seeing the code, the extraction settings or any results: 24 answerable (from 20 pages; none about the
+personal README pages) and 6 that the pages don't answer.
+
+| | Result |
+|---|---|
+| Correct answers (24 answerable) | **0.88** (21/24) |
+| Answers fully supported by the cited sources | 1.00 |
+| Unanswerable questions declined (6) | 6/6 |
+| Retrieval: answer passage at rank 1 / in top 5 / MRR | 0.71 / 0.92 / 0.78 |
+| Prompt tokens per question (answer + follow-up check) | about 2,800 |
+
+Reports: [answers](reports/20261212-090443-web-handbook-answers.json),
+[retrieval](reports/20261212-091015-web-handbook-retrieval.json).
+The answers report predates a cosmetic rename of the synced documents (e.g. "Yao Chew_s README.md"
+became "Yao Chew's README.md"); the retrieval report and the question file use the new names.
+
+**Which HTML-to-text conversion?** Before choosing, one snapshot of the same 40 pages was converted
+four ways and searched in memory with the production parser, chunker, embedding text and top-k
+(`python -m api.evaluation.web_extraction`, embeddings only, about $0.005;
+[report](reports/20261212-094813-handbook-web-extraction.json)):
+
+| Conversion | Chunks | Passage at rank 1 | In top 6 | MRR |
+|---|---|---|---|---|
+| raw: every visible word, flat text | 130 | 0.54 | 0.96 | 0.70 |
+| **recall: main content, borderline blocks kept (chosen)** | 404 | **0.71** | 0.92 | **0.78** |
+| balanced: trafilatura default | 404 | 0.71 | 0.92 | 0.78 |
+| precision: main content, borderline blocks dropped | 145 | 0.58 | 1.00 | 0.76 |
+
+- The difference here is **structure, not boilerplate.** This site's visible text has little
+  navigation in it (raw 45.3k words, extracted 45.7k; its big menu is in the HTML but not the text),
+  so the test can't show what stripping menus is worth. What it does show: the "precision" setting
+  also throws away every heading, so pages become flat text in big chunks, like "raw". Flat, big
+  chunks find the right page about as well but rank the answer first less often, and they lose the
+  section path that citations show. "recall" was kept; it and "balanced" behave the same here.
+- In-memory search matched the database exactly (the retrieval report gives the same 0.71 / 0.92 /
+  0.78), so the comparison measures what production does, and pages loaded through the headless
+  browser gave the same result as plain HTTP.
+- 24 questions are a small sample (one question is 4 points); top-6 differences of 1–2 questions
+  are noise.
+
+**What went wrong:**
+
+| Question | What goes wrong | Cause |
+|---|---|---|
+| w19 "Is it the mentor or the mentee who should drive the conversations?" | "The sources don't say." | The answer is one row of a 516-token table; that chunk ranks below the page's other sections. The model declined rather than guessed. |
+| w20 "Which metrics does GitLab give quarterly guidance on?" | Lists 3 of the 4 metrics. | The list's chunk wasn't retrieved; the answer came from another page that names three of them. |
+| w24 "Who should I assign a CUD request to?" | Names the right person; the judge wanted the "file a Finance issue" step too. | Arguably strict grading, since the question asks who. Left as graded. |
+
+Both real misses are table or list passages ranking low, and in both the model stayed faithful
+(a partial answer or a refusal, never an invented one).
+
 ### Next steps
 
 - **h30-type questions** (find a role in one document, then the person in another): add 2–3 such
   questions to the tuning set, then try hybrid search for follow-up queries only, where exact
   titles matter.
 - **Repeated runs.** Report the mean over 3 runs, with the spread, instead of single runs.
+- **Big table chunks** (w19): split long Markdown tables into smaller row groups, as CSV files
+  already are, and measure on the web set.
 - **Make the follow-up hop cheaper.** Let the answering call itself ask for a second search (tool
   use), so the extra call happens only when needed: 1 to 2 questions in 40–48 here.
 
@@ -276,6 +336,15 @@ export DATABASE_URL=postgresql+psycopg://knowledge_user:knowledge_pass@localhost
    uv run --package api python -m api.evaluation.run rejudge eval/reports/<answers>.json --questions <file> --all --judge-model gemini:gemini-2.5-flash
    ```
 
+8. **The web set** needs the handbook section synced into its own workspace first (Knowledge base >
+   Connect source > Web page or site, `https://handbook.gitlab.com/handbook/finance/`, include linked
+   pages, up to 40). Then run `retrieval` and `answers` with `--questions eval/questions_web.json`.
+   To compare HTML-to-text conversions without re-syncing:
+   ```bash
+   uv run --package api python -m api.evaluation.web_extraction snapshot https://handbook.gitlab.com/handbook/finance/ --max-pages 40 --out <dir>
+   uv run --package api python -m api.evaluation.web_extraction compare <dir>
+   ```
+
 New retrieval strategies are added to the `RETRIEVERS` dict in `src/api/evaluation/run.py` and
 selected with `--mode`, so each is scored on the same questions.
 
@@ -303,6 +372,10 @@ selected with `--mode`, so each is scored on the same questions.
   the judge at temperature 0 (`--temperature`, `off` for reasoning models that reject it), which
   made repeated runs give identical verdicts. Without it, the same setup moved by a question or
   two between runs.
+- The web set depends on a live site. Pages change, so a later crawl may not contain every gold
+  phrase; the snapshot used is listed in the extraction report (URLs and fetch time), but the HTML
+  is not committed. Phrases ignore Markdown emphasis (`**`, backticks), since they were copied from
+  page text.
 - Questions are matched by phrases that must appear in a chunk of the expected document. If you
   change the parsers or chunking, `pytest apps/api/tests/test_evaluation.py` tells you whether
   every gold phrase still lands inside one chunk.

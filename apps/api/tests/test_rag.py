@@ -30,6 +30,13 @@ def test_citations_extracted_in_order_and_deduplicated():
     assert cleaned == "X [2]. Y [1][2]. Z [3, 1]."
 
 
+def test_citations_link_back_to_the_original_of_a_synced_document():
+    synced = source("Receipts are required for all lodging.", filename="Travel.md")
+    synced.source_url = "https://handbook.example.com/travel/"
+    citations, _ = build_citations("Keep receipts [1]. Also [2].", [synced, source()])
+    assert [c.source_url for c in citations] == ["https://handbook.example.com/travel/", None]
+
+
 def test_invalid_citation_numbers_are_removed_from_text():
     sources = [source("a")]
     citations, cleaned = build_citations("Fact [1]. Invented [7]. Mixed [1, 9].", sources)

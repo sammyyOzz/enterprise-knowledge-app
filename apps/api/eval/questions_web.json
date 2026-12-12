@@ -1,0 +1,451 @@
+{
+  "name": "GitLab Handbook (finance) web set",
+  "version": 1,
+  "description": "Questions over 40 pages of the public GitLab Handbook finance section (travel, accounting, accounts payable, billing, FP&A, growth programs): 24 answerable, each grounded in one page with verbatim evidence phrases, and 6 the pages do not answer. Written by hand from the page texts, phrased mostly as employee chat questions. `document` is the name the page gets when synced through the web connector.",
+  "source": {
+    "site": "https://handbook.gitlab.com/handbook/finance/",
+    "license": "CC BY-SA 4.0 (GitLab Handbook)"
+  },
+  "questions": [
+    {
+      "id": "w01",
+      "category": "fact",
+      "question": "When does GitLab's fiscal year start and end?",
+      "answerable": true,
+      "reference_answer": "GitLab's fiscal year runs from February 1 to January 31, and is named after the year it ends in (e.g. FY27 runs Feb 1, 2026 to Jan 31, 2027).",
+      "expected": [
+        {
+          "document": "Finance.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/",
+          "contains": [
+            "Fiscal Year runs from February 1 to January 31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w02",
+      "category": "multi-detail",
+      "question": "I'm a non-US contractor paid through iiPay. When do I need to get my monthly invoice and expenses in, and what day do I get paid?",
+      "answerable": true,
+      "reference_answer": "Submit the monthly salary/bonus/commission invoice via the Google form and expenses through Navan Expense by the 8th of each month; the scheduled payment date is the 22nd of each month.",
+      "expected": [
+        {
+          "document": "Finance.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/",
+          "contains": [
+            "the scheduled payment date is the 22nd of each month",
+            "submit expenses through Navan Expense by the 8th of each month"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w03",
+      "category": "list",
+      "question": "Where am I not allowed to bring my company laptop or work from?",
+      "answerable": true,
+      "reference_answer": "US-embargoed countries (Cuba, Iran, North Korea, Syria) and regions (Crimea, Donetsk and Luhansk regions of Ukraine), plus Russia and Belarus.",
+      "expected": [
+        {
+          "document": "Travel Safety and Security.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/travel/",
+          "contains": [
+            "US-embargoed countries currently include Cuba, Iran, North Korea, and Syria",
+            "otherwise work from Russia or Belarus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w04",
+      "category": "paraphrase",
+      "question": "On a customer-sponsored trip, do I have to keep my meal receipts to get reimbursed?",
+      "answerable": true,
+      "reference_answer": "No. Billable travel meals are reimbursed at the per diem rate for the destination, and receipts are not required under any circumstances for per diem meal reimbursement.",
+      "expected": [
+        {
+          "document": "Sponsored Travel.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/travel/sponsored/",
+          "contains": [
+            "Receipts are not required (under any circumstances) for reimbursement of travel meals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w05",
+      "category": "number",
+      "question": "How expensive does a purchase have to be before it gets capitalized as an asset instead of expensed?",
+      "answerable": true,
+      "reference_answer": "$5,000 USD or more (with a useful life beyond 12 months); items below $5,000 are expensed on purchase. Bulk purchases of like items have a $50,000 threshold.",
+      "expected": [
+        {
+          "document": "Accounting and Reporting.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounting/",
+          "contains": [
+            "establishes $5,000 (USD) as the minimum amount required for capitalization"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w06",
+      "category": "multi-detail",
+      "question": "At what point do unpaid customer invoices get reserved as doubtful debt?",
+      "answerable": true,
+      "reference_answer": "50% of balances that are 90 or more days past due and 100% of balances that are 120 or more days past due are reserved as allowance for doubtful debt.",
+      "expected": [
+        {
+          "document": "Accounting and Reporting.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounting/",
+          "contains": [
+            "Fifty (50) percent of the balances that are Ninety (90) days",
+            "are reserved as allowance for doubtful debt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w07",
+      "category": "paraphrase",
+      "question": "I'm on the accounting team. Which times of year should I avoid taking PTO?",
+      "answerable": true,
+      "reference_answer": "Generally the last week of the quarter and the first two weeks of the next quarter; if unavailable then, give your manager at least one month's notice.",
+      "expected": [
+        {
+          "document": "Accounting and Reporting.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounting/",
+          "contains": [
+            "last week of the quarter and first two weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w08",
+      "category": "paraphrase",
+      "question": "A customer wants to be invoiced in euros. Can we do that?",
+      "answerable": true,
+      "reference_answer": "No. GitLab bills in USD only, without exception.",
+      "expected": [
+        {
+          "document": "Billing Operations.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/billing-ops/",
+          "contains": [
+            "GitLab bills in USD only, without exception"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w09",
+      "category": "fact",
+      "question": "What does the GPO in the Billing Operations GPO team name stand for?",
+      "answerable": true,
+      "reference_answer": "Global process owner.",
+      "expected": [
+        {
+          "document": "Billing Operations, GPO.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounting/finance-ops/billing-ops-gpo/",
+          "contains": [
+            "GPO stands for global process owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "category": "multi-detail",
+      "question": "What day does AP pay vendors, and what's the cutoff for an invoice to make that payment run?",
+      "answerable": true,
+      "reference_answer": "Payment runs are on Thursdays (except month-end close week and big holidays); the invoice must be received and fully approved by Wednesday end of day.",
+      "expected": [
+        {
+          "document": "Accounts Payable.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/",
+          "contains": [
+            "Payment Runs are completed on Thursdays",
+            "fully approved by Wednesday (EOD)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "category": "number",
+      "question": "How much can a vendor invoice go over the PO amount before it gets blocked?",
+      "answerable": true,
+      "reference_answer": "Invoices have a 10% PO tolerance. Overages up to $1,000 USD are reviewed by AP and routed to FP&A for approval; overages above $1,000 USD are not processed and need a PO change request.",
+      "expected": [
+        {
+          "document": "Accounts Payable.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/",
+          "contains": [
+            "All invoices are subject to a 10% PO tolerance",
+            "Amounts exceeding $1,000 USD will not be processed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "category": "paraphrase",
+      "question": "How do new users and their expense policy get set up in Navan Expense?",
+      "answerable": true,
+      "reference_answer": "User information syncs from Workday to Navan Expense through the Okta SCIM integration, which places users under the correct expense policies.",
+      "expected": [
+        {
+          "document": "Navan Expense Tech Stack Guide.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/tech-stack-guide-liquid/",
+          "contains": [
+            "User information syncs from Workday to Navan Expense via Okta SCIM integration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "category": "number",
+      "question": "What's the spending limit for a gift when a team member has a significant life event, using the purchasing card?",
+      "answerable": true,
+      "reference_answer": "Up to $125 USD.",
+      "expected": [
+        {
+          "document": "Navan Purchasing Card.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/corp-credit-cards/",
+          "contains": [
+            "Gifts can be purchased for significant life events up to $125 USD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "category": "paraphrase",
+      "question": "We issued a supplier's virtual card to the wrong email address. Can AP resend it to the right one?",
+      "answerable": true,
+      "reference_answer": "No. Once a virtual card has been issued it can't be resent to another email address, so the supplier's email must be entered correctly when setting up the Supplier Payment Account.",
+      "expected": [
+        {
+          "document": "Virtual Card Guide for Accounts Payable.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/accounts-payable/coupa-virtual-card-guide-for-accounts-payable/",
+          "contains": [
+            "it can't be resent to another email address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "category": "fact",
+      "question": "How often does the Disclosure Committee meet?",
+      "answerable": true,
+      "reference_answer": "At the discretion of the chair, but not less than once per quarter, coinciding with GitLab's public filings.",
+      "expected": [
+        {
+          "document": "Committee Composition.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/committee-composition/",
+          "contains": [
+            "The Committee shall meet at the discretion of the chair",
+            "but not less than once per quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "category": "fact",
+      "question": "Which tool does the finance team use for the work style assessment during onboarding?",
+      "answerable": true,
+      "reference_answer": "Simpli5.",
+      "expected": [
+        {
+          "document": "Finance Growth and Development.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/growth-and-development/",
+          "contains": [
+            "a working style assessment using Simpli5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "category": "multi-detail",
+      "question": "How do I sign up to shadow the CFO?",
+      "answerable": true,
+      "reference_answer": "Create a merge request adding yourself to the rotation schedule, assign it to your manager to approve (but not merge), then assign the MR to the Sr EBA to the CFO.",
+      "expected": [
+        {
+          "document": "CFO Shadow Program.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/growth-and-development/cfo-shadow-program/",
+          "contains": [
+            "Create a merge request to add yourself to the rotation schedule",
+            "assign the merge request to the Sr EBA to the CFO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "category": "number",
+      "question": "What NPS score was the finance mentorship pilot aiming for?",
+      "answerable": true,
+      "reference_answer": "An NPS of 80 or greater across mentors and mentees (plus 100% participation in program calls).",
+      "expected": [
+        {
+          "document": "Finance Mentorship Program.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/growth-and-development/mentorship/",
+          "contains": [
+            "80 or greater NPS score across mentors and mentees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "category": "paraphrase",
+      "question": "In the FinBT mentorship program, is it the mentor or the mentee who should drive the conversations?",
+      "answerable": true,
+      "reference_answer": "The mentee. Mentorship is led by the mentee, similar to how 1:1s at GitLab are driven by direct reports.",
+      "expected": [
+        {
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/growth-and-development/finbt-mentorship/",
+          "contains": [
+            "Mentorship is led by the mentee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w20",
+      "category": "list",
+      "question": "Which metrics does GitLab give quarterly guidance on?",
+      "answerable": true,
+      "reference_answer": "Revenue, Non-GAAP Operating Income (NGOI), Non-GAAP Earnings Per Share (NGEPS) and Weighted Average Shares Outstanding (WASO).",
+      "expected": [
+        {
+          "document": "Financial Planning & Analysis.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/",
+          "contains": [
+            "We provide quarterly guidance on the following metrics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "category": "list",
+      "question": "What access roles exist in Adaptive Insights?",
+      "answerable": true,
+      "reference_answer": "Five roles: Administrative, Analysis, IT Administrator, Report Only and Standard.",
+      "expected": [
+        {
+          "document": "Adaptive Insights.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/adaptive-insights/",
+          "contains": [
+            "There are currently five different roles",
+            "IT Administrator - full control of Adaptive Insights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w22",
+      "category": "fact",
+      "question": "How often do Accounting and FP&A meet to sync on close dates?",
+      "answerable": true,
+      "reference_answer": "Every two weeks, on Thursday.",
+      "expected": [
+        {
+          "document": "Corporate FP&A.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/corporate-finance/",
+          "contains": [
+            "Every two weeks on Thursday, Accounting & FP&A have a sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w23",
+      "category": "paraphrase",
+      "question": "In the ending headcount forecast, when are backfills for people who left assumed to actually get filled?",
+      "answerable": true,
+      "reference_answer": "Not until the following quarter, so attrition reduces ending headcount in the current quarter; backfills are assumed filled in later quarters.",
+      "expected": [
+        {
+          "document": "Headcount Metrics and Processes.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/headcount-metrics-and-processes/",
+          "contains": [
+            "Attrition Backfills are assumed not to be filled until the following quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w24",
+      "category": "fact",
+      "question": "Who should I assign a request to buy a GCP committed use discount to?",
+      "answerable": true,
+      "reference_answer": "Submit a Finance issue using the CUD template and assign it to Matt Dunleavy.",
+      "expected": [
+        {
+          "document": "Hosting.md",
+          "url": "https://handbook.gitlab.com/handbook/finance/financial-planning-and-analysis/r-and-d-finance/hosting-main/",
+          "contains": [
+            "request a CUD purchase and assign to Matt Dunleavy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "category": "number",
+      "question": "What is GitLab's 401(k) employer match?",
+      "answerable": false,
+      "reference_answer": "Not covered by the handbook pages.",
+      "expected": []
+    },
+    {
+      "id": "w26",
+      "category": "number",
+      "question": "What discount do employees get on the share price when buying through the ESPP?",
+      "answerable": false,
+      "reference_answer": "Not covered by the handbook pages.",
+      "expected": []
+    },
+    {
+      "id": "w27",
+      "category": "fact",
+      "question": "Am I allowed to book business class for long-haul flights?",
+      "answerable": false,
+      "reference_answer": "Not covered by the handbook pages.",
+      "expected": []
+    },
+    {
+      "id": "w28",
+      "category": "number",
+      "question": "What's the mileage reimbursement rate if I drive my own car for a business trip?",
+      "answerable": false,
+      "reference_answer": "Not covered by the handbook pages.",
+      "expected": []
+    },
+    {
+      "id": "w29",
+      "category": "fact",
+      "question": "Can I get a salary advance from GitLab if I need one?",
+      "answerable": false,
+      "reference_answer": "Not covered by the handbook pages.",
+      "expected": []
+    },
+    {
+      "id": "w30",
+      "category": "number",
+      "question": "How much relocation allowance do I get if I move to another country for my role?",
+      "answerable": false,
+      "reference_answer": "Not covered by the handbook pages.",
+      "expected": []
+    }
+  ]
+}

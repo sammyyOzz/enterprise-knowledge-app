@@ -21,6 +21,7 @@ class Citation:
     heading_path: str | None
     snippet: str
     score: float
+    source_url: str | None = None
 
 
 def strip_citation_markers(text: str) -> str:
@@ -64,6 +65,7 @@ def build_citations(answer: str, sources: list[RetrievedChunk]) -> tuple[list[Ci
                 heading_path=source.heading_path,
                 snippet=snippet,
                 score=round(source.score, 4),
+                source_url=source.source_url,
             )
         )
     return citations, cleaned

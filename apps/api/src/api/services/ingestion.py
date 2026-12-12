@@ -12,6 +12,10 @@ filename within the workspace. Whether anything NEW is created is decided by con
   no target document, identical content already in the
   workspace (another document)                             -> duplicate (nothing created)
   no target document, new content                          -> new document, version 1
+
+Documents synced from a connected source (services/sources.py) are identified by
+(source, external id) instead of by filename, and an upload can't add versions to them:
+the next sync would silently replace the upload.
 """
 
 import hashlib
@@ -20,6 +24,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
+from pathlib import PurePath
 from uuid import UUID
 
 from botocore.exceptions import BotoCoreError, ClientError
@@ -58,6 +63,15 @@ class UploadOutcome(str, Enum):
 
 
 @dataclass
+class SourceLink:
+    """Where a synced document comes from."""
+
+    source_id: UUID
+    external_id: str
+    url: str | None = None
+
+
+@dataclass
 class UploadResult:
     outcome: UploadOutcome
     document_id: UUID
@@ -84,21 +98,51 @@ def _result(
 # DB helpers
 # --------------------------------------------------------------------------- #
 def _lock_document(
-    db: Session, workspace_id: UUID, document_id: UUID | None, filename: str
+    db: Session,
+    workspace_id: UUID,
+    document_id: UUID | None,
+    filename: str,
+    source: SourceLink | None = None,
 ) -> Document | None:
     """
     Find the target document and lock its row, so two simultaneous uploads to the
     same document are serialised and can't be handed the same version number.
     """
     stmt = select(Document).where(Document.workspace_id == workspace_id)
-    if document_id is not None:
+    if source is not None:
+        stmt = stmt.where(
+            Document.source_id == source.source_id, Document.external_id == source.external_id
+        )
+    elif document_id is not None:
         stmt = stmt.where(Document.id == document_id)
     else:
         stmt = stmt.where(Document.filename == filename)
     document = db.scalars(stmt.with_for_update()).first()
     if document is None and document_id is not None:
         raise NotFound("Document not found in this workspace")
+    if document is not None and source is None and document.source_id is not None:
+        raise FilenameConflict(
+            f"'{document.filename}' is synced from a connected source, and its next sync would "
+            "replace your upload. Rename the file to upload it as a separate document."
+        )
     return document
+
+
+def _free_filename(
+    db: Session, workspace_id: UUID, filename: str, exclude_id: UUID | None = None
+) -> str:
+    """`filename`, or "name - 2.md", "name - 3.md"... if another document already has it."""
+    stem, suffix = PurePath(filename).stem, PurePath(filename).suffix
+    candidate, n = filename, 2
+    while True:
+        stmt = select(Document.id).where(
+            Document.workspace_id == workspace_id, Document.filename == candidate
+        )
+        if exclude_id is not None:
+            stmt = stmt.where(Document.id != exclude_id)
+        if db.scalar(stmt) is None:
+            return candidate
+        candidate, n = f"{stem} - {n}{suffix}", n + 1
 
 
 def _current_version(db: Session, document: Document) -> DocumentVersion | None:
@@ -205,6 +249,7 @@ def ingest_upload(
     data: bytes,
     document_id: UUID | None = None,
     uploaded_by: UUID | None = None,
+    source: SourceLink | None = None,
 ) -> UploadResult:
     filename = sanitize_filename(filename)
     mime_type = resolve_mime(filename)
@@ -213,7 +258,7 @@ def ingest_upload(
 
     uploaded_key: str | None = None
     try:
-        document = _lock_document(db, workspace_id, document_id, filename)
+        document = _lock_document(db, workspace_id, document_id, filename, source)
 
         if document is None:
             # ---- Brand-new document: dedupe against the whole workspace ----------
@@ -226,12 +271,17 @@ def ingest_upload(
                 version, outcome = existing, UploadOutcome.REQUEUED
                 _reset_for_retry(version)
             else:
+                if source is not None:  # two pages may share a title; uploads instead conflict
+                    filename = _free_filename(db, workspace_id, filename)
                 document = Document(
                     workspace_id=workspace_id,
                     uploaded_by=uploaded_by,
                     filename=filename,
                     mime_type=mime_type,
                     current_version=1,
+                    source_id=source.source_id if source else None,
+                    external_id=source.external_id if source else None,
+                    source_url=source.url if source else None,
                 )
                 db.add(document)
                 db.flush()
@@ -241,6 +291,8 @@ def ingest_upload(
                 outcome = UploadOutcome.QUEUED
         else:
             # ---- Existing document: compare against ITS current version only -----
+            if source is not None:
+                document.source_url = source.url
             current = _current_version(db, document)
             if current and current.content_hash == content_hash:
                 if current.status != ProcessingStatus.FAILED:
@@ -250,7 +302,10 @@ def ingest_upload(
                 version, outcome = current, UploadOutcome.REQUEUED
                 _reset_for_retry(version)
             else:
-                if document.filename != filename:
+                if document.filename != filename and source is not None:
+                    document.filename = _free_filename(db, workspace_id, filename, document.id)
+                    filename = document.filename
+                elif document.filename != filename:
                     clash = db.scalar(
                         select(Document.id).where(
                             Document.workspace_id == workspace_id,

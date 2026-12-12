@@ -37,8 +37,21 @@ export function SourceCard({
       <div className="flex items-start gap-2.5">
         <span className={`${CHIP} mt-px`}>{citation.index}</span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13.5px] font-medium" title={citation.filename}>
-            {citation.filename}
+          <p className="truncate text-[13.5px] font-medium" title={citation.source_url ?? citation.filename}>
+            {citation.source_url ? (
+              <a
+                href={citation.source_url}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={(e) => e.stopPropagation()}
+                className="hover:text-accent hover:underline"
+              >
+                {citation.filename}
+                <Icon name="external" className="ml-1 inline size-3 align-[-1px] text-faint" />
+              </a>
+            ) : (
+              citation.filename
+            )}
             {where.length > 0 && <span className="font-normal text-muted">, {where.join(", ")}</span>}
           </p>
           {citation.heading_path && <p className="truncate text-[12.5px] text-muted">{citation.heading_path}</p>}

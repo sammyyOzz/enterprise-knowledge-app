@@ -1,0 +1,3089 @@
+{
+  "meta": {
+    "kind": "retrieval",
+    "label": "web-handbook",
+    "mode": "vector",
+    "dataset": "GitLab Handbook (finance) web set v1",
+    "timestamp": "2026-12-12T09:10:15+00:00",
+    "embedding_model": "text-embedding-3-small",
+    "chunk_max_tokens": 600,
+    "chunk_overlap_tokens": 80,
+    "llm_model": "gpt-4.1",
+    "k": 10
+  },
+  "summary": {
+    "overall": {
+      "n": 24,
+      "hit@1": 0.7083,
+      "coverage@1": 0.7083,
+      "hit@3": 0.8333,
+      "coverage@3": 0.8333,
+      "hit@5": 0.9167,
+      "coverage@5": 0.9167,
+      "hit@10": 0.9167,
+      "coverage@10": 0.9167,
+      "mrr": 0.7806
+    },
+    "by_category": {
+      "fact": {
+        "n": 6,
+        "hit@1": 0.6667,
+        "coverage@1": 0.6667,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 0.8056
+      },
+      "list": {
+        "n": 3,
+        "hit@1": 0.6667,
+        "coverage@1": 0.6667,
+        "hit@3": 0.6667,
+        "coverage@3": 0.6667,
+        "hit@5": 0.6667,
+        "coverage@5": 0.6667,
+        "hit@10": 0.6667,
+        "coverage@10": 0.6667,
+        "mrr": 0.6667
+      },
+      "multi-detail": {
+        "n": 4,
+        "hit@1": 0.75,
+        "coverage@1": 0.75,
+        "hit@3": 0.75,
+        "coverage@3": 0.75,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 0.8
+      },
+      "number": {
+        "n": 4,
+        "hit@1": 0.75,
+        "coverage@1": 0.75,
+        "hit@3": 1.0,
+        "coverage@3": 1.0,
+        "hit@5": 1.0,
+        "coverage@5": 1.0,
+        "hit@10": 1.0,
+        "coverage@10": 1.0,
+        "mrr": 0.875
+      },
+      "paraphrase": {
+        "n": 7,
+        "hit@1": 0.7143,
+        "coverage@1": 0.7143,
+        "hit@3": 0.7143,
+        "coverage@3": 0.7143,
+        "hit@5": 0.8571,
+        "coverage@5": 0.8571,
+        "hit@10": 0.8571,
+        "coverage@10": 0.8571,
+        "mrr": 0.7429
+      }
+    },
+    "latency_ms": {
+      "mean": 757.6,
+      "p50": 353.2,
+      "p95": 530.0
+    },
+    "unanswerable": {
+      "n": 6,
+      "mean_top_score": 0.4283,
+      "max_top_score": 0.5086
+    }
+  },
+  "threshold_sweep": {
+    "rows": [
+      {
+        "threshold": 0.1,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.125,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.15,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.175,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.2,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.225,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.25,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.275,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.3,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.325,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 1.0,
+        "j": -0.0833
+      },
+      {
+        "threshold": 0.35,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.8333,
+        "j": 0.0833
+      },
+      {
+        "threshold": 0.375,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.6667,
+        "j": 0.25
+      },
+      {
+        "threshold": 0.4,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.5,
+        "j": 0.4167
+      },
+      {
+        "threshold": 0.425,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.5,
+        "j": 0.4167
+      },
+      {
+        "threshold": 0.45,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.5,
+        "j": 0.4167
+      },
+      {
+        "threshold": 0.475,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.5,
+        "j": 0.4167
+      },
+      {
+        "threshold": 0.5,
+        "answer_rate": 0.9167,
+        "false_accept_rate": 0.1667,
+        "j": 0.75
+      },
+      {
+        "threshold": 0.525,
+        "answer_rate": 0.8333,
+        "false_accept_rate": 0.0,
+        "j": 0.8333
+      },
+      {
+        "threshold": 0.55,
+        "answer_rate": 0.7917,
+        "false_accept_rate": 0.0,
+        "j": 0.7917
+      },
+      {
+        "threshold": 0.575,
+        "answer_rate": 0.7083,
+        "false_accept_rate": 0.0,
+        "j": 0.7083
+      },
+      {
+        "threshold": 0.6,
+        "answer_rate": 0.625,
+        "false_accept_rate": 0.0,
+        "j": 0.625
+      },
+      {
+        "threshold": 0.625,
+        "answer_rate": 0.5417,
+        "false_accept_rate": 0.0,
+        "j": 0.5417
+      },
+      {
+        "threshold": 0.65,
+        "answer_rate": 0.3333,
+        "false_accept_rate": 0.0,
+        "j": 0.3333
+      },
+      {
+        "threshold": 0.675,
+        "answer_rate": 0.2917,
+        "false_accept_rate": 0.0,
+        "j": 0.2917
+      },
+      {
+        "threshold": 0.7,
+        "answer_rate": 0.2917,
+        "false_accept_rate": 0.0,
+        "j": 0.2917
+      }
+    ],
+    "recommended": {
+      "threshold": 0.5,
+      "answer_rate": 0.9167,
+      "false_accept_rate": 0.1667,
+      "j": 0.75
+    },
+    "target_answer_rate": 0.95,
+    "youden_best": {
+      "threshold": 0.525,
+      "answer_rate": 0.8333,
+      "false_accept_rate": 0.0,
+      "j": 0.8333
+    }
+  },
+  "questions": [
+    {
+      "id": "w01",
+      "category": "fact",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.8064,
+      "best_relevant_score": 0.8064,
+      "latency_ms": 12110.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Finance.md",
+          "heading": "Finance > General Topics > Fiscal Year",
+          "score": 0.8064,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Administration > GitLab Version Nomenclature",
+          "score": 0.6837,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Key Definitions > Forecast Snapshots in Months 2-3 of each Fiscal Quarter",
+          "score": 0.5621,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Key Definitions > Forecast at `FYyyyy-mm`",
+          "score": 0.5385,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > How GitLab’s FP&A plans to get there…",
+          "score": 0.5373,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Our mission",
+          "score": 0.5262,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance)",
+          "score": 0.5225,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Headcount Metrics and Processes.md",
+          "heading": "Headcount Metrics and Processes > Public Company Headcount Metrics and Processes",
+          "score": 0.5182,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Key Definitions > Forecast at `FYyy-Qx`",
+          "score": 0.515,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Accrued Liabilities Policy",
+          "score": 0.5067,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w02",
+      "category": "multi-detail",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6056,
+      "best_relevant_score": 0.6056,
+      "latency_ms": 591.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send",
+          "score": 0.6056,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Payments",
+          "score": 0.5649,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send > Timesheets for Hourly Employees",
+          "score": 0.5106,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > General Guidelines",
+          "score": 0.489,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Processing",
+          "score": 0.4486,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Prepaid Expense Policy",
+          "score": 0.4413,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Accrued Liabilities Policy",
+          "score": 0.4391,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send > Types of Work that the team does > Timekeeping Policies and Procedures",
+          "score": 0.4387,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 7. PROCEDURES > 7.2 Payment",
+          "score": 0.4347,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Finance.md",
+          "heading": "Finance > Correspondence",
+          "score": 0.4229,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w03",
+      "category": "list",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5177,
+      "best_relevant_score": 0.5177,
+      "latency_ms": 372.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Trade Compliance Considerations",
+          "score": 0.5177,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Computer equipment and hardware",
+          "score": 0.4852,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Secure your data during travels",
+          "score": 0.4582,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Other Travel Recommendations and Policies",
+          "score": 0.4398,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Co-working Space",
+          "score": 0.4277,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Hotels, Transportation & Related Travel Expenses",
+          "score": 0.4018,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Personal expenses as listed in the Expense Policy",
+          "score": 0.3966,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Information Security Considerations",
+          "score": 0.3845,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Software subscriptions",
+          "score": 0.3785,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Expenses While Traveling",
+          "score": 0.3683,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w04",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.575,
+      "best_relevant_score": 0.575,
+      "latency_ms": 330.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Meals and Incidental Expenses (M&IE)",
+          "score": 0.575,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Other Travel Recommendations and Policies",
+          "score": 0.546,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Lodging",
+          "score": 0.5125,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Meals relating to customer/partner dinners",
+          "score": 0.5006,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Team Member Reimbursements - Navan > Billable Expenses",
+          "score": 0.4618,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 2. General Guidelines",
+          "score": 0.4613,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Hotels, Transportation & Related Travel Expenses",
+          "score": 0.4563,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Lodging and M&IE Per Diem Rates",
+          "score": 0.4494,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Expenses While Traveling",
+          "score": 0.4479,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Other Billable Expenses",
+          "score": 0.4417,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w05",
+      "category": "number",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5763,
+      "best_relevant_score": 0.5763,
+      "latency_ms": 334.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Property, Plant and Equipment > Acquisition and Capitalization > Capital Assets Policy",
+          "score": 0.5763,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Property, Plant and Equipment > Depreciation/Amortization",
+          "score": 0.5218,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Property, Plant and Equipment > Fixed Asset Register and Asset Tracking",
+          "score": 0.4828,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Property, Plant and Equipment > Disposition of an Asset",
+          "score": 0.4602,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Prepaid Expense Policy",
+          "score": 0.4436,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Prepaid Expense Policy",
+          "score": 0.414,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Non-Reimbursable Expenses",
+          "score": 0.4109,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 2. General Guidelines",
+          "score": 0.4056,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Sheets > Level Assigned Sheets > Program Spend > Expense Type",
+          "score": 0.3969,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Property, Plant and Equipment",
+          "score": 0.3871,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w06",
+      "category": "multi-detail",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5783,
+      "best_relevant_score": 0.5783,
+      "latency_ms": 454.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Quote to cash > Accounts Receivable Process for Non-Payment of Invoices",
+          "score": 0.5783,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Invoice Accounting > Disputing an Invoice in Coupa",
+          "score": 0.4445,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Quote to cash > Accounts receivable",
+          "score": 0.4159,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Payments",
+          "score": 0.399,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Invoice Accounting > Rejecting an Invoice in Coupa",
+          "score": 0.3868,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > What if my customer wants to short pay by foreign withholding tax?",
+          "score": 0.381,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Prepaid Expense Policy",
+          "score": 0.3781,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Accrued Liabilities Policy",
+          "score": 0.3776,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Standard Operating Process",
+          "score": 0.3555,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Quote to cash > Accounts receivable",
+          "score": 0.3541,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w07",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7061,
+      "best_relevant_score": 0.7061,
+      "latency_ms": 308.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Accounting Team PTO Guidelines",
+          "score": 0.7061,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Tax Partnership",
+          "score": 0.4769,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Accrued Liabilities Policy",
+          "score": 0.4632,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Cadence / Process",
+          "score": 0.4296,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Accounting close expectations for FBPs",
+          "score": 0.4201,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Prepaid Expense Policy",
+          "score": 0.4156,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send > Timesheets for Hourly Employees",
+          "score": 0.4125,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Accounting Partnership",
+          "score": 0.4118,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Communication",
+          "score": 0.4094,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Rotation Schedule",
+          "score": 0.4024,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w08",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6426,
+      "best_relevant_score": 0.6426,
+      "latency_ms": 349.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Can we bill an invoice in a currency other than USD?",
+          "score": 0.6426,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send",
+          "score": 0.4757,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > What if my customer wants to short pay by foreign withholding tax?",
+          "score": 0.4485,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > GitLab Billing Entities",
+          "score": 0.447,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Can we update invoices manually?",
+          "score": 0.4297,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Can a customer view invoices from the GitLab Customers Portal?",
+          "score": 0.4256,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Where does GitLab currently charge tax on sales?",
+          "score": 0.4038,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > What entity are web-direct orders billed in?",
+          "score": 0.3755,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send > Types of Work that the team does > Timekeeping Policies and Procedures",
+          "score": 0.3739,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Quote to cash > Accounts receivable",
+          "score": 0.3737,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w09",
+      "category": "fact",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.8537,
+      "best_relevant_score": 0.8537,
+      "latency_ms": 357.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Billing Operations, GPO.md",
+          "heading": "Billing Operations, GPO > Charter",
+          "score": 0.8537,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Billing Operations, GPO.md",
+          "heading": "Billing Operations, GPO",
+          "score": 0.8006,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Billing Operations, GPO.md",
+          "heading": "Billing Operations, GPO > Meet the Team",
+          "score": 0.6655,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Billing Operations, GPO.md",
+          "heading": "Billing Operations, GPO > How do we work?",
+          "score": 0.6292,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Billing Operations, GPO.md",
+          "heading": "Billing Operations, GPO > Our partners",
+          "score": 0.6208,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Meet the Team",
+          "score": 0.5799,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations",
+          "score": 0.5583,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Charter",
+          "score": 0.552,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Financial Operations.md",
+          "heading": "Financial Operations > NetSuite Tech Stack Guide",
+          "score": 0.5049,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Functional Responsibilities",
+          "score": 0.473,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "category": "multi-detail",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7086,
+      "best_relevant_score": 0.7086,
+      "latency_ms": 361.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Payments",
+          "score": 0.7086,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > General Guidelines",
+          "score": 0.6729,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Processing",
+          "score": 0.5791,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send",
+          "score": 0.5108,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 7. PROCEDURES > 7.2 Payment",
+          "score": 0.4657,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Prepaid Expense Policy",
+          "score": 0.4632,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Payment Process > Creating a Batch in Coupa",
+          "score": 0.4597,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > Accrued Liabilities Policy",
+          "score": 0.4587,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Introduction",
+          "score": 0.4559,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > ZIP Virtual Card (Brex)",
+          "score": 0.4549,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "category": "number",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5373,
+      "best_relevant_score": 0.5373,
+      "latency_ms": 343.3,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > General Guidelines",
+          "score": 0.5373,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Processing",
+          "score": 0.4481,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Monthly recurring charges for vendors under $5,000 USD for an individual charge",
+          "score": 0.4213,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Accounts Payable Payments",
+          "score": 0.42,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Quote to cash > Accounts Receivable Process for Non-Payment of Invoices",
+          "score": 0.4151,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Invoice Accounting > Disputing an Invoice in Coupa",
+          "score": 0.4087,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Invoice Accounting > Approving an Invoice in Coupa",
+          "score": 0.4062,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Invoice Accounting > Invoicing in Coupa",
+          "score": 0.4014,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > Invoice Accounting > Rejecting an Invoice in Coupa",
+          "score": 0.3987,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 5. Out of Policy Transactions",
+          "score": 0.3857,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 5,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6671,
+      "best_relevant_score": 0.6308,
+      "latency_ms": 409.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Navan Expense Tech Stack Guide.md",
+          "heading": "Navan Expense Tech Stack Guide > Implementation",
+          "score": 0.6671,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 2. General Guidelines",
+          "score": 0.6459,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Team Member Reimbursements - Navan > Paying Navan Reports > Paying Navan Reports in Tipalti",
+          "score": 0.6392,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Personal expenses as listed in the Expense Policy",
+          "score": 0.6368,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Navan Expense Tech Stack Guide.md",
+          "heading": "Navan Expense Tech Stack Guide > Integrations > Okta SCIM to Navan Expense",
+          "score": 0.6308,
+          "relevant": true
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Team Member Reimbursements - Navan > Paying Navan Reports",
+          "score": 0.6286,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 5. Out of Policy Transactions",
+          "score": 0.624,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Global Travel and Expense",
+          "score": 0.6178,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Team Member Reimbursements - Navan > Processing Navan Reports",
+          "score": 0.6155,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 7. PROCEDURES > 7.2 Payment",
+          "score": 0.6129,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "category": "number",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 2,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6642,
+      "best_relevant_score": 0.6422,
+      "latency_ms": 379.2,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Team member Gifts that are not for a Significant Life Event",
+          "score": 0.6642,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 3. Permissible Items",
+          "score": 0.6422,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Internal Team Member event prizes/contests/awards",
+          "score": 0.5595,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items",
+          "score": 0.5147,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Marketing Events - Prizes and Gifts for external customers",
+          "score": 0.5104,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Conferences Training/Tuition and Membership fees for individual team members",
+          "score": 0.508,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Gift Card Purchases",
+          "score": 0.504,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 2. General Guidelines",
+          "score": 0.5033,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Other Professional dues, Subscription and Membership fees (outside of G&D)",
+          "score": 0.4929,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 5. Out of Policy Transactions",
+          "score": 0.4722,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5638,
+      "best_relevant_score": 0.5638,
+      "latency_ms": 303.1,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Virtual Card Guide for Accounts Payable.md",
+          "heading": "Virtual Card Guide for Accounts Payable > Allocadia suppliers to be paid permanently by Virtual Card",
+          "score": 0.5638,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Virtual Card Guide for Accounts Payable.md",
+          "heading": "Virtual Card Guide for Accounts Payable > How to reissue an expired Virtual Card issued on PO",
+          "score": 0.5625,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Virtual Card Guide for Accounts Payable.md",
+          "heading": "Virtual Card Guide for Accounts Payable > How to reissue Virtual Card issued on PO",
+          "score": 0.5513,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Virtual Card Guide for Accounts Payable.md",
+          "heading": "Virtual Card Guide for Accounts Payable",
+          "score": 0.546,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > ZIP Virtual Card (Brex)",
+          "score": 0.5083,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Virtual Card Guide for Accounts Payable.md",
+          "heading": "Virtual Card Guide for Accounts Payable > How to cancel Virtual Card issued on PO",
+          "score": 0.4468,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > QuickLinks > Reference link > Virtual Card Guide for Accounts Payable",
+          "score": 0.4417,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Gift Card Purchases",
+          "score": 0.429,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 7. PROCEDURES > 7.4 Card Lost or Stolen",
+          "score": 0.4158,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Prizes",
+          "score": 0.4082,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "category": "fact",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 3,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.689,
+      "best_relevant_score": 0.6386,
+      "latency_ms": 317.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Disclosure Committee Meeting Preparation Guidelines",
+          "score": 0.689,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Disclosure Committee Meeting Calendar",
+          "score": 0.6605,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Meeting",
+          "score": 0.6386,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Identification and consideration of disclosure issues",
+          "score": 0.6325,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Functions",
+          "score": 0.6213,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Disclosure Committee Composition",
+          "score": 0.6111,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Disclosure Committee Charter",
+          "score": 0.6083,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Timetable for the Preparation of Annual and Quarterly Reports",
+          "score": 0.5198,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Other Key Dates",
+          "score": 0.4432,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Meetings > Other Notes on Meetings",
+          "score": 0.4226,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "category": "fact",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 2,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.5288,
+      "best_relevant_score": 0.5228,
+      "latency_ms": 366.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Our team > Common Links",
+          "score": 0.5288,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Finance Growth and Development.md",
+          "heading": "Finance Growth and Development",
+          "score": 0.5228,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "document": "Finance.md",
+          "heading": "Finance",
+          "score": 0.487,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Finance Team Performance Indicators.md",
+          "heading": "Finance Team Performance Indicators > Key Performance Indicators > On-Boarding CSAT",
+          "score": 0.474,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Deliverables",
+          "score": 0.472,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Finance Team Performance Indicators.md",
+          "heading": "Finance Team Performance Indicators > Executive Summary",
+          "score": 0.4656,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Additional Preparation > Create an onboarding and offboarding issue",
+          "score": 0.4587,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Cadence / Process",
+          "score": 0.4541,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Finance Growth and Development.md",
+          "heading": "Finance Growth and Development",
+          "score": 0.4475,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Headcount Live Dashboards",
+          "score": 0.4463,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "category": "multi-detail",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 5,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7039,
+      "best_relevant_score": 0.6626,
+      "latency_ms": 322.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Eligibility",
+          "score": 0.7039,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Additional Preparation > Confidentiality",
+          "score": 0.6832,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Overview",
+          "score": 0.6811,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Meetings",
+          "score": 0.6726,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > How to Apply",
+          "score": 0.6626,
+          "relevant": true
+        },
+        {
+          "rank": 6,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Meetings > Other Notes on Meetings",
+          "score": 0.6574,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > What to Expect",
+          "score": 0.6553,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Additional Preparation > Create an onboarding and offboarding issue",
+          "score": 0.6515,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Additional Preparation > Practice your introduction",
+          "score": 0.641,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > During the Program",
+          "score": 0.6315,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "category": "number",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.73,
+      "best_relevant_score": 0.73,
+      "latency_ms": 395.9,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > Success Metrics",
+          "score": 0.73,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program",
+          "score": 0.5299,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Participating in the Pilot Program",
+          "score": 0.5076,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > DRIs",
+          "score": 0.5052,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > Program Timeline",
+          "score": 0.5052,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > Recommendations for Mentees",
+          "score": 0.5023,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > Engagement Criteria",
+          "score": 0.4991,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > Program Participants",
+          "score": 0.496,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Finance Mentorship Program.md",
+          "heading": "Finance Mentorship Program > Program Structure > 1:1 Coaching Sessions",
+          "score": 0.4918,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Finance Team Performance Indicators.md",
+          "heading": "Finance Team Performance Indicators > Key Performance Indicators > On-Boarding CSAT",
+          "score": 0.4768,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.632,
+      "best_relevant_score": null,
+      "latency_ms": 393.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Resources",
+          "score": 0.632,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Resources > Mentee: What to do before your mentorship begins",
+          "score": 0.6313,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Resources > Mentee: Set your goal and purpose > Communicate your goal and purpose",
+          "score": 0.6268,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Why consider Department Level Mentorship?",
+          "score": 0.6184,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program",
+          "score": 0.6126,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Resources > Mentee: Set a Meeting Schedule",
+          "score": 0.6123,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Benefits and Expectations > Benefits for the mentee",
+          "score": 0.6076,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Participating in the Pilot Program",
+          "score": 0.6042,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Resources > Mentor and Mentee training",
+          "score": 0.6036,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Under Construction - FinBT Mentorship Program.md",
+          "heading": "Under Construction - FinBT Mentorship Program > Benefits and Expectations > Benefits for the mentor",
+          "score": 0.5969,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w20",
+      "category": "list",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.6099,
+      "best_relevant_score": null,
+      "latency_ms": 327.8,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Key Definitions > Forecast Snapshots in Months 2-3 of each Fiscal Quarter",
+          "score": 0.6099,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Administration > GitLab Version Nomenclature",
+          "score": 0.6025,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Headcount Metrics and Processes.md",
+          "heading": "Headcount Metrics and Processes > Public Company Headcount Metrics and Processes",
+          "score": 0.598,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > How GitLab’s FP&A plans to get there…",
+          "score": 0.5776,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Types of Threshold and Materiality",
+          "score": 0.5735,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance)",
+          "score": 0.569,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Key Definitions > Forecast at `FYyy-Qx`",
+          "score": 0.5674,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Finance.md",
+          "heading": "Finance > General Topics > Fiscal Year",
+          "score": 0.5628,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting",
+          "score": 0.5607,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Variance Meeting with CFO",
+          "score": 0.5539,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "category": "list",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7434,
+      "best_relevant_score": 0.7434,
+      "latency_ms": 337.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Administration > Roles",
+          "score": 0.7434,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Administration > Users",
+          "score": 0.6463,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > General Information",
+          "score": 0.5576,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Administration > Versioning",
+          "score": 0.5422,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Our team > Common Links",
+          "score": 0.5164,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Adaptive Planning",
+          "score": 0.515,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Data and Analytics Partnership",
+          "score": 0.4774,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Business Planning > Key Contributors",
+          "score": 0.4734,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Reports > Report Structure",
+          "score": 0.4688,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > How to access Coupa",
+          "score": 0.468,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w22",
+      "category": "fact",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.7928,
+      "best_relevant_score": 0.7928,
+      "latency_ms": 412.7,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Accounting Partnership",
+          "score": 0.7928,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Other Key Dates",
+          "score": 0.7095,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline",
+          "score": 0.6958,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Accounting close expectations for FBPs",
+          "score": 0.694,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Close timeline",
+          "score": 0.6559,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Monthly FP&A Close Timeline > Variance Meeting with CFO",
+          "score": 0.6469,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Tax Partnership",
+          "score": 0.6445,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Quarterly FP&A Close Timeline",
+          "score": 0.6419,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance)",
+          "score": 0.6404,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Revenue Accounting Partnerships",
+          "score": 0.6289,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w23",
+      "category": "paraphrase",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6022,
+      "best_relevant_score": 0.6022,
+      "latency_ms": 423.9,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Headcount Metrics and Processes.md",
+          "heading": "Headcount Metrics and Processes > Public Company Headcount Metrics and Processes > Forecasted Ending Headcount is calculated as",
+          "score": 0.6022,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Role Approval and Release Process > Backfill Positions",
+          "score": 0.5938,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Headcount Metrics and Processes.md",
+          "heading": "Headcount Metrics and Processes > Public Company Headcount Metrics and Processes > Key terminology used in Ending Headcount Calculation",
+          "score": 0.5774,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Headcount Metrics and Processes.md",
+          "heading": "Headcount Metrics and Processes > Public Company Headcount Metrics and Processes > Key terminology used in Ending Headcount Calculation",
+          "score": 0.5637,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Processing Headcount Movements > Team Member Terminations",
+          "score": 0.5524,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Cadence / Process",
+          "score": 0.5495,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Deliverables",
+          "score": 0.541,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Processing Headcount Movements > Promotions (same job family), salary increases, new hiring managers/etc > Internal Transfer",
+          "score": 0.5194,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Headcount Forecast and Hiring Plan > Finance Business Partners / Talent Acquisition Managers Forecast Interlock > Headcount Live Dashboards",
+          "score": 0.5187,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Headcount Metrics and Processes.md",
+          "heading": "Headcount Metrics and Processes > Public Company Headcount Metrics and Processes > Appendix: Other Public Company Headcount Definitions",
+          "score": 0.5173,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w24",
+      "category": "fact",
+      "answerable": true,
+      "n_expected": 1,
+      "first_rank": 1,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "coverage": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "top_score": 0.6486,
+      "best_relevant_score": 0.6486,
+      "latency_ms": 340.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Hosting.md",
+          "heading": "Hosting > GCP - Committed Use Discount ( CUD ) Process",
+          "score": 0.6486,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Procure to Pay > How to access Coupa",
+          "score": 0.4429,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Hosting.md",
+          "heading": "Hosting > AWS - Savings Plan ( SP ) and Reserved Instance ( RI ) Processes",
+          "score": 0.4171,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send > How spend is allocated to departments",
+          "score": 0.4167,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Billing Operations, GPO.md",
+          "heading": "Billing Operations, GPO > Our partners",
+          "score": 0.3812,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Business Planning > Key Contributors",
+          "score": 0.3777,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Communicating with Billing",
+          "score": 0.3693,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Non-Reimbursable Expenses",
+          "score": 0.369,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "G&A Finance.md",
+          "heading": "G&A Finance",
+          "score": 0.3537,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Fedex",
+          "score": 0.3526,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "category": "number",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.4805,
+      "best_relevant_score": null,
+      "latency_ms": 339.4,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Julie Malloy's README.md",
+          "heading": "Julie Malloy's README > Why I’m at GitLab",
+          "score": 0.4805,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Yao Chew's README.md",
+          "heading": "Yao Chew's README > Why I’m at GitLab",
+          "score": 0.4755,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Our mission",
+          "score": 0.4652,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Accounting Policies > GITLAB INC. RELATED PARTY TRANSACTIONS POLICY",
+          "score": 0.4635,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Danielle Ritter's README.md",
+          "heading": "Danielle Ritter's README > Why I’m at GitLab",
+          "score": 0.4529,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Finance.md",
+          "heading": "Finance",
+          "score": 0.4525,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > How GitLab’s FP&A plans to get there…",
+          "score": 0.4518,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Administration > GitLab Version Nomenclature",
+          "score": 0.451,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "GitLab Finance Team READMEs.md",
+          "heading": "GitLab Finance Team READMEs",
+          "score": 0.4491,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "James (Jim) Gladen's README.md",
+          "heading": "James (Jim) Gladen's README > Why I’m at GitLab",
+          "score": 0.4466,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w26",
+      "category": "number",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.368,
+      "best_relevant_score": null,
+      "latency_ms": 320.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > SEC reporting & Internal Audit Partnership",
+          "score": 0.368,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Internal Team Member event prizes/contests/awards",
+          "score": 0.3263,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Talent & Total Rewards Partnership",
+          "score": 0.3228,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Finance Team Performance Indicators.md",
+          "heading": "Finance Team Performance Indicators > Key Performance Indicators > Deliver Annualized Savings",
+          "score": 0.322,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Corporate FP&A.md",
+          "heading": "Corporate FP&A > Investor Relations Partnership",
+          "score": 0.3205,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Travel and Expense Guidelines > Spend reduction",
+          "score": 0.3203,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "CFO Shadow Program.md",
+          "heading": "CFO Shadow Program > Additional Preparation > Confidentiality",
+          "score": 0.3076,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Yao Chew's README.md",
+          "heading": "Yao Chew's README > FAQs",
+          "score": 0.2956,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Committee Composition.md",
+          "heading": "Committee Composition > Identification and consideration of disclosure issues",
+          "score": 0.2937,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Financial Planning & Analysis.md",
+          "heading": "Financial Planning & Analysis > Quarterly & Monthly Cycle (incl. close, variance, forecast, guidance) > Types of Threshold and Materiality > Variance Meeting with EVPs",
+          "score": 0.2917,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w27",
+      "category": "fact",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.3823,
+      "best_relevant_score": null,
+      "latency_ms": 406.5,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Other Travel Recommendations and Policies",
+          "score": 0.3823,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Lodging",
+          "score": 0.3807,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Flights and Transportation (Uber or Car Rental)",
+          "score": 0.3735,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Airfare and related costs",
+          "score": 0.3483,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Hotels, Transportation & Related Travel Expenses",
+          "score": 0.3197,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Other Billable Expenses",
+          "score": 0.3167,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage > Key Coverage Details",
+          "score": 0.3159,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Expenses While Traveling",
+          "score": 0.3055,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Pricing Sponsored Travel",
+          "score": 0.289,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Meals and Incidental Expenses (M&IE)",
+          "score": 0.2852,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w28",
+      "category": "number",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.4814,
+      "best_relevant_score": null,
+      "latency_ms": 330.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Meals and Incidental Expenses (M&IE)",
+          "score": 0.4814,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Lodging",
+          "score": 0.4711,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Lodging and M&IE Per Diem Rates",
+          "score": 0.467,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Airfare and Transportation",
+          "score": 0.4447,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Other Billable Expenses",
+          "score": 0.4207,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Other Travel Recommendations and Policies",
+          "score": 0.4059,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Pricing Sponsored Travel",
+          "score": 0.3973,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage > Key Coverage Details",
+          "score": 0.3966,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Navan Purchasing Card.md",
+          "heading": "Navan Purchasing Card > 4. Non- Permissible Items > Hotels, Transportation & Related Travel Expenses",
+          "score": 0.3923,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Expenses While Traveling",
+          "score": 0.3825,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "category": "fact",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.5086,
+      "best_relevant_score": null,
+      "latency_ms": 386.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Finance.md",
+          "heading": "Finance > Invoice template and where to send",
+          "score": 0.5086,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Finance.md",
+          "heading": "Finance > Forms",
+          "score": 0.4832,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Where does GitLab currently charge tax on sales?",
+          "score": 0.481,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Connect with GitLab via 3rd Party Billing Portal",
+          "score": 0.4756,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses",
+          "score": 0.4747,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable",
+          "score": 0.4708,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Finance.md",
+          "heading": "Finance",
+          "score": 0.4707,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Billing Operations.md",
+          "heading": "Billing Operations > Can we bill an invoice in a currency other than USD?",
+          "score": 0.4676,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Accounts Payable.md",
+          "heading": "Accounts Payable > Fedex",
+          "score": 0.4622,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Non-Reimbursable Expenses",
+          "score": 0.4611,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "category": "number",
+      "answerable": false,
+      "n_expected": 0,
+      "first_rank": null,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "coverage": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "top_score": 0.3486,
+      "best_relevant_score": null,
+      "latency_ms": 304.0,
+      "results": [
+        {
+          "rank": 1,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Processing Headcount Movements > Promotions (same job family), salary increases, new hiring managers/etc > Internal Transfer",
+          "score": 0.3486,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Airfare and Transportation",
+          "score": 0.3347,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Expenses While Traveling",
+          "score": 0.3306,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Other Billable Expenses",
+          "score": 0.3278,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Meals and Incidental Expenses (M&IE)",
+          "score": 0.325,
+          "relevant": false
+        },
+        {
+          "rank": 6,
+          "document": "Travel Safety and Security.md",
+          "heading": "Travel Safety and Security > Business Travel Emergency Support and Insurance > Business Travel Insurance Coverage > Key Coverage Details",
+          "score": 0.318,
+          "relevant": false
+        },
+        {
+          "rank": 7,
+          "document": "Adaptive Insights.md",
+          "heading": "Adaptive Insights > Processing Headcount Movements > Internal hire (no backfill)",
+          "score": 0.3145,
+          "relevant": false
+        },
+        {
+          "rank": 8,
+          "document": "Sponsored Travel.md",
+          "heading": "Sponsored Travel > Booking Sponsored Travel > Other Travel Recommendations and Policies",
+          "score": 0.3073,
+          "relevant": false
+        },
+        {
+          "rank": 9,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Team Member Reimbursements - Navan > Paying Navan Reports > Paying Navan Reports in Tipalti",
+          "score": 0.3051,
+          "relevant": false
+        },
+        {
+          "rank": 10,
+          "document": "Accounting and Reporting.md",
+          "heading": "Accounting and Reporting > Expenses > Team Member Reimbursements - Navan > Accounts Payable Analyst Performance Indicators - Expenses",
+          "score": 0.2989,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

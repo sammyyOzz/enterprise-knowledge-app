@@ -32,11 +32,15 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+_EMPHASIS = re.compile(r"[*`]")
+
+
 def chunk_matches(filename: str, content: str, expectation: Expectation) -> bool:
+    """Phrases are copied from the page text, so Markdown emphasis (**bold**, `code`) is ignored."""
     if filename != expectation.document:
         return False
-    haystack = normalize(content)
-    return any(normalize(phrase) in haystack for phrase in expectation.contains)
+    haystack = normalize(_EMPHASIS.sub("", content))
+    return any(normalize(_EMPHASIS.sub("", phrase)) in haystack for phrase in expectation.contains)
 
 
 @dataclass

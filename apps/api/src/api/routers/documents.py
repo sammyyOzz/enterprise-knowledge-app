@@ -50,6 +50,8 @@ def _to_out(doc: Document) -> DocumentOut:
         mime_type=doc.mime_type,
         current_version=doc.current_version,
         status=current.status if current else None,
+        source_id=doc.source_id,
+        source_url=doc.source_url,
         created_at=doc.created_at,
         updated_at=doc.updated_at,
     )

@@ -16,6 +16,8 @@ export interface DocumentSummary {
   status: ProcessingStatus | null;
   created_at: string;
   updated_at: string;
+  source_id: string | null; // set when synced from a connected source
+  source_url: string | null;
 }
 
 export interface VersionSummary {
@@ -76,6 +78,7 @@ export interface Citation {
   heading_path: string | null;
   snippet: string;
   score: number;
+  source_url?: string | null;
 }
 
 export interface ChatMessage {
@@ -194,6 +197,80 @@ export function uploadDocument(workspaceId: string, file: File, documentId?: str
   if (documentId) form.append("document_id", documentId);
   form.append("file", file);
   return request<UploadResult>("/documents/upload", { method: "POST", body: form });
+}
+
+// ----------------------------------------------------------------------------- connected sources
+export type SourceKind = "web" | "google_drive" | "notion" | "confluence";
+export type SourceStatus = "queued" | "syncing" | "idle" | "failed";
+
+export interface ConnectorInfo {
+  kind: SourceKind;
+  label: string;
+  description: string;
+  available: boolean;
+  unavailable_reason: string | null;
+  notes: string | null;
+}
+
+export interface SyncReport {
+  found: number;
+  new: number;
+  updated: number;
+  unchanged: number;
+  retried: number;
+  missing: number;
+  truncated: boolean;
+  skipped: { id: string; title: string; reason: string }[];
+}
+
+export interface SourceInfo {
+  id: string;
+  workspace_id: string;
+  kind: SourceKind;
+  name: string;
+  url: string;
+  crawl: boolean;
+  max_pages: number | null;
+  sync_interval_hours: number | null;
+  status: SourceStatus;
+  last_synced_at: string | null;
+  last_error: string | null;
+  last_report: SyncReport | null;
+  document_count: number;
+  created_at: string;
+}
+
+export interface SourceInput {
+  workspace_id: string;
+  kind: SourceKind;
+  url: string;
+  name?: string;
+  crawl?: boolean;
+  max_pages?: number;
+  sync_interval_hours?: number | null;
+}
+
+const jsonBody = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+export const listConnectors = () => request<ConnectorInfo[]>("/sources/connectors");
+
+export const listSources = (workspaceId: string) =>
+  request<SourceInfo[]>(`/sources?workspace_id=${encodeURIComponent(workspaceId)}`);
+
+export const createSource = (input: SourceInput) => request<SourceInfo>("/sources", jsonBody("POST", input));
+
+export const syncSource = (id: string) => request<SourceInfo>(`/sources/${id}/sync`, { method: "POST" });
+
+export const updateSource = (id: string, changes: { name?: string; sync_interval_hours?: number | null }) =>
+  request<SourceInfo>(`/sources/${id}`, jsonBody("PATCH", changes));
+
+export async function deleteSource(id: string): Promise<void> {
+  const res = await send(`/sources/${id}`, { method: "DELETE" });
+  if (!res.ok) await failFrom(res, `/sources/${id}`);
 }
 
 // ----------------------------------------------------------------------------- chat

@@ -13,3 +13,4 @@ class RetrievedChunk:
     heading_path: str | None
     content: str
     score: float  # cosine similarity, higher is better
+    source_url: str | None = None  # the original, for documents synced from a connected source

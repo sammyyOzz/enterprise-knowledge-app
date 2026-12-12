@@ -11,7 +11,9 @@ def sanitize_filename(name: str | None) -> str:
   base = PurePath((name or "").replace("\\", "/")).name.strip()
   # \w keeps letters/digits from ANY language, so "报告.pdf" and "résumé.pdf" stay
   # distinct instead of collapsing into the same "__.pdf".
-  base = re.sub(r"[^\w.\- ]", "_", base)
+  # Apostrophes, commas, brackets and "&" are common in titles ("Yao Chew's README") and safe in keys.
+  base = base.replace("\u2019", "'").replace("\u2018", "'")
+  base = re.sub(r"[^\w.\-' (),&]", "_", base)
   base = re.sub(r"\s+", " ", base).lstrip(". ")
   if len(base) > app_config.MAX_FILENAME_LENGTH:
       suffix = PurePath(base).suffix
