@@ -10,6 +10,7 @@ from api.models.organization import Organization
 from api.models.user import User
 from api.models.workspace import Workspace
 from api.models.workspace_member import WorkspaceMember
+from api.models.source import Source
 from api.models.document import Document
 from api.models.document_version import DocumentVersion
 from api.models.chunk import Chunk
@@ -23,6 +24,7 @@ __all__ = [
   "User",
   "Workspace",
   "WorkspaceMember",
+  "Source",
   "Document",
   "DocumentVersion",
   "Chunk",

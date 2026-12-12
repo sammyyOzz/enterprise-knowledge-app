@@ -7,7 +7,7 @@ celery_app = Celery(
     broker=app_config.REDIS_URL,
     backend=app_config.REDIS_URL,
     # Modules containing @celery_app.task functions. The worker imports these on startup.
-    include=["api.tasks.ingestion", "api.tasks.maintenance"],
+    include=["api.tasks.ingestion", "api.tasks.maintenance", "api.tasks.sources"],
 )
 
 celery_app.conf.update(
@@ -19,6 +19,10 @@ celery_app.conf.update(
         "reap-stale-ingestion-jobs": {
             "task": "maintenance.reap_stale_jobs",
             "schedule": 300.0,  # every 5 minutes
+        },
+        "sync-due-sources": {
+            "task": "sources.sync_due",
+            "schedule": 600.0,  # every 10 minutes; each source has its own interval in hours
         },
         "purge-expired-sessions": {
             "task": "maintenance.purge_expired_sessions",

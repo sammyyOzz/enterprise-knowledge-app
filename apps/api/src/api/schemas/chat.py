@@ -24,6 +24,7 @@ class CitationOut(BaseModel):
     heading_path: str | None = None
     snippet: str
     score: float
+    source_url: str | None = None
 
 
 class MessageOut(BaseModel):

@@ -1,0 +1,12 @@
+{
+  "name": "renderer",
+  "private": true,
+  "type": "module",
+  "description": "Renders JavaScript-built web pages in headless Chrome for the knowledge base's web connector",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "puppeteer": "26.1.0"
+  }
+}

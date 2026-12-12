@@ -113,27 +113,44 @@ function DocumentRow({ doc, open, onToggle, workspaceId, onChanged, notify }: Ro
             className="flex w-full max-w-[36rem] min-w-0 items-center gap-3 text-left"
           >
             <FileType filename={doc.filename} />
-            <span className="truncate font-medium" title={doc.filename}>
+            <span className="truncate font-medium" title={doc.source_url ?? doc.filename}>
               {doc.filename}
             </span>
+            {doc.source_id && (
+              <Icon name="link" className="size-3.5 text-faint" />
+            )}
           </button>
         </th>
         <td className="px-4 py-3">
           <StatusBadge status={doc.status} />
         </td>
         <td className="hidden px-4 py-3 text-muted tabular-nums sm:table-cell">v{doc.current_version}</td>
-        <td className="hidden px-4 py-3 text-muted sm:table-cell">{relativeTime(doc.updated_at)}</td>
+        <td className="hidden px-4 py-3 whitespace-nowrap text-muted sm:table-cell">{relativeTime(doc.updated_at)}</td>
         <td className="px-4 py-3">
           <div className="flex justify-end gap-1.5">
-            <button
-              onClick={() => inputRef.current?.click()}
-              disabled={uploading}
-              className={button.small}
-              aria-label={`Upload a new version of ${doc.filename}`}
-            >
-              <Icon name="upload" className="size-3.5" />
-              <span className="hidden sm:inline">{uploading ? "Uploading" : "New version"}</span>
-            </button>
+            {doc.source_url ? (
+              // Synced documents change at their source; an upload here would be replaced by the next sync.
+              <a
+                href={doc.source_url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={button.small}
+                aria-label={`Open the original of ${doc.filename}`}
+              >
+                <Icon name="external" className="size-3.5" />
+                <span className="hidden sm:inline">Original</span>
+              </a>
+            ) : doc.source_id ? null : (
+              <button
+                onClick={() => inputRef.current?.click()}
+                disabled={uploading}
+                className={button.small}
+                aria-label={`Upload a new version of ${doc.filename}`}
+              >
+                <Icon name="upload" className="size-3.5" />
+                <span className="hidden sm:inline">{uploading ? "Uploading" : "New version"}</span>
+              </button>
+            )}
             <button
               onClick={onToggle}
               aria-expanded={open}

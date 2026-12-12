@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
+import { AddSourceDialog } from "@/components/knowledge/AddSourceDialog";
 import { DocumentTable } from "@/components/knowledge/DocumentTable";
+import { SourceList } from "@/components/knowledge/SourceList";
 import { DropArea, FILE_HINT, UploadButton, useUploader } from "@/components/knowledge/UploadZone";
 import { Notices, useNotices } from "@/components/Notices";
 import { button } from "@/lib/ui";
 import { useDocuments } from "@/lib/useDocuments";
+import { useSources } from "@/lib/useSources";
 import { useRequiredWorkspace } from "@/lib/workspace";
 
 export default function KnowledgePage() {
@@ -15,6 +18,8 @@ export default function KnowledgePage() {
   const { notices, notify, dismiss } = useNotices();
   const { upload, uploading } = useUploader(workspaceId, refresh, notify);
   const [query, setQuery] = useState("");
+  const [connecting, setConnecting] = useState(false);
+  const { sources, refresh: refreshSources } = useSources(workspaceId, refresh);
 
   const counts = {
     ready: docs?.filter((d) => d.status === "ready").length ?? 0,
@@ -48,7 +53,12 @@ export default function KnowledgePage() {
               )}
             </p>
           )}
-          <div className="ml-auto">
+          <div className="ml-auto flex gap-2">
+            <button onClick={() => setConnecting(true)} className={button.secondary}>
+              <Icon name="link" />
+              <span className="hidden sm:inline">Connect source</span>
+              <span className="sr-only sm:hidden">Connect a source</span>
+            </button>
             <UploadButton onFiles={(files) => void upload(files)} uploading={uploading} />
           </div>
         </div>
@@ -63,6 +73,12 @@ export default function KnowledgePage() {
             </div>
           )}
 
+          {sources !== null && sources.length > 0 && (
+            <SourceList sources={sources} onChanged={async () => {
+                await Promise.all([refreshSources(), refresh()]);
+              }} notify={notify} />
+          )}
+
           {docs === null && !error && <p className="text-muted">Loading documents</p>}
 
           {docs !== null && docs.length === 0 && (
@@ -71,9 +87,13 @@ export default function KnowledgePage() {
                 <Icon name="upload" className="mx-auto size-7 text-faint" />
                 <p className="mt-3 font-medium">Add your first documents</p>
                 <p className="mt-1 text-[13.5px] text-muted">
-                  Drop files anywhere on this page, or use Upload. {FILE_HINT} Once a document is ready, you can ask
-                  questions about it.
+                  Drop files anywhere on this page, or use Upload. {FILE_HINT} You can also connect a web page or
+                  site, Google Drive, Notion or Confluence. Once a document is ready, you can ask questions about it.
                 </p>
+                <button onClick={() => setConnecting(true)} className={`${button.secondary} mt-4`}>
+                  <Icon name="link" />
+                  Connect a source
+                </button>
               </div>
             </div>
           )}
@@ -106,6 +126,16 @@ export default function KnowledgePage() {
           )}
         </div>
       </div>
+      <AddSourceDialog
+        open={connecting}
+        workspaceId={workspaceId}
+        onClose={() => setConnecting(false)}
+        onAdded={(source) => {
+          setConnecting(false);
+          notify(`Connected ${source.name}. Its documents will appear here as they're read.`, "success");
+          void refreshSources();
+        }}
+      />
       <Notices notices={notices} onDismiss={dismiss} />
     </DropArea>
   );

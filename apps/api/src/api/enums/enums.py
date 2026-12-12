@@ -26,6 +26,13 @@ class JobStatus(str, enum.Enum):
   FAILED = "failed"
 
 
+class SourceStatus(str, enum.Enum):
+  QUEUED = "queued"
+  SYNCING = "syncing"
+  IDLE = "idle"  # last sync finished
+  FAILED = "failed"
+
+
 class IngestionStage(str, enum.Enum):
   PARSING = "parsing"
   CHUNKING = "chunking"

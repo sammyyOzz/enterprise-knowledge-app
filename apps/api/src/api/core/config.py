@@ -54,6 +54,26 @@ class Config(BaseSettings):
     }
 
     # ================================
+    # CONNECTED SOURCES (web pages, Google Drive, Notion, Confluence)
+    # ================================
+    # Headless-browser service (apps/renderer) for JavaScript-built pages. Empty = plain HTTP only.
+    RENDERER_URL: str = ""
+    # Off by default so a pasted URL can't make the server read internal services (SSRF).
+    # Turn on only for an intranet you trust; the renderer has its own copy of this flag.
+    SOURCE_ALLOW_PRIVATE_NETWORKS: bool = False
+    SOURCE_MAX_ITEMS: int = 200  # documents one sync may bring in
+    SOURCE_FETCH_TIMEOUT_SECONDS: float = 30.0
+    WEB_CRAWL_MAX_PAGES: int = 100  # upper bound for a site crawl's max_pages
+    WEB_CRAWL_DELAY_SECONDS: float = 1.0  # pause between pages, to be polite to the site
+    # Google Drive: a service-account key file; share folders with its email. Without it only
+    # single files shared as "anyone with the link" can be added.
+    GOOGLE_SERVICE_ACCOUNT_FILE: str = ""
+    NOTION_TOKEN: str = ""  # internal integration secret; share pages with the integration
+    CONFLUENCE_BASE_URL: str = ""  # e.g. https://your-team.atlassian.net (Cloud)
+    CONFLUENCE_EMAIL: str = ""
+    CONFLUENCE_API_TOKEN: str = ""
+
+    # ================================
     # CHUNKING
     # ================================
     CHUNK_MAX_TOKENS: int = 600

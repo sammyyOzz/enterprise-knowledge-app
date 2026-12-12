@@ -26,6 +26,7 @@ def visible_chunks(workspace_id: uuid.UUID) -> Select:
             Chunk.heading_path,
             Document.id.label("document_id"),
             Document.filename,
+            Document.source_url,
             DocumentVersion.id.label("version_id"),
             DocumentVersion.version_number,
         )
@@ -51,6 +52,7 @@ def to_retrieved(row, score: float) -> RetrievedChunk:
         heading_path=row.heading_path,
         content=row.content,
         score=score,
+        source_url=row.source_url,
     )
 
 

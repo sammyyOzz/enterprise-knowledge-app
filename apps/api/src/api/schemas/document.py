@@ -34,6 +34,8 @@ class DocumentOut(BaseModel):
   mime_type: str
   current_version: int
   status: ProcessingStatus | None = None  # status of the current version
+  source_id: uuid.UUID | None = None  # set when synced from a connected source
+  source_url: str | None = None
   created_at: datetime
   updated_at: datetime
 

@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.routers.documents import router as documents_router
 from api.routers.versions import router as versions_router
 from api.routers.chat import router as chat_router
+from api.routers.sources import router as sources_router
 from api.auth.csrf import make_origin_guard
 from api.routers.auth import router as auth_router
 from api.utils.storage import ensure_bucket
@@ -49,4 +50,5 @@ app.add_middleware(
 app.include_router(documents_router)
 app.include_router(versions_router)
 app.include_router(chat_router)
+app.include_router(sources_router)
 app.include_router(auth_router)
