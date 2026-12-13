@@ -11,7 +11,10 @@ if [ "${1:-}" = "--pull" ]; then
   git pull --ff-only
 fi
 
-compose() { docker compose -f docker-compose.prod.yml "$@"; }
+# Compose files: COMPOSE_FILE from .env if set (e.g. to add docker-compose.shared-proxy.yml).
+export COMPOSE_FILE="$(sed -n 's/^COMPOSE_FILE=//p' .env | tail -1)"
+COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.prod.yml}"
+compose() { docker compose "$@"; }
 
 compose build
 # Migrate before the new API starts, so it never runs against an old schema.

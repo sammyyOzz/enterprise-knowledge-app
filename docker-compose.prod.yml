@@ -1,6 +1,6 @@
-# Production stack for a single VPS. Run it with:
-#   docker compose -f docker-compose.prod.yml up -d --build
-# (deploy/deploy.sh does this, plus migrations; see deploy/README.md).
+# Production stack for a single VPS. Run it with deploy/deploy.sh (build, migrate, start;
+# see deploy/README.md). If another proxy on the server already owns ports 80/443, add
+# docker-compose.shared-proxy.yml.
 #
 # Differences from docker-compose.yml (development):
 # - Caddy is the only service published on the host (80/443) and gets HTTPS certificates itself.
@@ -49,7 +49,7 @@ services:
       - 443:443
       - 443:443/udp  # HTTP/3
     environment:
-      APP_DOMAIN: ${APP_DOMAIN}
+      SITE_ADDRESS: ${APP_DOMAIN}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data      # certificates: keep this volume, or Let's Encrypt rate limits may bite
