@@ -16,6 +16,7 @@ from api.models.document import Document
 from api.models.document_version import DocumentVersion
 from api.models.user import User
 from api.models.workspace_member import WorkspaceMember
+from api.services.quotas import Action, QuotaExceeded, get_quotas
 
 
 def current_user(request: Request, db: Session = Depends(get_db)) -> User:
@@ -50,3 +51,16 @@ def version_workspace_id(db: Session, version_id: uuid.UUID) -> uuid.UUID | None
         .join(DocumentVersion, DocumentVersion.document_id == Document.id)
         .where(DocumentVersion.id == version_id)
     )
+
+
+def charge_quota(user: User, action: Action) -> None:
+    """Count one `action` against the user's daily limits, or raise HTTP 429 if one is reached."""
+    try:
+        get_quotas().consume(user.id, user.email, action)
+    except QuotaExceeded as exc:
+        raise HTTPException(429, str(exc), headers={"Retry-After": str(exc.retry_after)}) from exc
+
+
+def refund_quota(user: User, action: Action) -> None:
+    """Give back a charge_quota() whose action was rejected or did nothing."""
+    get_quotas().refund(user.id, user.email, action)

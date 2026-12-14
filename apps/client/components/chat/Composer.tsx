@@ -8,9 +8,11 @@ interface Props {
   onSend: () => void;
   onStop: () => void;
   streaming: boolean;
+  /** Shown after the keyboard hint, e.g. how many questions are left today. */
+  note?: string | null;
 }
 
-export function Composer({ value, onChange, onSend, onStop, streaming }: Props) {
+export function Composer({ value, onChange, onSend, onStop, streaming, note }: Props) {
   const canSend = value.trim().length > 0 && !streaming;
 
   return (
@@ -64,6 +66,7 @@ export function Composer({ value, onChange, onSend, onStop, streaming }: Props) 
       </div>
       <p className="mt-1.5 px-1 text-[12px] text-faint">
         Enter to send, Shift+Enter for a new line
+        {note && <span aria-live="polite"> · {note}</span>}
       </p>
     </form>
   );

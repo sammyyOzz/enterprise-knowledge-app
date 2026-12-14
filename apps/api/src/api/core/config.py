@@ -109,6 +109,20 @@ class Config(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3000"   # comma-separated
     ALLOW_SIGNUP: bool = True
 
+    # ================================
+    # DAILY USAGE LIMITS (bounded cost when anyone can sign up)
+    # ================================
+    # Per account per UTC day (*_PER_USER) and for all accounts together (*_TOTAL); 0 = no limit.
+    # None in development; docker-compose.prod.yml sets them. A question calls the LLM; an upload,
+    # a retry or a source sync embeds text. Scheduled syncs are not counted.
+    QUOTA_QUESTIONS_PER_USER: int = 0
+    QUOTA_QUESTIONS_TOTAL: int = 0
+    QUOTA_UPLOADS_PER_USER: int = 0
+    QUOTA_UPLOADS_TOTAL: int = 0
+    QUOTA_SOURCE_SYNCS_PER_USER: int = 0
+    QUOTA_SOURCE_SYNCS_TOTAL: int = 0
+    QUOTA_EXEMPT_EMAILS: str = ""  # comma-separated accounts with no limits, e.g. the owner's
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 app_config = Config()

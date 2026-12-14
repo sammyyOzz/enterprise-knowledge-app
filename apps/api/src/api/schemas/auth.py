@@ -1,5 +1,6 @@
 import re
 import uuid
+from datetime import datetime
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -53,3 +54,16 @@ class MeOut(BaseModel):
     user: UserOut
     organization: OrganizationOut
     workspaces: list[WorkspaceAccessOut]
+
+class ActionUsageOut(BaseModel):
+    used: int
+    limit: int | None  # null: no daily limit for this account
+
+
+class UsageOut(BaseModel):
+    """What the signed-in user has used today, per action that has a daily limit."""
+
+    questions: ActionUsageOut
+    uploads: ActionUsageOut
+    source_syncs: ActionUsageOut
+    resets_at: datetime

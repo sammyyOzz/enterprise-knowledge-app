@@ -8,12 +8,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 import api.models  # noqa: F401  (registers all models)
-from api.auth.deps import authorize_workspace, current_user
+from api.auth.deps import authorize_workspace, charge_quota, current_user, refund_quota
 from api.core.config import app_config
 from api.core.database import get_db
 from api.models.conversation import Conversation
 from api.models.user import User
 from api.schemas.chat import AskRequest, ConversationDetailOut, ConversationOut
+from api.services.quotas import Action
 from api.services.chat import (
     ConversationNotFound,
     add_user_message,
@@ -44,12 +45,14 @@ def ask(
       {"type": "error", "message": "..."}                              instead of done, if it failed
     """
     authorize_workspace(db, user, payload.workspace_id)  # any member may ask; also 404s unknown workspaces
+    charge_quota(user, Action.QUESTION)  # 429 once today's limit is reached
 
     try:
         conversation = get_or_create_conversation(
             db, payload.workspace_id, payload.conversation_id, payload.question, user_id=user.id
         )
     except ConversationNotFound as exc:
+        refund_quota(user, Action.QUESTION)
         raise HTTPException(404, str(exc))
 
     # Read the history BEFORE saving this question, so it isn't included twice.

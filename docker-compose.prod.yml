@@ -22,6 +22,16 @@ x-backend-env: &backend-env
   CORS_ORIGINS: https://${APP_DOMAIN:?set APP_DOMAIN in .env}
   # Closed unless .env turns it on: every account can spend OpenAI credit.
   ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+  # Daily usage limits (reset at midnight UTC): per account, and for all accounts together, so
+  # the worst-case daily spend is bounded however many accounts are opened. 0 = no limit.
+  # .env can override any of these; QUOTA_EXEMPT_EMAILS lists accounts with no limits.
+  QUOTA_QUESTIONS_PER_USER: ${QUOTA_QUESTIONS_PER_USER:-20}
+  QUOTA_QUESTIONS_TOTAL: ${QUOTA_QUESTIONS_TOTAL:-200}
+  QUOTA_UPLOADS_PER_USER: ${QUOTA_UPLOADS_PER_USER:-20}
+  QUOTA_UPLOADS_TOTAL: ${QUOTA_UPLOADS_TOTAL:-200}
+  QUOTA_SOURCE_SYNCS_PER_USER: ${QUOTA_SOURCE_SYNCS_PER_USER:-5}
+  QUOTA_SOURCE_SYNCS_TOTAL: ${QUOTA_SOURCE_SYNCS_TOTAL:-30}
+  QUOTA_EXEMPT_EMAILS: ${QUOTA_EXEMPT_EMAILS:-admin@example.com}
 
 x-backend: &backend
   build:

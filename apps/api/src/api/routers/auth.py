@@ -19,13 +19,16 @@ from api.models.user import User
 from api.models.workspace import Workspace
 from api.models.workspace_member import WorkspaceMember
 from api.schemas.auth import (
+    ActionUsageOut,
     LoginRequest,
     MeOut,
     OrganizationOut,
     SignupRequest,
+    UsageOut,
     UserOut,
     WorkspaceAccessOut,
 )
+from api.services.quotas import get_quotas
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -143,3 +146,12 @@ def logout(request: Request, response: Response, db: Session = Depends(get_db)):
 @router.get("/me", response_model=MeOut)
 def me(user: User = Depends(current_user), db: Session = Depends(get_db)):
     return build_me(db, user)
+
+@router.get("/usage", response_model=UsageOut)
+def usage(user: User = Depends(current_user)):
+    """Today's use of the daily limits (questions, uploads, source syncs); they reset at midnight UTC."""
+    used, resets_at = get_quotas().usage(user.id, user.email)
+    return UsageOut(
+        **{action.value: ActionUsageOut(used=u.used, limit=u.limit) for action, u in used.items()},
+        resets_at=resets_at,
+    )
