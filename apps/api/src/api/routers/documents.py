@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 import api.models  # noqa: F401  (registers all models)
-from api.auth.deps import authorize_workspace, current_user, version_workspace_id
+from api.auth.deps import authorize_workspace, charge_quota, current_user, refund_quota, version_workspace_id
 from api.core.database import get_db
 from api.enums.enums import WorkspaceRole
 from api.models.document import Document
@@ -26,6 +26,7 @@ from api.exceptions import (
     StorageUnavailable,
     UnsupportedFileType,
 )
+from api.services.quotas import Action
 from api.services.ingestion import (
     UploadOutcome,
     UploadResult,
@@ -87,12 +88,33 @@ def upload_document(
     if len(data) > app_config.MAX_UPLOAD_BYTES:
         raise HTTPException(413, f"File exceeds {app_config.MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit")
 
+    charge_quota(user, Action.UPLOAD)  # 429 once today's limit is reached
     try:
-        result = ingest_upload(
+        result = _ingest(db, workspace_id, document_id, file.filename, data, user)
+    except Exception:
+        refund_quota(user, Action.UPLOAD)  # rejected: nothing to embed
+        raise
+    if result.outcome == UploadOutcome.DUPLICATE:
+        refund_quota(user, Action.UPLOAD)
+        response.status_code = 200  # nothing was queued
+    return _to_response(result)
+
+
+def _ingest(
+    db: Session,
+    workspace_id: uuid.UUID,
+    document_id: uuid.UUID | None,
+    filename: str | None,
+    data: bytes,
+    user: User,
+) -> UploadResult:
+    """Store the file and queue it for processing, with service errors turned into HTTP errors."""
+    try:
+        return ingest_upload(
             db,
             workspace_id=workspace_id,
             document_id=document_id,
-            filename=file.filename,
+            filename=filename,
             data=data,
             uploaded_by=user.id,
         )
@@ -112,10 +134,6 @@ def upload_document(
     except (StorageUnavailable, QueueUnavailable) as exc:
         raise HTTPException(503, str(exc))
 
-    if result.outcome == UploadOutcome.DUPLICATE:
-        response.status_code = 200  # nothing was queued
-    return _to_response(result)
-
 
 @router.post("/versions/{version_id}/retry", response_model=UploadResponse, status_code=202)
 def retry_version_processing(
@@ -128,14 +146,18 @@ def retry_version_processing(
         raise HTTPException(404, "Version not found")
     authorize_workspace(db, user, workspace_id, WorkspaceRole.EDITOR)
 
+    charge_quota(user, Action.UPLOAD)  # processing again embeds again
     try:
         result = retry_version(db, version_id)
-    except NotFound as exc:
-        raise HTTPException(404, str(exc))
-    except RetryNotAllowed as exc:
-        raise HTTPException(409, str(exc))
-    except QueueUnavailable as exc:
-        raise HTTPException(503, str(exc))
+    except Exception as exc:
+        refund_quota(user, Action.UPLOAD)
+        if isinstance(exc, NotFound):
+            raise HTTPException(404, str(exc)) from exc
+        if isinstance(exc, RetryNotAllowed):
+            raise HTTPException(409, str(exc)) from exc
+        if isinstance(exc, QueueUnavailable):
+            raise HTTPException(503, str(exc)) from exc
+        raise
     return _to_response(result)
 
 

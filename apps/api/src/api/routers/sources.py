@@ -5,13 +5,14 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 import api.models  # noqa: F401  (registers all models)
-from api.auth.deps import authorize_workspace, current_user
+from api.auth.deps import authorize_workspace, charge_quota, current_user, refund_quota
 from api.core.database import get_db
 from api.enums.enums import SourceStatus, WorkspaceRole
 from api.models.document import Document
 from api.models.source import Source
 from api.models.user import User
 from api.schemas.source import ConnectorOut, SourceCreate, SourceOut, SourceUpdate
+from api.services.quotas import Action
 from api.services.sources import create_source, request_sync
 from api.sources import CONNECTOR_KINDS, SourceError, get_connector
 from api.tasks.sources import enqueue_sync
@@ -50,10 +51,11 @@ def _load(db: Session, user: User, source_id: uuid.UUID, minimum: WorkspaceRole)
     return source
 
 
-def _enqueue(db: Session, source: Source) -> None:
+def _enqueue(db: Session, source: Source, user: User) -> None:
     try:
         enqueue_sync(source.id)
     except Exception as exc:  # noqa: BLE001
+        refund_quota(user, Action.SOURCE_SYNC)  # nothing will run
         source.status = SourceStatus.FAILED
         source.last_error = "The sync queue is unavailable. Try again shortly."
         db.commit()
@@ -109,6 +111,7 @@ def add_source(
     db: Session = Depends(get_db),
 ):
     authorize_workspace(db, user, body.workspace_id, WorkspaceRole.EDITOR)
+    charge_quota(user, Action.SOURCE_SYNC)  # adding a source runs its first sync
     try:
         source = create_source(
             db,
@@ -120,8 +123,9 @@ def add_source(
             created_by=user.id,
         )
     except SourceError as exc:
+        refund_quota(user, Action.SOURCE_SYNC)
         raise HTTPException(422, str(exc))
-    _enqueue(db, source)
+    _enqueue(db, source, user)
     return _to_out(source, 0)
 
 
@@ -132,9 +136,11 @@ def sync_now(
     db: Session = Depends(get_db),
 ):
     source = _load(db, user, source_id, WorkspaceRole.EDITOR)
+    charge_quota(user, Action.SOURCE_SYNC)  # before request_sync, which marks the source queued
     if not request_sync(db, source):
+        refund_quota(user, Action.SOURCE_SYNC)
         raise HTTPException(409, "A sync is already queued or running")
-    _enqueue(db, source)
+    _enqueue(db, source, user)
     return _to_out(source, _count(db, source.id))
 
 

@@ -336,6 +336,21 @@ export async function logout(): Promise<void> {
   if (!res.ok) await failFrom(res, "/auth/logout");
 }
 
+export interface ActionUsage {
+  used: number;
+  limit: number | null; // null: no daily limit for this account
+}
+
+/** Today's use of the daily limits. They reset at midnight UTC. */
+export interface Usage {
+  questions: ActionUsage;
+  uploads: ActionUsage;
+  source_syncs: ActionUsage;
+  resets_at: string;
+}
+
+export const getUsage = () => request<Usage>("/auth/usage");
+
 /** The signed-in user, or null if there is no valid session. */
 export async function fetchMe(): Promise<Me | null> {
   const res = await send("/auth/me");

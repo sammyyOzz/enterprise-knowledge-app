@@ -133,14 +133,32 @@ example with `rsync` to your own machine. Restore the database with:
 docker compose -f docker-compose.prod.yml exec -T db pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean < backups/db-<date>.dump
 ```
 
-## Cost safety
+## Cost safety and usage limits
 
-Uploads are embedded and questions are answered with OpenAI models, paid from your key.
-`ALLOW_SIGNUP` is off unless `.env` turns it on, and questions are not rate-limited. Before you
-share the link widely:
+Questions are answered by gpt-4.1, and uploads and synced pages are embedded, all paid from your
+OpenAI key. Anyone can sign up when `ALLOW_SIGNUP=true`, so production enforces daily limits.
+Each limit applies per account and to all accounts together, and resets at midnight UTC:
 
-- Set a monthly budget on the OpenAI project that owns the key.
-- Keep signup off unless you add per-user limits.
+| Action | Per account | All accounts | What it costs |
+|---|---|---|---|
+| Questions | 20 | 200 | about $0.02 each (gpt-4.1, one or two calls) |
+| Uploads, including retries | 20 | 200 | embeddings: well under a cent for a typical file |
+| Source syncs (adding a source or "Sync now") | 5 | 30 | embeddings of new and changed pages |
+
+With these defaults, questions cost at most about $4 a day, however many accounts are opened.
+Scheduled syncs are not counted, and unchanged pages cost nothing.
+
+- **Where they're set:** `docker-compose.prod.yml`. Override any of them in `.env`, e.g.
+  `QUOTA_QUESTIONS_TOTAL=100`; 0 means no limit.
+- **Exempt accounts:** accounts in `QUOTA_EXEMPT_EMAILS` (by default `admin@example.com`, the
+  seeded admin) have no limits.
+- **What users see:** a request over a limit gets HTTP 429 with a message saying when it resets.
+  The chat shows how many questions are left today.
+- **If Redis is down:** the limits allow the request. Uploads and syncs stop working without
+  Redis anyway.
+
+Also set a monthly budget on the OpenAI project that owns the key, as a last line of defence.
+To turn sign-up off again, set `ALLOW_SIGNUP=false` in `.env` and run `docker compose up -d api`.
 
 ## Troubleshooting
 

@@ -10,9 +10,11 @@ import { Icon } from "@/components/Icon";
 import {
   type ChatMessage,
   type ConversationSummary,
+  type Usage,
   askStream,
   errorMessage,
   getConversation,
+  getUsage,
   listConversations,
 } from "@/lib/api";
 import { uid } from "@/lib/format";
@@ -30,6 +32,15 @@ const WIDE = "(min-width: 1280px)"; // Tailwind's xl: the side panel is visible
 function scrollToSource(id: string) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById(id)?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+}
+
+/** "18 of 20 questions left today", or null when this account has no daily limit. */
+function questionsLeft(usage: Usage | null): string | null {
+  const limit = usage?.questions.limit;
+  if (!usage || limit == null) return null;
+  const left = Math.max(limit - usage.questions.used, 0);
+  if (left === 0) return "No questions left today (resets at midnight UTC)";
+  return `${left} of ${limit} ${limit === 1 ? "question" : "questions"} left today`;
 }
 
 function toUi(message: ChatMessage): UiMessage {
@@ -52,6 +63,7 @@ export function Chat({ workspaceId }: { workspaceId: string }) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false); // small screens: list and chat take turns
   const [focus, setFocus] = useState<Focus | null>(null);
+  const [usage, setUsage] = useState<Usage | null>(null);
   const { docs } = useDocuments(workspaceId);
 
   const abortRef = useRef<AbortController | null>(null);
@@ -66,10 +78,23 @@ export function Chat({ workspaceId }: { workspaceId: string }) {
     }
   }, [workspaceId]);
 
+  const loadUsage = useCallback(async () => {
+    try {
+      setUsage(await getUsage());
+    } catch {
+      // only feeds the "questions left" hint; the server enforces the limit either way
+    }
+  }, []);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount: state is set after the request resolves, not synchronously
     void loadConversations();
   }, [loadConversations]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount: state is set after the request resolves, not synchronously
+    void loadUsage();
+  }, [loadUsage]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -157,6 +182,7 @@ export function Chat({ workspaceId }: { workspaceId: string }) {
       setStreaming(false);
       abortRef.current = null;
       void loadConversations();
+      void loadUsage();
     }
   }
 
@@ -288,6 +314,7 @@ export function Chat({ workspaceId }: { workspaceId: string }) {
           onSend={() => void send(input)}
           onStop={() => abortRef.current?.abort()}
           streaming={streaming}
+          note={questionsLeft(usage)}
         />
       </section>
 
